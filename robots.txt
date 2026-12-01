@@ -1,11 +1,8 @@
-# Vistas previas de enlaces (WhatsApp, Facebook, Instagram, Telegram, X, LinkedIn, Slack, iMessage)
+# Vistas previas de enlaces (WhatsApp, Facebook, Instagram, Telegram, X, LinkedIn, Slack)
 User-agent: facebookexternalhit
 Allow: /
 
 User-agent: Facebot
-Allow: /
-
-User-agent: meta-externalagent
 Allow: /
 
 User-agent: WhatsApp
@@ -21,9 +18,6 @@ User-agent: LinkedInBot
 Allow: /
 
 User-agent: Slackbot-LinkExpanding
-Allow: /
-
-User-agent: Applebot
 Allow: /
 
 # Todo lo demás (buscadores, IA): fuera
