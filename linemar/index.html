@@ -86,6 +86,8 @@ section{position:relative}
 .arco .placa{position:absolute;left:50%;bottom:9%;transform:translateX(-50%);width:62%;padding:16px 14px 12px;background:var(--papel);border-radius:4px;box-shadow:0 10px 24px rgba(0,0,0,.3)}
 .arco .placa img{width:100%}
 #portada .antetitulo{margin-top:34px;color:var(--acero)}
+.saludo{margin-top:30px;font-family:var(--serif);font-style:italic;font-size:clamp(1.5rem,6vw,2.1rem);color:var(--canillo-hondo)}
+.saludo + .antetitulo{margin-top:6px!important}
 #portada h1{font-size:clamp(3.1rem,13.5vw,6.4rem);margin:10px 0 6px;color:var(--acero-hondo);letter-spacing:-.01em}
 #portada h1 em{display:block;font-style:italic;font-weight:400;font-size:.42em;color:var(--canillo);letter-spacing:.02em;margin-bottom:6px}
 .fecha-hero{font-family:var(--serif);font-size:clamp(1.25rem,4.8vw,1.7rem);color:var(--tinta)}
@@ -341,6 +343,7 @@ footer a{display:inline-block;margin-top:6px;padding:6px;color:var(--canillo-hon
       <div class="toile" id="arcoTela"></div>
       <div class="placa"><img src="media/logo.svg" alt="Linemar boutique"></div>
     </div>
+    <p class="saludo aparece" id="saludo" hidden></p>
     <div class="antetitulo aparece">Te invitamos a la</div>
     <h1 class="titulo aparece"><em>gran</em>Reinauguración</h1>
     <p class="fecha-hero aparece"><b>Viernes 4 de diciembre</b> · 6:00&nbsp;p.&nbsp;m.</p>
@@ -350,8 +353,8 @@ footer a{display:inline-block;margin-top:6px;padding:6px;color:var(--canillo-hon
 
 <section id="taller">
   <div class="ancho">
-    <div class="antetitulo">Hecho en taller</div>
-    <p class="manifiesto" id="manifiesto">Cada prenda de Linemar nace en el taller de <em>Irene Rodríguez.</em> Textiles y prendas exclusivas, hechas en taller. Ahora <em>la casa se viste de nuevo</em> y queremos abrirte la puerta.</p>
+    <div class="antetitulo">La casa Linemar</div>
+    <p class="manifiesto" id="manifiesto">Cada prenda de Linemar nace en el taller de <em>Irene Rodríguez.</em> Textiles y piezas exclusivas, cortadas y cosidas una a una. Ahora <em>la casa se viste de nuevo</em> y queremos abrirte la puerta.</p>
     <p class="firma">— Linemar boutique</p>
   </div>
 </section>
@@ -389,13 +392,13 @@ footer a{display:inline-block;margin-top:6px;padding:6px;color:var(--canillo-hon
         <div class="num">03</div>
         <svg viewBox="0 0 200 130" aria-hidden="true"><rect class="dib" pathLength="1" x="34" y="34" width="44" height="66" rx="6"/><path class="dib" pathLength="1" d="M28 34h56M28 100h56M40 46h32M40 58h32M40 70h32M40 82h32"/><path class="dib" pathLength="1" d="M78 64c30-26 46 30 76 4"/><path class="dib" pathLength="1" d="M150 24l24 74"/><ellipse class="dib" pathLength="1" cx="153" cy="32" rx="3" ry="7" transform="rotate(-18 153 32)"/></svg>
         <h3>La puntada</h3>
-        <p>Puntada a puntada, cada prenda toma forma en el taller.</p>
+        <p>Puntada a puntada, cada prenda va tomando forma.</p>
       </article>
       <article class="pieza">
         <div class="num">04</div>
         <svg viewBox="0 0 200 130" aria-hidden="true"><path class="dib" pathLength="1" d="M100 18a8 8 0 1 1 8 8v8"/><path class="dib" pathLength="1" d="M108 34l-70 28h140z"/><path class="dib" pathLength="1" d="M76 62l-14 58h76l-14-58"/><path class="dib" pathLength="1" d="M140 86l16 16-8 8-16-16z"/><circle class="r" cx="146" cy="96" r="2"/></svg>
         <h3>El estreno</h3>
-        <p>Textiles y prendas exclusivas: piezas que no vas a ver repetidas.</p>
+        <p>Cada prenda sale con carácter propio: no la vas a ver repetida en nadie más.</p>
       </article>
       <article class="pieza tuya">
         <div class="num">05</div>
@@ -410,7 +413,7 @@ footer a{display:inline-block;margin-top:6px;padding:6px;color:var(--canillo-hon
 
 <section id="cuenta">
   <div class="antetitulo aparece">Faltan</div>
-  <h2 class="titulo aparece">Tomándole <em>medidas</em> al día</h2>
+  <h2 class="titulo aparece">Tomándole <em>medidas</em> al viernes</h2>
   <div class="reloj aparece" id="reloj">
     <div><b id="cd-d">0</b><small>Días</small></div>
     <div><b id="cd-h">0</b><small>Horas</small></div>
@@ -474,7 +477,7 @@ footer a{display:inline-block;margin-top:6px;padding:6px;color:var(--canillo-hon
       <h2 class="titulo">Nos vemos en Linemar</h2>
       <div class="datos">
         <div class="dato"><small>Día</small><strong>Viernes 4</strong><span>de diciembre de 2026</span></div>
-        <div class="dato"><small>Hora</small><strong>6:00&nbsp;p.&nbsp;m.</strong><span>Te esperamos</span></div>
+        <div class="dato"><small>Hora</small><strong>6:00&nbsp;p.&nbsp;m.</strong><span>Puertas abiertas</span></div>
         <div class="dato"><small>Lugar</small><strong>Linemar boutique</strong><span>Carrera 9 # 9 sur-34, Buga</span></div>
       </div>
       <div class="botones">
@@ -486,10 +489,6 @@ footer a{display:inline-block;margin-top:6px;padding:6px;color:var(--canillo-hon
   </div>
 </section>
 
-<div style="background:var(--papel);padding-top:60px"><div class="pespunte" aria-hidden="true">
-  <svg viewBox="0 0 680 34" preserveAspectRatio="none"><line x1="0" y1="17" x2="680" y2="17" stroke="#34506A"/><rect class="tapa" x="0" y="0" width="680" height="34" fill="#F6F1E7"/></svg>
-  <svg class="aguja" viewBox="0 0 40 20"><path d="M2 10 L34 8.5 Q38 10 34 11.5 Z" fill="#8FA7BC"/><ellipse cx="30" cy="10" rx="2.4" ry=".8" fill="#F6F1E7"/></svg>
-</div></div>
 
 <section id="confirmar">
   <div class="ancho">
@@ -511,7 +510,7 @@ footer a{display:inline-block;margin-top:6px;padding:6px;color:var(--canillo-hon
         <div class="toile verde"></div>
         <div class="lmp"><img src="media/lm.svg" alt=""></div>
         <div class="cuerpo">
-          <small>Pase · Reinauguración</small>
+          <small>Asistencia confirmada</small>
           <h3 id="paseNombre"></h3>
           <p id="paseDetalle"></p>
         </div>
@@ -553,7 +552,7 @@ footer a{display:inline-block;margin-top:6px;padding:6px;color:var(--canillo-hon
   const cuposMax = Math.min(EVENTO.topeCupos, Math.max(EVENTO.maxCupos, parseInt(q.get('cupos'), 10) || EVENTO.maxCupos));
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  if (invitado) { $('#nombreMarquilla').textContent = invitado; $('#nombre').value = invitado; }
+  if (invitado) { $('#nombreMarquilla').textContent = invitado; $('#nombre').value = invitado; const sa = $('#saludo'); sa.textContent = invitado + ','; sa.hidden = false; }
 
   const aviso = (t, ms = 3800) => { const a = $('#aviso'); a.textContent = t; a.classList.add('ve'); clearTimeout(aviso.t); aviso.t = setTimeout(() => a.classList.remove('ve'), ms); };
   let ac;
@@ -764,10 +763,10 @@ footer a{display:inline-block;margin-top:6px;padding:6px;color:var(--canillo-hon
   pintar();
 
   const copiar = t => (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).catch(() => { const ta = document.createElement('textarea'); ta.value = t; ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); } catch (e) {} ta.remove(); });
-  const mandar = texto => {
-    if (EVENTO.whatsapp) { location.href = `https://api.whatsapp.com/send?phone=${EVENTO.whatsapp}&text=${encodeURIComponent(texto)}`; return; }
+  const mandar = (texto, espera = 1400) => {
+    if (EVENTO.whatsapp) { setTimeout(() => { location.href = `https://api.whatsapp.com/send?phone=${EVENTO.whatsapp}&text=${encodeURIComponent(texto)}`; }, espera); return; }
     copiar(texto); aviso('Copiamos tu mensaje: pégalo en el chat de Linemar.', 5000);
-    setTimeout(() => { location.href = `https://ig.me/m/${EVENTO.instagram}`; }, 1400);
+    setTimeout(() => { location.href = `https://ig.me/m/${EVENTO.instagram}`; }, espera);
   };
   $('#form').addEventListener('submit', e => {
     e.preventDefault();
@@ -779,7 +778,7 @@ footer a{display:inline-block;margin-top:6px;padding:6px;color:var(--canillo-hon
     $('#form').style.display = 'none'; $('#pase').classList.add('ve');
     $('#pase').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
     try { localStorage.setItem('linemar-confirmo', JSON.stringify({ nombre, cupos })); } catch (e) {}
-    setTimeout(() => mandar(texto), 1500);
+    mandar(texto, 2200);
   });
   $('#noPuedo').onclick = () => {
     const nombre = $('#nombre').value.trim();
