@@ -147,6 +147,10 @@ section{position:relative}
 #confirmar .bajada{color:#4b4b47;max-width:30ch;margin:0 auto 32px;line-height:1.5}
 .form{max-width:420px;margin:0 auto;display:grid;gap:18px;text-align:left}
 .campo label{display:block;font-size:.7rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--acero);margin-bottom:8px}
+.campo textarea{width:100%;border-radius:12px;border:1.5px solid rgba(52,80,106,.25);background:#fff;padding:14px 16px;font:500 1rem/1.45 var(--sans);color:var(--tinta);outline:none;resize:vertical;transition:border .2s,box-shadow .2s}
+.campo textarea:focus{border-color:var(--acero);box-shadow:0 0 0 4px rgba(52,80,106,.12)}
+.campo .opc{font-weight:500;letter-spacing:.04em;text-transform:none;color:#6f6f68}
+#enviar:disabled,#noPuedo:disabled{opacity:.6;cursor:progress}
 .campo input{width:100%;min-height:52px;border-radius:12px;border:1.5px solid rgba(52,80,106,.25);background:#fff;padding:0 16px;font:500 1.05rem var(--sans);color:var(--tinta);outline:none;transition:border .2s,box-shadow .2s}
 .campo input:focus{border-color:var(--acero);box-shadow:0 0 0 4px rgba(52,80,106,.12)}
 .contador{display:flex;align-items:center;justify-content:space-between;background:#fff;border:1.5px solid rgba(52,80,106,.25);border-radius:12px;padding:6px}
@@ -502,6 +506,7 @@ footer a{display:inline-block;margin-top:6px;padding:6px;color:var(--canillo-hon
       <div class="campo"><label>¿Cuántos vienen?</label>
         <div class="contador"><button type="button" id="menos" aria-label="Menos">−</button><output id="cupos"><span id="cuposN">1</span><span class="botonera" id="botonera"></span></output><button type="button" id="mas" aria-label="Más">+</button></div>
       </div>
+      <div class="campo"><label for="mensaje">Un mensaje para Linemar <span class="opc">(opcional)</span></label><textarea id="mensaje" rows="3" maxlength="300" placeholder="Unas palabras para Irene y el equipo"></textarea></div>
       <button class="btn lleno" id="enviar" type="submit">Confirmar asistencia</button>
       <p class="nota" id="nota"></p>
       <button type="button" class="no-puedo" id="noPuedo">No puedo ir, pero quiero saludar</button>
@@ -512,15 +517,17 @@ footer a{display:inline-block;margin-top:6px;padding:6px;color:var(--canillo-hon
         <div class="toile verde"></div>
         <div class="lmp"><img src="media/lm.svg" alt=""></div>
         <div class="cuerpo">
-          <small>Asistencia confirmada</small>
+          <small id="paseEtiqueta">Asistencia confirmada</small>
           <h3 id="paseNombre"></h3>
           <p id="paseDetalle"></p>
         </div>
       </div>
-      <div class="pase-acciones">
+      <div class="pase-acciones" id="paseAcciones">
         <button class="btn lleno" id="compartir">Compartir que voy</button>
         <button class="btn borde" id="agendar2">Agendar</button>
       </div>
+      <a class="no-puedo" id="escribir" href="https://ig.me/m/linemarboutique" target="_blank" rel="noopener">Escríbele a Linemar por Instagram</a>
+      <button type="button" class="no-puedo" id="cambiar">Cambiar mi respuesta</button>
     </div>
   </div>
 </section>
@@ -545,6 +552,8 @@ footer a{display:inline-block;margin-top:6px;padding:6px;color:var(--canillo-hon
     lugar:  'Linemar boutique, Carrera 9 # 9 sur-34, Buga, Valle del Cauca',
     whatsapp: '',              // número con indicativo, p. ej. 573001234567 (si queda vacío, se confirma por Instagram)
     instagram: 'linemarboutique',
+    endpoint: 'https://script.google.com/macros/s/AKfycbyD41xxvS0mhfsT5ttElXSTm0YBrGKfP6iwBSVjwpvr18ezzMU7EOIrOFaHejyyfLXJ/exec',
+    slug: 'linemar',
     maxCupos: 8,
     topeCupos: 12
   };
@@ -765,34 +774,47 @@ footer a{display:inline-block;margin-top:6px;padding:6px;color:var(--canillo-hon
   pintar();
 
   const copiar = t => (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).catch(() => { const ta = document.createElement('textarea'); ta.value = t; ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); } catch (e) {} ta.remove(); });
-  const mandar = (texto, espera = 1400) => {
-    if (EVENTO.whatsapp) { setTimeout(() => { location.href = `https://api.whatsapp.com/send?phone=${EVENTO.whatsapp}&text=${encodeURIComponent(texto)}`; }, espera); return; }
-    copiar(texto); aviso('Copiamos tu mensaje: pégalo en el chat de Linemar.', 5000);
-    setTimeout(() => { location.href = `https://ig.me/m/${EVENTO.instagram}`; }, espera);
-  };
-  $('#form').addEventListener('submit', e => {
-    e.preventDefault();
-    const nombre = $('#nombre').value.trim();
-    if (nombre.length < 2) { $('#nota').textContent = 'Escribe tu nombre para apartarte el lugar.'; $('#nombre').focus(); return; }
-    const texto = `¡Hola, Linemar! Soy ${nombre} y confirmo mi asistencia a la reinauguración del viernes 4 de diciembre a las 6:00 p. m. ${cupos === 1 ? 'Voy yo.' : `Vamos ${cupos} personas.`}`;
-    $('#paseNombre').textContent = nombre;
-    $('#paseDetalle').textContent = `${cupos === 1 ? '1 persona' : cupos + ' personas'} · Viernes 4 de diciembre · 6:00 p. m. · Carrera 9 # 9 sur-34, Buga`;
+  const mostrarResultado = (r, desplazar = true) => {
+    $('#paseNombre').textContent = r.nombre;
+    if (r.asiste) {
+      $('#paseEtiqueta').textContent = 'Asistencia confirmada';
+      $('#paseDetalle').textContent = `${r.cupos === 1 ? '1 persona' : r.cupos + ' personas'} · Viernes 4 de diciembre · 6:00 p. m. · Carrera 9 # 9 sur-34, Buga`;
+      $('#paseAcciones').style.display = '';
+    } else {
+      $('#paseEtiqueta').textContent = 'Gracias por avisar';
+      $('#paseDetalle').textContent = 'Le contamos a Linemar que esta vez no alcanzas a ir. Las puertas quedan abiertas para cuando quieras pasar.';
+      $('#paseAcciones').style.display = 'none';
+    }
     $('#form').style.display = 'none'; $('#pase').classList.add('ve');
-    $('#pase').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
-    try { localStorage.setItem('linemar-confirmo', JSON.stringify({ nombre, cupos })); } catch (e) {}
-    mandar(texto, 2200);
-  });
-  $('#noPuedo').onclick = () => {
-    const nombre = $('#nombre').value.trim();
-    mandar(`¡Hola, Linemar! ${nombre ? 'Soy ' + nombre + '. ' : ''}No alcanzo a ir a la reinauguración del viernes, pero les deseo muchos éxitos en esta nueva etapa.`);
+    if (desplazar) $('#pase').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
   };
+  const responder = async asiste => {
+    const nombre = $('#nombre').value.trim(), mensaje = $('#mensaje').value.trim().slice(0, 300);
+    if (nombre.length < 2) { $('#nota').textContent = asiste ? 'Escribe tu nombre para apartarte el lugar.' : 'Escribe tu nombre para avisarle a Linemar.'; $('#nombre').focus(); return; }
+    const btn = asiste ? $('#enviar') : $('#noPuedo'), antes = btn.textContent;
+    $('#enviar').disabled = $('#noPuedo').disabled = true; btn.textContent = 'Enviando…'; $('#nota').textContent = '';
+    const datos = new URLSearchParams({ evento: EVENTO.slug, nombre, invitado_link: invitado, asistencia: asiste ? 'si' : 'no', personas: asiste ? cupos : 0, cupos: cuposMax, extra: '', mensaje });
+    try { await fetch(EVENTO.endpoint, { method: 'POST', mode: 'no-cors', body: datos }); }
+    catch (err) {
+      $('#enviar').disabled = $('#noPuedo').disabled = false; btn.textContent = antes;
+      $('#nota').textContent = 'No pudimos enviar tu respuesta. Revisa tu conexión e inténtalo otra vez.'; return;
+    }
+    $('#enviar').disabled = $('#noPuedo').disabled = false; btn.textContent = antes;
+    const r = { nombre, cupos: asiste ? cupos : 0, asiste };
+    try { localStorage.setItem('linemar-confirmo', JSON.stringify(r)); } catch (e) {}
+    if (asiste) { audio(); tijeretazo(.25); }
+    mostrarResultado(r);
+  };
+  $('#form').addEventListener('submit', e => { e.preventDefault(); responder(true); });
+  $('#noPuedo').onclick = () => responder(false);
+  $('#cambiar').onclick = () => { $('#pase').classList.remove('ve'); $('#form').style.display = ''; $('#nombre').focus(); };
   $('#compartir').onclick = async () => {
     const url = location.origin + location.pathname;
     const texto = 'Voy a la reinauguración de @linemarboutique este viernes 4 de diciembre a las 6:00 p. m. en Buga.';
     if (navigator.share) { try { await navigator.share({ title: EVENTO.titulo, text: texto, url }); } catch (e) {} }
     else { copiar(texto + ' ' + url); aviso('Copiamos el mensaje para que lo compartas.'); }
   };
-  try { const prev = JSON.parse(localStorage.getItem('linemar-confirmo') || 'null'); if (prev && prev.nombre && !invitado) $('#nombre').value = prev.nombre; } catch (e) {}
+  try { const prev = JSON.parse(localStorage.getItem('linemar-confirmo') || 'null'); if (prev && prev.nombre) { if (!invitado) $('#nombre').value = prev.nombre; if (typeof prev.asiste === 'boolean') { cupos = Math.min(cuposMax, Math.max(1, prev.cupos || 1)); pintar(); mostrarResultado(prev, false); } } } catch (e) {}
 })();
 </script>
 </body>
