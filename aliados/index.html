@@ -440,6 +440,132 @@ footer img{ height:34px; width:auto; }
 .toast{ position:fixed; left:50%; bottom:24px; transform:translate(-50%, 20px); z-index:70; background:var(--ink); color:var(--ivory); padding:12px 20px; border-radius:100px; font-size:14.5px; font-weight:600; opacity:0; pointer-events:none; transition:opacity .35s ease, transform .45s var(--spring); box-shadow:0 18px 40px -16px rgba(31,22,51,.6); max-width:calc(100vw - 32px); text-align:center; }
 .toast.show{ opacity:1; transform:translate(-50%, 0); }
 
+/* ============ EL SÍ DEL SALÓN ============ */
+.yes{ display:grid; gap:16px; grid-template-columns:minmax(0, 1fr); }
+@media (min-width:760px){ .yes{ grid-template-columns:repeat(2, 1fr); } }
+@media (min-width:1100px){ .yes{ grid-template-columns:repeat(3, 1fr); } }
+.ycard{ --mx:50%; --my:50%; position:relative; border-radius:var(--r); padding:30px 28px 28px; background:var(--ivory); box-shadow:inset 0 0 0 1px var(--line); display:flex; flex-direction:column; gap:10px; overflow:hidden; transition:transform .5s var(--ease), box-shadow .4s ease; }
+.ycard::before{ content:""; position:absolute; inset:0; background:radial-gradient(340px circle at var(--mx) var(--my), rgba(203,216,59,.22), transparent 55%); opacity:0; transition:opacity .4s ease; pointer-events:none; }
+.ycard:hover{ transform:translateY(-4px); box-shadow:inset 0 0 0 1px rgba(91,63,192,.3), 0 24px 50px -30px rgba(31,22,51,.5); }
+.ycard:hover::before{ opacity:1; }
+.ycard > *{ position:relative; }
+.ycard .yn{ font-family:var(--f-d); font-style:italic; font-size:15px; color:var(--violet); }
+.ycard .yfig{ font-family:var(--f-d); font-weight:500; font-size:clamp(30px, 3.4vw, 42px); line-height:1; letter-spacing:-.025em; color:var(--ink); }
+.ycard .yfig i{ font-style:italic; font-weight:400; color:var(--violet); }
+.ycard h3{ font-weight:800; font-size:17px; line-height:1.35; letter-spacing:-.005em; }
+.ycard p{ font-size:15.5px; color:var(--mute); }
+.ycard.dk{ background:var(--ink); color:var(--ivory); box-shadow:none; }
+.ycard.dk .yfig{ color:var(--pear); } .ycard.dk .yfig i{ color:var(--indigo); } .ycard.dk .yn{ color:var(--indigo); } .ycard.dk p{ color:var(--mute-d); }
+.reach{ margin-top:22px; border-radius:var(--r); background:linear-gradient(135deg, var(--lav) 0%, #F3ECFE 60%, var(--ivory) 100%); padding:clamp(24px, 3.4vw, 40px); display:grid; gap:26px; align-items:center; grid-template-columns:minmax(0, 1fr); box-shadow:inset 0 0 0 1px rgba(91,63,192,.16); }
+@media (min-width:940px){ .reach{ grid-template-columns:1fr 1fr; gap:48px; } }
+.reach h3{ font-family:var(--f-d); font-weight:500; font-size:clamp(26px, 3vw, 36px); line-height:1.08; letter-spacing:-.02em; }
+.reach h3 em{ font-style:italic; font-weight:400; color:var(--violet); }
+.reach .ctl{ margin-top:6px; }
+.reach-out{ display:flex; flex-direction:column; gap:6px; }
+.reach-out b{ font-family:var(--f-d); font-weight:500; font-size:clamp(48px, 7vw, 84px); line-height:.95; letter-spacing:-.035em; color:var(--violet); }
+.reach-out span{ color:var(--ink-3); font-size:15.5px; max-width:420px; }
+.reach-dots{ display:flex; flex-wrap:wrap; gap:4px; margin-top:12px; max-width:440px; }
+.reach-dots i{ width:9px; height:9px; border-radius:50%; background:var(--indigo); opacity:.85; transform:scale(0); animation:pop .5s var(--spring) forwards; animation-delay:calc(var(--k) * 6ms); }
+.reach-dots i:nth-child(7n){ background:var(--pear); }
+@keyframes pop{ to{ transform:none; } }
+
+/* ============ TRIPLE AVISO ============ */
+.aviso{ display:grid; gap:24px; grid-template-columns:minmax(0, 1fr); align-items:start; }
+@media (min-width:1000px){ .aviso{ grid-template-columns:.82fr 1.18fr; gap:34px; } }
+.rsvp-card{ border-radius:var(--r); background:var(--ivory); color:var(--ink); padding:clamp(22px, 3vw, 32px); display:flex; flex-direction:column; gap:16px; box-shadow:0 30px 60px -36px rgba(0,0,0,.6); }
+@media (min-width:1000px){ .rsvp-card{ position:sticky; top:100px; } }
+.rsvp-card .rk{ font-size:12px; font-weight:800; letter-spacing:.14em; text-transform:uppercase; color:var(--violet); }
+.rsvp-card h3{ font-family:var(--f-d); font-weight:500; font-size:30px; line-height:1.05; letter-spacing:-.02em; }
+.fld{ display:grid; gap:6px; }
+.fld label, .fld .lb{ font-size:13px; font-weight:700; color:var(--ink-3); }
+.fld input{ font:inherit; font-size:16px; padding:13px 16px; border-radius:14px; border:0; background:var(--ivory-2); box-shadow:inset 0 0 0 1px var(--line); color:var(--ink); }
+.fld input:focus{ outline:0; box-shadow:inset 0 0 0 2px var(--violet); }
+.yn2{ display:flex; gap:8px; }
+.yn2 button{ flex:1; border:0; cursor:pointer; padding:12px; border-radius:14px; font-weight:700; font-size:14.5px; background:var(--ivory-2); box-shadow:inset 0 0 0 1px var(--line); color:var(--mute); transition:background .3s ease, color .3s ease; }
+.yn2 button[aria-pressed="true"]{ background:var(--ink); color:var(--ivory); box-shadow:none; }
+.rsvp-card .btn{ width:100%; }
+.rsvp-card small{ color:var(--mute); font-size:12.5px; line-height:1.45; }
+.outs{ display:grid; gap:16px; }
+.out{ border-radius:22px; background:var(--ink-2); box-shadow:inset 0 0 0 1px var(--line-d); padding:18px 18px 20px; display:flex; flex-direction:column; gap:12px; position:relative; overflow:hidden; transition:box-shadow .5s ease; }
+.out.flash{ box-shadow:inset 0 0 0 2px var(--pear), 0 0 0 6px rgba(203,216,59,.12); }
+.out-h{ display:flex; align-items:center; gap:12px; }
+.out-h .lg{ width:38px; height:38px; border-radius:12px; display:grid; place-items:center; flex:0 0 auto; }
+.out-h .lg svg{ width:22px; height:22px; }
+.out-h b{ display:block; font-weight:800; font-size:15.5px; }
+.out-h span{ display:block; font-size:13px; color:var(--mute-d); }
+.out-h .st{ margin-left:auto; font-size:11px; font-weight:800; letter-spacing:.1em; text-transform:uppercase; padding:5px 10px; border-radius:100px; background:rgba(255,254,236,.08); color:var(--mute-d); white-space:nowrap; transition:background .3s ease, color .3s ease; }
+.out.flash .st, .out.done .st{ background:var(--pear); color:var(--ink); }
+/* hoja */
+.sheet{ border-radius:12px; overflow:hidden; background:#fff; color:#202124; font-size:12.5px; box-shadow:0 1px 0 rgba(0,0,0,.2); }
+.sheet .tot{ display:flex; justify-content:space-between; gap:10px; padding:8px 12px; background:#E6F4EA; color:#137333; font-weight:700; }
+.sheet table{ width:100%; border-collapse:collapse; table-layout:fixed; }
+.sheet th, .sheet td{ border:1px solid #E0E3E7; padding:6px 8px; text-align:left; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.sheet th{ background:#F1F3F4; font-weight:600; color:#5F6368; }
+.sheet th:first-child, .sheet td:first-child{ width:52px; color:#80868B; }
+.sheet tr.new td{ animation:rowin 1.6s ease; }
+@keyframes rowin{ 0%{ background:#FFF4C2; } 100%{ background:transparent; } }
+@media (max-width:520px){ .sheet .hide-s{ display:none; } }
+/* correo */
+.mail{ border-radius:12px; background:#fff; color:#202124; overflow:hidden; font-size:13px; }
+.mail-row{ display:grid; grid-template-columns:28px 1fr auto; gap:10px; align-items:center; padding:10px 12px; border-top:1px solid #EEF0F2; }
+.mail-row:first-child{ border-top:0; }
+.mail-row .av{ width:28px; height:28px; border-radius:50%; display:grid; place-items:center; color:#fff; font-weight:700; font-size:12px; background:#7E57C2; }
+.mail-row p{ white-space:nowrap; overflow:hidden; text-overflow:ellipsis; color:#5F6368; }
+.mail-row p b{ color:#202124; }
+.mail-row time{ font-size:11.5px; color:#5F6368; }
+.mail-row.new{ background:#F2F6FC; animation:mailin .7s var(--spring); }
+.mail-row.new p b{ font-weight:800; }
+@keyframes mailin{ from{ transform:translateY(-12px); opacity:0; } }
+/* WhatsApp */
+.wa{ border-radius:12px; background:#ECE5DD; padding:12px; display:flex; flex-direction:column; gap:8px; min-height:92px; background-image:radial-gradient(rgba(0,0,0,.05) 1px, transparent 1px); background-size:14px 14px; }
+.wa .bub{ align-self:flex-end; max-width:88%; background:#D9FDD3; color:#111B21; border-radius:10px 10px 2px 10px; padding:8px 10px 6px; font-size:13px; line-height:1.4; box-shadow:0 1px .5px rgba(0,0,0,.13); animation:mailin .6s var(--spring); white-space:pre-line; }
+.wa .bub time{ display:block; text-align:right; font-size:10.5px; color:#667781; margin-top:2px; }
+.wa .typing{ align-self:flex-end; background:#D9FDD3; border-radius:10px; padding:10px 12px; display:none; gap:4px; }
+.wa .typing.on{ display:flex; }
+.wa .typing i{ width:6px; height:6px; border-radius:50%; background:#667781; animation:blink 1s infinite; }
+.wa .typing i:nth-child(2){ animation-delay:.15s; } .wa .typing i:nth-child(3){ animation-delay:.3s; }
+@keyframes blink{ 50%{ opacity:.25; } }
+.real-case{ margin-top:26px; display:flex; gap:14px; align-items:flex-start; padding:18px 20px; border-radius:18px; background:rgba(203,216,59,.1); box-shadow:inset 0 0 0 1px rgba(203,216,59,.3); color:var(--mute-d); font-size:15px; }
+.real-case b{ color:var(--ivory); }
+.real-case svg{ width:22px; height:22px; flex:0 0 auto; color:var(--pear); margin-top:2px; }
+
+/* ============ EMPRESAS ============ */
+#empresas{ background:radial-gradient(70% 60% at 100% 0%, rgba(168,138,237,.18), transparent 70%), var(--ink); }
+.ex-top{ display:flex; flex-wrap:wrap; gap:14px; align-items:center; justify-content:space-between; margin-bottom:34px; }
+.ex-tabs{ display:flex; gap:6px; padding:6px; border-radius:100px; background:rgba(255,254,236,.06); box-shadow:inset 0 0 0 1px var(--line-d); overflow-x:auto; max-width:100%; scrollbar-width:none; }
+.ex-tabs::-webkit-scrollbar{ display:none; }
+.ex-tabs button{ border:0; cursor:pointer; padding:11px 18px; border-radius:100px; font-weight:700; font-size:14px; background:transparent; color:var(--mute-d); white-space:nowrap; transition:background .35s ease, color .35s ease; }
+.ex-tabs button[aria-selected="true"]{ background:var(--ivory); color:var(--ink); }
+.ex-tabs button:focus-visible{ outline:3px solid var(--pear); outline-offset:2px; }
+.ex{ display:grid; gap:40px; grid-template-columns:minmax(0, 1fr); align-items:center; }
+@media (min-width:980px){ .ex{ grid-template-columns:minmax(0, 1fr) 360px; gap:70px; } }
+.ex-phone{ justify-self:center; display:flex; flex-direction:column; align-items:center; gap:14px; }
+.ex-phone .phone{ --w:300px; --s:.752; }
+@media (max-width:360px){ .ex-phone .phone{ --w:280px; --s:.6987; } }
+.ex-phone .phone .screen{ background:#0E0A18; }
+.ex-phone .full-link{ color:var(--pear); }
+.ex-info{ display:flex; flex-direction:column; gap:18px; min-width:0; }
+.ex-info .chip{ align-self:flex-start; font-size:12px; font-weight:800; letter-spacing:.08em; text-transform:uppercase; padding:6px 12px; border-radius:100px; background:var(--pear); color:var(--ink); }
+.ex-info .chip.m{ background:rgba(168,138,237,.22); color:var(--lav); }
+.ex-info h3{ font-family:var(--f-d); font-weight:500; font-size:clamp(32px, 4vw, 50px); line-height:1.02; letter-spacing:-.025em; }
+.ex-info h3 em{ font-style:italic; font-weight:400; color:var(--indigo); }
+.ex-info > p{ color:var(--mute-d); font-size:17px; max-width:580px; }
+.ex-feats{ display:grid; gap:10px; grid-template-columns:minmax(0, 1fr); max-width:620px; }
+@media (min-width:600px){ .ex-feats{ grid-template-columns:1fr 1fr; } }
+.ex-feats li{ display:grid; grid-template-columns:22px 1fr; gap:10px; font-size:15px; color:var(--ivory); padding:12px 14px; border-radius:14px; background:rgba(255,254,236,.05); }
+.ex-feats svg{ width:18px; height:18px; color:var(--pear); margin-top:2px; }
+.ex-who{ font-size:14px; color:var(--mute-d); }
+.ex-who b{ color:var(--ivory); }
+.ex-anim{ animation:exin .6s var(--ease); }
+@keyframes exin{ from{ opacity:0; transform:translateY(12px); } }
+.ex-more{ margin-top:clamp(44px, 6vw, 70px); padding-top:30px; border-top:1px solid var(--line-d); display:grid; gap:18px; }
+.ex-more p{ color:var(--mute-d); font-size:15px; }
+.ex-chips{ display:flex; flex-wrap:wrap; gap:8px; }
+.ex-chips span{ padding:9px 15px; border-radius:100px; font-size:14px; font-weight:600; background:rgba(255,254,236,.06); box-shadow:inset 0 0 0 1px var(--line-d); color:var(--ivory); }
+
+.socio-line{ font-size:14.5px; color:var(--mute-d); }
+.socio-line b{ color:var(--pear); }
+
 @media (prefers-reduced-motion:reduce){
   *, *::before, *::after{ animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; }
   .hero h1 .w > span{ transform:none; }
@@ -459,7 +585,8 @@ footer img{ height:34px; width:auto; }
     </a>
     <nav aria-label="Secciones">
       <a href="#demos">Muestras</a>
-      <a href="#como">Cómo funciona</a>
+      <a href="#empresas">Empresas</a>
+      <a href="#porque-si">Por qué sí</a>
       <a href="#ganancia">Ganancia</a>
       <a href="#precios">Precios</a>
       <a href="#pedido">Pedido</a>
@@ -496,15 +623,15 @@ footer img{ height:34px; width:auto; }
         </div>
         <p class="toast-fake tf1" aria-hidden="true"><i>✓</i><em><strong>Familia Gómez confirmó</strong><small>4 personas · hace un momento</small></em></p>
         <p class="toast-fake tf2" aria-hidden="true"><i>♪</i><em><strong>Pidieron una canción</strong><small>“La gota fría”, para la fiesta</small></em></p>
-        <p class="toast-fake tf3" aria-hidden="true"><i>◷</i><em><strong>Faltan 206 días</strong><small>para los quince de Salomé</small></em></p>
+        <p class="toast-fake tf3" aria-hidden="true"><i>◷</i><em><strong id="tfDays">Faltan 137 días</strong><small>para los quince de Salomé</small></em></p>
       </div>
     </div>
   </section>
 
   <div style="overflow:hidden; padding-block:14px; margin-top:-14px; position:relative; z-index:2"><div class="ribbon" aria-hidden="true">
     <div class="ribbon-track">
-      <span>Quince años</span><span>Bodas</span><span>Grados</span><span>Bautizos</span><span>Primeras comuniones</span><span>Baby showers</span><span>Aniversarios</span><span>Eventos de empresa</span>
-      <span>Quince años</span><span>Bodas</span><span>Grados</span><span>Bautizos</span><span>Primeras comuniones</span><span>Baby showers</span><span>Aniversarios</span><span>Eventos de empresa</span>
+      <span>Quince años</span><span>Bodas</span><span>Grados</span><span>Inauguraciones</span><span>Fiestas de fin de año</span><span>Convenciones</span><span>Bautizos</span><span>Primeras comuniones</span><span>Baby showers</span><span>Aniversarios</span>
+      <span>Quince años</span><span>Bodas</span><span>Grados</span><span>Inauguraciones</span><span>Fiestas de fin de año</span><span>Convenciones</span><span>Bautizos</span><span>Primeras comuniones</span><span>Baby showers</span><span>Aniversarios</span>
     </div>
   </div></div>
 
@@ -536,6 +663,35 @@ footer img{ height:34px; width:auto; }
           <a class="full-link" id="fullLink" href="../muestras/xv/" target="_blank" rel="noopener">Abrir en pantalla completa <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
         </div>
         <div class="steps-sticky" id="steps"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ EMPRESAS ============ -->
+  <section class="sec dark" id="empresas" aria-labelledby="t-emp">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <p class="eyebrow">Eventos de empresa</p>
+        <h2 class="display h2" id="t-emp">También para las empresas <em>que llenan su salón.</em></h2>
+        <p class="lead">Inauguraciones, fiestas de fin de año, convenciones, lanzamientos. Aquí la invitación hace más trabajo: agenda, registro por área, plato de cada persona, bus, credencial y sorteo. Un solo cliente, decenas o cientos de invitados.</p>
+      </div>
+      <div class="ex-top rv" style="--d:1">
+        <div class="ex-tabs" role="tablist" aria-label="Tipo de evento de empresa" id="exTabs"></div>
+      </div>
+      <div class="ex">
+        <div class="ex-info" id="exInfo" aria-live="polite"></div>
+        <div class="ex-phone rv" style="--d:2">
+          <div class="phone" id="exPhone">
+            <div class="screen"><iframe id="exFrame" title="Invitación de evento de empresa" loading="lazy"></iframe></div>
+            <span class="shine" aria-hidden="true"></span>
+          </div>
+          <a class="full-link" id="exLink" href="#" target="_blank" rel="noopener">Abrir en pantalla completa <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+        </div>
+      </div>
+      <div class="ex-more rv">
+        <p>Y cualquier evento de empresa que pase por su salón:</p>
+        <div class="ex-chips"><span>Lanzamiento de producto</span><span>Aniversario de la empresa</span><span>Inauguración de sede</span><span>Congreso o foro</span><span>Cena de gala</span><span>Día de la familia</span><span>Grado de colaboradores</span><span>Rueda de negocios</span><span>Feria o activación</span></div>
+        <p>Los eventos de empresa se cotizan según lo que necesiten (registro por áreas, credencial, sorteo, transporte). Con su marca, sus colores y su logo, sin la nuestra.</p>
       </div>
     </div>
   </section>
@@ -594,6 +750,91 @@ footer img{ height:34px; width:auto; }
         <article class="bcard rv" style="--d:1"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="9" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg></span><h3 class="h3">Fotos y música</h3><p>La galería de la sesión, con visor para ampliar, y una canción de fondo.</p></article>
         <article class="bcard rv" style="--d:2"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></span><h3 class="h3">Álbum compartido</h3><p>Los invitados suben sus fotos: la fiesta vista desde todos lados.</p></article>
         <article class="bcard wide rv" style="--d:3"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><circle cx="7" cy="7" r="1.5"/></svg></span><h3 class="h3">Va con su nombre, no con el nuestro</h3><p>La invitación no lleva la marca de quien la produce. Ustedes la presentan como un servicio de su negocio, al lado del vestido, la decoración o el banquete.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ TRIPLE AVISO ============ -->
+  <section class="sec dark" id="avisos" aria-labelledby="t-av">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <p class="eyebrow">Cada confirmación, en tres lugares</p>
+        <h2 class="display h2" id="t-av">Alguien confirma. <em>El organizador se entera al instante.</em></h2>
+        <p class="lead">Nadie vuelve a llamar a preguntar quién viene. Cuando un invitado confirma, la respuesta queda en una hoja de cálculo, le llega un correo a quien organiza y se abre WhatsApp con el mensaje ya escrito. Pruébenlo aquí.</p>
+      </div>
+      <div class="aviso">
+        <form class="rsvp-card rv" id="rsvpDemo" autocomplete="off">
+          <span class="rk">Así lo ve el invitado</span>
+          <h3>¿Nos acompañas?</h3>
+          <div class="fld"><label for="rdName">Tu nombre</label><input id="rdName" maxlength="40" placeholder="Escribe un nombre" value="Valentina Ríos"></div>
+          <div class="fld"><span class="lb" id="rdYnL">¿Vienes?</span><div class="yn2" role="group" aria-labelledby="rdYnL" id="rdYn"><button type="button" aria-pressed="true" data-v="si">Sí, ahí estaré</button><button type="button" aria-pressed="false" data-v="no">No voy a poder</button></div></div>
+          <div class="fld"><label for="rdSong">Una canción para la fiesta</label><input id="rdSong" maxlength="50" placeholder="Opcional" value="Cali pachanguero"></div>
+          <button class="btn btn--pear" type="submit">Confirmar asistencia</button>
+          <small>Demostración: no se envía nada. En la invitación real pasa exactamente esto.</small>
+        </form>
+        <div class="outs">
+          <div class="out rv" id="oSheet" style="--d:1">
+            <div class="out-h"><span class="lg" style="background:#E6F4EA"><svg viewBox="0 0 24 24" fill="none" stroke="#188038" stroke-width="1.8"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M4 9h16M4 15h16M10 9v12"/></svg></span><span><b>Hoja de cálculo</b><span>La lista se arma sola y cuenta quién viene</span></span><span class="st">En vivo</span></div>
+            <div class="sheet">
+              <div class="tot"><span>Confirmaciones · XV Salomé</span><span id="shTot">Vienen: 3</span></div>
+              <table><thead><tr><th>Hora</th><th>Nombre</th><th>Respuesta</th><th class="hide-s">Canción</th></tr></thead><tbody id="shBody">
+                <tr><td>9:12</td><td>Familia Gómez</td><td>Sí</td><td class="hide-s">La gota fría</td></tr>
+                <tr><td>10:40</td><td>Camilo Restrepo</td><td>Sí</td><td class="hide-s">—</td></tr>
+                <tr><td>11:05</td><td>Andrea Lozano</td><td>No</td><td class="hide-s">—</td></tr>
+                <tr><td>11:31</td><td>Juliana Ortiz</td><td>Sí</td><td class="hide-s">Tusa</td></tr>
+              </tbody></table>
+            </div>
+          </div>
+          <div class="out rv" id="oMail" style="--d:2">
+            <div class="out-h"><span class="lg" style="background:#FCE8E6"><svg viewBox="0 0 24 24" fill="none" stroke="#C5221F" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6l8.5 7 8.5-7"/></svg></span><span><b>Correo al organizador</b><span>Un aviso por cada respuesta, en su Gmail</span></span><span class="st">Al instante</span></div>
+            <div class="mail" id="mailBox">
+              <div class="mail-row"><span class="av" style="background:#4285F4">J</span><p><b>Juliana Ortiz va a tus quince</b> · 1 persona · canción: Tusa</p><time>11:31</time></div>
+              <div class="mail-row"><span class="av" style="background:#F4B400">A</span><p><b>Andrea Lozano no puede ir</b> · dejó un mensaje</p><time>11:05</time></div>
+            </div>
+          </div>
+          <div class="out rv" id="oWa" style="--d:3">
+            <div class="out-h"><span class="lg" style="background:#D9FDD3"><svg viewBox="0 0 24 24" fill="#128C7E"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2z"/></svg></span><span><b>WhatsApp de quien organiza</b><span>Se abre con el mensaje listo: el invitado solo toca enviar</span></span><span class="st">2 segundos</span></div>
+            <div class="wa" id="waBox"><span class="typing" id="waTyping"><i></i><i></i><i></i></span></div>
+          </div>
+        </div>
+      </div>
+      <p class="real-case rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span><b>Funcionando en una invitación real.</b> Unos quince en Cali, diciembre de 2026: cada invitado confirma por su cuenta, la quinceañera recibe el correo y el WhatsApp, y la familia ve la lista completa en su hoja, con el total de quienes vienen. Para el salón o el banquete, ese total es el número de platos.</span></p>
+    </div>
+  </section>
+
+  <!-- ============ POR QUÉ SÍ ============ -->
+  <section class="sec" id="porque-si" aria-labelledby="t-si">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <p class="eyebrow">Para el dueño del negocio</p>
+        <h2 class="display h2" id="t-si">Seis razones para decir que sí <em>antes de terminar el café.</em></h2>
+        <p class="lead">Un salón, un planeador de bodas o un banquete no arriesga nada y gana por cuatro lados: plata, publicidad, operación y cierre de ventas.</p>
+      </div>
+      <div class="yes">
+        <article class="ycard dk rv"><span class="yn">01 · Plata</span><p class="yfig tnum">$100.000 <i>a</i> $160.000</p><h3>De ganancia por cada invitación, sin poner un peso antes.</h3><p>Le cobran al cliente y después hacen el pedido. No compran inventario ni pagan mensualidad.</p></article>
+        <article class="ycard rv" style="--d:1"><span class="yn">02 · Publicidad</span><p class="yfig">Su salón, <i>en cada celular</i></p><h3>Cada invitación lleva su nombre, su dirección y el mapa a todos los invitados.</h3><p>Es publicidad que la familia reparte por ustedes, a gente que justo está pensando en fiestas.</p></article>
+        <article class="ycard rv" style="--d:2"><span class="yn">03 · Operación</span><p class="yfig">El número <i>exacto</i></p><h3>Saben cuántos vienen y qué plato pidió cada uno días antes.</h3><p>Menos comida perdida, mesas bien armadas y sin la llamada de última hora: «¿al final cuántos somos?».</p></article>
+        <article class="ycard rv"><span class="yn">04 · Cierre</span><p class="yfig">El regalo <i>que cierra</i></p><h3>Ofrézcanla incluida a quien reserve este mes.</h3><p>Les cuesta lo que pagan por el plan y les ayuda a cerrar un evento que vale muchas veces más.</p></article>
+        <article class="ycard rv" style="--d:1"><span class="yn">05 · Diferencia</span><p class="yfig">Lo que el <i>de al lado</i> no da</p><h3>Su paquete trae algo que los otros salones no ofrecen.</h3><p>Cuando el cliente compara tres cotizaciones, la suya es la que incluye la invitación.</p></article>
+        <article class="ycard dk rv" style="--d:2"><span class="yn">06 · Cero trabajo</span><p class="yfig">Ustedes <i>venden</i>, nosotros hacemos</p><h3>No diseñan, no imprimen, no reparten, no persiguen confirmaciones.</h3><p>Los cambios de hora, de lugar o de texto los hacemos nosotros, y el link sigue siendo el mismo.</p></article>
+      </div>
+      <div class="reach rv">
+        <div>
+          <h3>¿Cuánta gente ve su salón <em>en un mes?</em></h3>
+          <div class="ctl">
+            <div class="ctl-top"><label for="rEv">Eventos con invitación al mes</label><output id="rEvOut" for="rEv" class="tnum">8</output></div>
+            <input type="range" id="rEv" min="1" max="40" value="8">
+          </div>
+          <div class="ctl">
+            <div class="ctl-top"><label for="rInv">Invitados por evento</label><output id="rInvOut" for="rInv" class="tnum">120</output></div>
+            <input type="range" id="rInv" min="30" max="400" step="10" value="120">
+          </div>
+        </div>
+        <div class="reach-out" aria-live="polite">
+          <b class="tnum" id="rOut">960</b>
+          <span>personas al mes reciben en su celular el nombre y la ubicación de su negocio, y quienes asisten conocen el lugar. Cada punto son 20.</span>
+          <div class="reach-dots" id="rDots" aria-hidden="true"></div>
+        </div>
       </div>
     </div>
   </section>
@@ -795,6 +1036,7 @@ footer img{ height:34px; width:auto; }
         <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.9-4.45 9.91-9.91a9.85 9.85 0 0 0-2.9-7.01A9.82 9.82 0 0 0 12.04 2zm4.52 11.99c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.14.16-.29.18-.54.06-.25-.13-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.5.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.44-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.42-.56-.43h-.47c-.17 0-.43.06-.66.31-.23.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.47-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.1-.23-.16-.48-.29z"/></svg>
         Hablemos por WhatsApp
       </a>
+      <p class="socio-line" id="socioLine" hidden></p>
     </div>
   </section>
 </main>
@@ -1139,7 +1381,9 @@ const FAQ = [
   ['¿La invitación lleva la marca de quien la produce?', 'No. Va sin nuestro nombre, en un link neutro (te-invitamos.link/nombre), para que ustedes la ofrezcan como un servicio propio.'],
   ['¿Sirve si el cliente también quiere tarjetas impresas?', 'Sí. Muchos imprimen pocas tarjetas para los abuelos y los padrinos y mandan la web al resto. También se puede poner un código QR de la invitación en la tarjeta impresa.'],
   ['¿Solo sirve para quince, bodas y grados?', 'Son los tres que más se piden, pero la misma invitación funciona para bautizos, primeras comuniones, baby showers, aniversarios y eventos de empresa.'],
-  ['¿Cuánto tiempo queda activa?', 'Hasta 30 días después del evento en Esencial y hasta 90 en Premium. Después se cierra con un mensaje de agradecimiento.']
+  ['¿Cuánto tiempo queda activa?', 'Hasta 30 días después del evento en Esencial y hasta 90 en Premium. Después se cierra con un mensaje de agradecimiento.'],
+  ['¿A quién le llegan los avisos de cada confirmación?', 'A quien organiza el evento: la fila en su hoja de cálculo, el correo a su Gmail y el mensaje por WhatsApp. Si el salón o el banquete necesita el total para la cocina, la familia le comparte la hoja o le pasamos el resumen.'],
+  ['¿Sirve para clientes que viven fuera de Colombia?', 'Sí. Es un link, así que llega igual a un invitado en Cali que en Madrid o en Houston. También la hacemos en inglés, o en inglés y español en la misma invitación.']
 ];
 FAQ.forEach(([q, a], k) => {
   const w = document.createElement('div'); w.className = 'q rv'; w.style.setProperty('--d', k % 3);
@@ -1150,6 +1394,138 @@ FAQ.forEach(([q, a], k) => {
   btn.addEventListener('click', () => { const o = !w.classList.contains('open'); w.classList.toggle('open', o); btn.setAttribute('aria-expanded', String(o)); });
   $('#faq').append(w); rvObs.observe(w);
 });
+
+/* ================= días que faltan (aviso del hero) ================= */
+(function(){
+  const d = Math.ceil((new Date('2027-04-17T19:30:00-05:00') - Date.now()) / 864e5);
+  const el = $('#tfDays'); if (el && d > 0) el.textContent = 'Faltan ' + d + (d === 1 ? ' día' : ' días');
+})();
+
+/* ================= EMPRESAS ================= */
+const CHK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>';
+const EMP = [
+  { k: 'inaug', tab: 'Inauguración', chip: 'Caso real', real: true,
+    url: 'https://cotizaciones.blackmouth.agency/sabor-lechon/inauguracion/',
+    t: 'Una lechonería en Buga abre <em>sus puertas.</em>',
+    p: 'Sabor Lechón, octubre de 2026. Se abre rompiendo un sello de lacre con forma de hocico, suena salsa, las pizarras de la receta se recorren con el dedo y el invitado corta la cinta para guardar la fecha.',
+    f: ['Sello que se rompe con sonido y música', 'Video del producto en la portada', 'Pase para cortar la cinta', 'Confirmación al WhatsApp del local'],
+    who: '<b>Quién la compra:</b> el dueño de un negocio que abre, una sede nueva, una tienda que se renueva.' },
+  { k: 'cierre', tab: 'Cierre de año', chip: 'Muestra',
+    url: '../muestras/empresa-cierre/',
+    t: 'La fiesta de fin de año, <em>sin una sola llamada.</em>',
+    p: 'Abre con un pase de acceso al que se le arranca el talón. Cada persona confirma con su área, su plato, el bus y si va acompañada, y recibe su pase con número para la rifa.',
+    f: ['Agenda que marca lo que está pasando', 'Confirmación por área, con plato y bus', 'Tablero: qué área va completa', 'Rifa y fotos de después de la fiesta'],
+    who: '<b>Quién la compra:</b> talento humano o gerencia. Diciembre es temporada alta.' },
+  { k: 'verbena', tab: 'Fiesta de fin de año', chip: 'Muestra',
+    url: '../muestras/empresa-verbena/',
+    t: 'Una verbena caleña <em>para todo el equipo.</em>',
+    p: 'La versión de fiesta: banderines, bombillos, papel picado al entrar, chiva y tómbola. Las áreas compiten por llegar completas y la rifa gira en la pantalla del celular.',
+    f: ['Apertura con papel picado', 'Carrera de áreas por confirmar', 'Tómbola para la rifa', 'Horarios de la chiva por sede'],
+    who: '<b>Quién la compra:</b> empresas que quieren una fiesta con identidad propia, no un correo con un PDF.' },
+  { k: 'conv', tab: 'Convención', chip: 'Muestra nueva',
+    url: '../muestras/empresa-convencion/',
+    t: 'Una convención comercial <em>con credencial.</em>',
+    p: 'Todo el día en una página: registro y desayuno, resultados, lanzamientos, talleres por regional y la noche de premios. Cada persona confirma con su regional y su almuerzo, y recibe su credencial.',
+    f: ['Agenda del día completo', 'Confirmación por regional y almuerzo', 'Bus desde los hoteles', 'Sorteo en la noche de premios'],
+    who: '<b>Quién la compra:</b> gerencia comercial o mercadeo de empresas con equipos en varias ciudades.' }
+];
+const exTabs = $('#exTabs'), exInfo = $('#exInfo'), exFrame = $('#exFrame'), exLink = $('#exLink');
+let exK = -1, exLoaded = false;
+function exShow(i){
+  if (i === exK) return; exK = i;
+  const x = EMP[i];
+  $$('button', exTabs).forEach((b, n) => { b.setAttribute('aria-selected', String(n === i)); b.tabIndex = n === i ? 0 : -1; });
+  exInfo.innerHTML = '<span class="chip' + (x.real ? '' : ' m') + '">' + x.chip + '</span><h3>' + x.t + '</h3><p></p><ul class="ex-feats">' +
+    x.f.map(s => '<li>' + CHK + '<span></span></li>').join('') + '</ul><p class="ex-who">' + x.who + '</p>';
+  $('p', exInfo).textContent = x.p;
+  $$('.ex-feats span', exInfo).forEach((s, n) => { s.textContent = x.f[n]; });
+  exInfo.classList.remove('ex-anim'); void exInfo.offsetWidth; exInfo.classList.add('ex-anim');
+  exLink.href = x.url;
+  if (exLoaded) exFrame.src = x.url;
+}
+EMP.forEach((x, i) => {
+  const b = document.createElement('button');
+  b.type = 'button'; b.setAttribute('role', 'tab'); b.textContent = x.tab;
+  b.addEventListener('click', () => exShow(i));
+  b.addEventListener('keydown', e => {
+    if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+    const n = (i + (e.key === 'ArrowRight' ? 1 : EMP.length - 1)) % EMP.length;
+    exTabs.children[n].focus(); exShow(n);
+  });
+  exTabs.append(b);
+});
+exShow(0);
+new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { exLoaded = true; exFrame.src = EMP[exK].url; o.disconnect(); } }, { rootMargin: '300px 0px' }).observe($('#empresas'));
+
+/* ================= TRIPLE AVISO ================= */
+(function(){
+  const form = $('#rsvpDemo'), body = $('#shBody'), tot = $('#shTot'), mail = $('#mailBox'), wa = $('#waBox'), typing = $('#waTyping');
+  let vienen = 3, voy = 'si', busy = false;
+  seg($('#rdYn'), v => { voy = v; });
+  const hora = () => { const d = new Date(); return d.getHours() + ':' + String(d.getMinutes()).padStart(2, '0'); };
+  const flash = el => { el.classList.add('flash'); setTimeout(() => { el.classList.remove('flash'); el.classList.add('done'); }, 1500); };
+  const wait = ms => new Promise(r => setTimeout(r, reduced ? 0 : ms));
+  form.addEventListener('submit', async e => {
+    e.preventDefault(); if (busy) return; busy = true;
+    const nombre = ($('#rdName').value.trim() || 'Un invitado').slice(0, 40), cancion = $('#rdSong').value.trim(), h = hora(), si = voy === 'si';
+    await wait(350);
+    const tr = document.createElement('tr'); tr.className = 'new';
+    [h, nombre, si ? 'Sí' : 'No', cancion || '—'].forEach((v, n) => { const td = document.createElement('td'); td.textContent = v; if (n === 3) td.className = 'hide-s'; tr.append(td); });
+    body.append(tr); if (body.children.length > 5) body.firstElementChild.remove();
+    if (si) vienen++; tot.textContent = 'Vienen: ' + vienen; flash($('#oSheet'));
+    await wait(700);
+    const row = document.createElement('div'); row.className = 'mail-row new';
+    row.innerHTML = '<span class="av"></span><p><b></b><span></span></p><time></time>';
+    $('.av', row).textContent = nombre.charAt(0).toUpperCase();
+    $('b', row).textContent = si ? nombre + ' va a tus quince' : nombre + ' no puede ir';
+    $('p span', row).textContent = si ? ' · 1 persona' + (cancion ? ' · canción: ' + cancion : '') : ' · gracias por avisar';
+    $('time', row).textContent = h;
+    mail.prepend(row); if (mail.children.length > 3) mail.lastElementChild.remove();
+    flash($('#oMail'));
+    typing.classList.add('on');
+    await wait(1500);
+    typing.classList.remove('on');
+    const b = document.createElement('div'); b.className = 'bub';
+    b.textContent = (si ? '🌸 ¡Confirmo! Soy ' + nombre + ' y voy a tus quince.' + (cancion ? '\n🎵 Canción: ' + cancion : '') : 'Hola, soy ' + nombre + '. Esta vez no voy a poder ir, ¡que la pases increíble!');
+    const t = document.createElement('time'); t.textContent = h + ' ✓✓'; b.append(t);
+    wa.insertBefore(b, typing); while (wa.querySelectorAll('.bub').length > 2) wa.querySelector('.bub').remove();
+    flash($('#oWa'));
+    toast(si ? 'Listo: hoja, correo y WhatsApp' : 'También se registra quien no puede ir');
+    busy = false;
+  });
+})();
+
+/* ================= ALCANCE DEL SALÓN ================= */
+(function(){
+  const ev = $('#rEv'), inv = $('#rInv'), out = $('#rOut'), dots = $('#rDots');
+  let last = -1;
+  const run = () => {
+    [ev, inv].forEach(r => r.style.setProperty('--p', ((r.value - r.min) / (r.max - r.min) * 100) + '%'));
+    $('#rEvOut').textContent = ev.value; $('#rInvOut').textContent = inv.value;
+    const n = ev.value * inv.value;
+    tween(out, n, v => Math.round(v).toLocaleString('es-CO'));
+    const k = Math.min(Math.round(n / 20), 300);
+    if (k !== last) { last = k; dots.innerHTML = Array.from({ length: k }, (_, j) => '<i style="--k:' + j + '"></i>').join(''); }
+  };
+  [ev, inv].forEach(r => r.addEventListener('input', run));
+  new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { run(); o.disconnect(); } }, { threshold: .3 }).observe($('.reach'));
+  if (fine && !reduced) $$('.ycard').forEach(c => c.addEventListener('pointermove', e => {
+    const r = c.getBoundingClientRect();
+    c.style.setProperty('--mx', (e.clientX - r.left) + 'px'); c.style.setProperty('--my', (e.clientY - r.top) + 'px');
+  }));
+})();
+
+/* ================= link de socio: ?wa=57XXXXXXXXXX&socio=Nombre ================= */
+(function(){
+  const q = new URLSearchParams(location.search);
+  const num = (q.get('wa') || '').replace(/\D/g, ''), nom = (q.get('socio') || '').trim().slice(0, 40);
+  if (num.length < 10) return;
+  const txt = 'Hola' + (nom ? ' ' + nom : '') + ', vi la página de las invitaciones web y quiero más información para mi negocio.';
+  const href = 'https://api.whatsapp.com/send?phone=' + num + '&text=' + encodeURIComponent(txt);
+  $$('a[href*="wa.link/vbasvv"]').forEach(a => { a.href = href; });
+  if (nom) { const l = $('#socioLine'); l.innerHTML = 'Les atiende <b></b>, asesor del programa de aliados.'; $('b', l).textContent = nom; l.hidden = false; }
+  $$('a[href="../"]').forEach(a => { a.href = '../?wa=' + num + (nom ? '&aliado=' + encodeURIComponent(nom) : ''); });
+})();
 
 /* ================= celebración ================= */
 const bc = $('#burst'), bx = bc.getContext('2d');

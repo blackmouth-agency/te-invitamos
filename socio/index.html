@@ -1,0 +1,573 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Programa de socios · Invitaciones web</title>
+<meta name="description" content="Presentación para socios comerciales: cómo funciona, cuánto se gana y por qué los salones dicen que sí.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#1F1633">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%231F1633'/%3E%3Cpath d='M7 11h18v12H7z' fill='none' stroke='%23CBD83B' stroke-width='2'/%3E%3Cpath d='M7 11l9 7 9-7' fill='none' stroke='%23A88AED' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..600&family=Manrope:wght@400;500;600;700;800&display=swap">
+<style>
+/* Presentación para socios: diapositivas a pantalla completa que también se leen con scroll.
+   Misma paleta del programa de aliados. */
+:root{
+  color-scheme:only light;
+  --ivory:#FFFEEC; --ivory-2:#F7F4DE; --lav:#EBDEFC; --indigo:#A88AED; --violet:#5B3FC0; --pear:#CBD83B; --mint:#B1E4E3;
+  --ink:#1F1633; --ink-2:#2C2147; --ink-3:#3A2E58; --mute:#5E586E; --mute-d:#B8B0C9;
+  --line:rgba(31,22,51,.12); --line-d:rgba(255,254,236,.14);
+  --f-d:"Fraunces", Georgia, serif; --f-t:"Manrope", "Segoe UI", system-ui, sans-serif;
+  --ease:cubic-bezier(.22,.9,.28,1); --spring:cubic-bezier(.34,1.56,.64,1);
+}
+*,*::before,*::after{ box-sizing:border-box; }
+html{ scroll-snap-type:y proximity; overflow-x:clip; }
+body{ margin:0; background:var(--ivory); color:var(--ink); font-family:var(--f-t); font-size:17px; line-height:1.55; -webkit-font-smoothing:antialiased; overflow-x:clip; }
+h1,h2,h3,p,ul,ol{ margin:0; } ul,ol{ padding:0; list-style:none; }
+img{ max-width:100%; display:block; } a{ color:inherit; } button{ font:inherit; color:inherit; }
+.tnum{ font-variant-numeric:tabular-nums lining-nums; }
+
+.slide{ min-height:100svh; scroll-snap-align:start; position:relative; display:flex; align-items:center; padding-block:clamp(84px, 11vh, 110px) clamp(56px, 8vh, 80px); overflow:hidden; isolation:isolate; }
+.in{ width:100%; max-width:1180px; margin:0 auto; padding-inline:clamp(16px, 4vw, 48px); }
+.dark{ background:var(--ink); color:var(--ivory); }
+.lav{ background:var(--lav); }
+.kick{ display:inline-flex; align-items:center; gap:10px; font-weight:800; font-size:12px; letter-spacing:.2em; text-transform:uppercase; color:var(--violet); }
+.kick::before{ content:""; width:22px; height:2px; background:currentColor; }
+.dark .kick{ color:var(--pear); }
+.t{ font-family:var(--f-d); font-weight:500; font-variation-settings:"opsz" 144, "SOFT" 60; letter-spacing:-.025em; line-height:.98; text-wrap:balance; font-size:clamp(36px, 5vw, 66px); margin-top:18px; max-width:900px; }
+.t em{ font-style:italic; font-weight:400; color:var(--violet); }
+.dark .t em{ color:var(--indigo); }
+.sub{ margin-top:22px; font-size:clamp(17px, 1.8vw, 20px); color:var(--mute); max-width:640px; text-wrap:pretty; }
+.dark .sub{ color:var(--mute-d); }
+.n{ position:absolute; top:clamp(84px, 11vh, 110px); right:clamp(16px, 4vw, 48px); font-family:var(--f-d); font-style:italic; font-size:15px; color:var(--mute); }
+.dark .n{ color:var(--mute-d); }
+@media (max-width:700px){ .n{ display:none; } }
+
+.btn{ display:inline-flex; align-items:center; gap:10px; padding:16px 26px; border-radius:100px; border:0; cursor:pointer; text-decoration:none; font-weight:700; font-size:15px; background:var(--ink); color:var(--ivory); transition:transform .45s var(--spring); }
+.btn:hover{ transform:translateY(-2px); }
+.btn--pear{ background:var(--pear); color:var(--ink); }
+.btn--ghost{ background:transparent; box-shadow:inset 0 0 0 1.5px var(--line-d); color:var(--ivory); }
+.btn:focus-visible, button:focus-visible{ outline:3px solid var(--violet); outline-offset:3px; }
+.btn svg{ width:18px; height:18px; }
+
+/* barra */
+.bar{ position:fixed; top:0; left:0; right:0; z-index:40; height:64px; display:flex; align-items:center; justify-content:space-between; gap:16px; padding-inline:clamp(16px, 4vw, 48px); background:rgba(255,254,236,.82); -webkit-backdrop-filter:blur(14px); backdrop-filter:blur(14px); box-shadow:0 1px 0 var(--line); transition:background .4s ease, box-shadow .4s ease; }
+.bar.on-dark{ background:rgba(31,22,51,.78); box-shadow:0 1px 0 var(--line-d); }
+.bar img{ height:30px; width:auto; transition:filter .4s ease; }
+.bar.on-dark img{ filter:brightness(0) invert(1); }
+.bar span{ font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--mute); padding-left:12px; border-left:1px solid var(--line); }
+.bar.on-dark span{ color:var(--mute-d); border-color:var(--line-d); }
+.bar .l{ display:flex; align-items:center; gap:12px; }
+.bar .count{ font-family:var(--f-d); font-style:italic; font-size:15px; color:var(--mute); }
+.bar.on-dark .count{ color:var(--mute-d); }
+@media (max-width:520px){ .bar span{ display:none; } }
+.prog{ position:fixed; top:0; left:0; height:3px; width:100%; z-index:41; transform-origin:0 50%; transform:scaleX(0); background:linear-gradient(90deg, var(--indigo), var(--pear)); }
+.dots{ position:fixed; right:14px; top:50%; transform:translateY(-50%); z-index:39; display:flex; flex-direction:column; gap:10px; }
+.dots button{ width:10px; height:10px; border-radius:50%; border:0; padding:0; cursor:pointer; background:rgba(31,22,51,.2); transition:transform .3s var(--spring), background .3s ease; }
+.dots.on-dark button{ background:rgba(255,254,236,.25); }
+.dots button.on{ background:var(--violet); transform:scale(1.4); }
+.dots.on-dark button.on{ background:var(--pear); }
+@media (max-width:900px){ .dots{ display:none; } }
+
+/* reveal */
+.rv{ opacity:0; transform:translateY(26px); transition:opacity .9s var(--ease), transform .9s var(--ease); transition-delay:calc(var(--d, 0) * 90ms); }
+.rv.vis{ opacity:1; transform:none; }
+
+/* portada */
+.cover{ background:radial-gradient(60% 70% at 85% 30%, rgba(168,138,237,.38), transparent 70%), radial-gradient(50% 60% at 10% 100%, rgba(203,216,59,.28), transparent 70%), var(--ink); color:var(--ivory); }
+.cover .t{ font-size:clamp(44px, 8vw, 112px); max-width:1000px; }
+.cover .t em{ color:var(--indigo); } .cover .sub{ color:var(--mute-d); } .cover .kick{ color:var(--pear); }
+.cover .ctas{ display:flex; gap:12px; flex-wrap:wrap; margin-top:36px; }
+.cover .meta{ margin-top:46px; display:flex; flex-wrap:wrap; gap:10px 28px; color:var(--mute-d); font-size:14px; }
+.cover .meta b{ color:var(--ivory); }
+
+/* producto */
+.two{ display:grid; gap:44px; align-items:center; grid-template-columns:minmax(0, 1fr); }
+@media (min-width:960px){ .two{ grid-template-columns:1.1fr .9fr; gap:70px; } }
+.phone{ --w:290px; --s:.7253; width:var(--w); aspect-ratio:375/812; border-radius:42px; padding:9px; background:linear-gradient(145deg, #3A2E58, #120C22); position:relative; box-shadow:0 50px 90px -30px rgba(31,22,51,.55); justify-self:center; max-width:100%; }
+.phone .scr{ width:100%; height:100%; border-radius:33px; overflow:hidden; position:relative; background:var(--lav); }
+.phone iframe{ position:absolute; top:0; left:0; width:375px; height:812px; border:0; transform-origin:0 0; transform:scale(var(--s)); }
+.phone::after{ content:""; position:absolute; top:18px; left:50%; width:78px; height:21px; border-radius:20px; background:#120C22; transform:translateX(-50%); z-index:3; }
+@media (max-width:360px){ .phone{ --w:270px; --s:.672; } }
+.pts{ display:grid; gap:14px; margin-top:30px; }
+.pts li{ display:grid; grid-template-columns:44px 1fr; gap:14px; align-items:start; }
+.pts i{ width:44px; height:44px; border-radius:14px; display:grid; place-items:center; background:var(--lav); color:var(--violet); font-style:normal; font-weight:800; }
+.pts b{ display:block; font-size:17px; }
+.pts span{ color:var(--mute); font-size:15.5px; }
+
+/* cadena */
+.seg{ display:inline-flex; gap:6px; padding:5px; border-radius:100px; background:rgba(255,254,236,.07); box-shadow:inset 0 0 0 1px var(--line-d); margin-top:30px; }
+.seg button{ border:0; cursor:pointer; padding:10px 18px; border-radius:100px; background:transparent; font-weight:700; font-size:14px; color:var(--mute-d); transition:background .3s ease, color .3s ease; }
+.seg button[aria-pressed="true"]{ background:var(--ivory); color:var(--ink); }
+.chain{ margin-top:34px; display:grid; gap:14px; grid-template-columns:minmax(0, 1fr); position:relative; }
+@media (min-width:900px){ .chain{ grid-template-columns:repeat(4, 1fr); gap:18px; } }
+.node{ border-radius:24px; padding:24px 22px; background:var(--ink-2); box-shadow:inset 0 0 0 1px var(--line-d); display:flex; flex-direction:column; gap:10px; position:relative; min-width:0; }
+.node.me{ background:var(--pear); color:var(--ink); box-shadow:0 30px 60px -30px rgba(203,216,59,.7); }
+.node small{ font-size:11.5px; letter-spacing:.12em; text-transform:uppercase; font-weight:800; color:var(--mute-d); }
+.node.me small{ color:var(--ink-3); }
+.node h3{ font-family:var(--f-d); font-weight:500; font-size:26px; line-height:1.05; letter-spacing:-.015em; }
+.node p{ font-size:14.5px; color:var(--mute-d); }
+.node.me p{ color:var(--ink-3); }
+.node .pr{ font-family:var(--f-d); font-size:30px; letter-spacing:-.02em; margin-top:auto; padding-top:10px; border-top:1px solid var(--line-d); transition:opacity .25s ease; }
+.node.me .pr{ border-color:rgba(31,22,51,.18); }
+.node .pr span{ display:block; font-family:var(--f-t); font-size:12px; letter-spacing:.04em; color:var(--mute-d); margin-top:2px; }
+.node.me .pr span{ color:var(--ink-3); }
+@media (min-width:900px){ .node:not(:last-child)::after{ content:"→"; position:absolute; right:-17px; top:50%; transform:translateY(-50%); z-index:2; font-size:18px; color:var(--pear); } }
+.gains{ margin-top:26px; display:grid; gap:12px; grid-template-columns:minmax(0, 1fr); }
+@media (min-width:760px){ .gains{ grid-template-columns:repeat(3, 1fr); } }
+.gain{ border-radius:18px; padding:16px 18px; background:rgba(255,254,236,.06); display:flex; flex-direction:column; gap:2px; }
+.gain b{ font-family:var(--f-d); font-weight:500; font-size:28px; color:var(--pear); letter-spacing:-.02em; }
+.gain span{ font-size:14px; color:var(--mute-d); }
+
+/* razones */
+.whys{ margin-top:38px; display:grid; gap:14px; grid-template-columns:minmax(0, 1fr); }
+@media (min-width:700px){ .whys{ grid-template-columns:repeat(2, 1fr); } }
+@media (min-width:1080px){ .whys{ grid-template-columns:repeat(3, 1fr); } }
+.why{ border-radius:22px; padding:24px 22px; background:var(--ivory); box-shadow:inset 0 0 0 1px var(--line); display:flex; flex-direction:column; gap:8px; }
+.why em{ font-family:var(--f-d); font-style:italic; color:var(--violet); font-size:14px; }
+.why h3{ font-family:var(--f-d); font-weight:500; font-size:24px; line-height:1.1; letter-spacing:-.015em; }
+.why p{ color:var(--mute); font-size:15px; }
+
+/* simulador */
+.sim{ margin-top:34px; display:grid; gap:22px; grid-template-columns:minmax(0, 1fr); }
+@media (min-width:980px){ .sim{ grid-template-columns:1fr 1fr; gap:28px; } }
+.sim-in{ border-radius:26px; background:var(--ivory); box-shadow:inset 0 0 0 1px var(--line); padding:clamp(20px, 3vw, 34px); display:flex; flex-direction:column; gap:20px; min-width:0; }
+.presets{ display:flex; flex-wrap:wrap; gap:8px; }
+.presets button{ border:0; cursor:pointer; padding:9px 15px; border-radius:100px; background:var(--ivory-2); box-shadow:inset 0 0 0 1px var(--line); font-weight:700; font-size:13.5px; color:var(--mute); }
+.presets button[aria-pressed="true"]{ background:var(--ink); color:var(--ivory); box-shadow:none; }
+.ctl{ display:grid; gap:6px; }
+.ctl-top{ display:flex; justify-content:space-between; gap:12px; align-items:baseline; }
+.ctl label{ font-weight:700; font-size:14.5px; }
+.ctl output{ font-family:var(--f-d); font-size:24px; color:var(--violet); line-height:1; }
+.ctl small{ color:var(--mute); font-size:13px; }
+input[type=range]{ -webkit-appearance:none; appearance:none; width:100%; height:8px; border-radius:8px; margin:8px 0; background:linear-gradient(90deg, var(--violet) 0%, var(--indigo) var(--p, 50%), rgba(31,22,51,.1) var(--p, 50%)); cursor:pointer; }
+input[type=range]::-webkit-slider-thumb{ -webkit-appearance:none; width:26px; height:26px; border-radius:50%; background:var(--pear); border:4px solid var(--ivory); box-shadow:0 4px 14px rgba(31,22,51,.35); }
+input[type=range]::-moz-range-thumb{ width:20px; height:20px; border-radius:50%; background:var(--pear); border:4px solid var(--ivory); }
+.sim-out{ border-radius:26px; background:var(--ink); color:var(--ivory); padding:clamp(20px, 3vw, 34px); display:flex; flex-direction:column; gap:18px; position:relative; overflow:hidden; min-width:0; }
+.sim-out::before{ content:""; position:absolute; width:420px; height:420px; right:-160px; top:-200px; border-radius:50%; background:radial-gradient(circle, rgba(203,216,59,.3), transparent 65%); pointer-events:none; }
+.sim-out > *{ position:relative; }
+.sim-out .lbl{ font-size:12px; font-weight:800; letter-spacing:.16em; text-transform:uppercase; color:var(--pear); }
+.big{ font-family:var(--f-d); font-weight:500; font-size:clamp(46px, 7vw, 84px); line-height:.95; letter-spacing:-.035em; color:var(--pear); word-break:break-word; }
+.mo{ font-family:var(--f-d); font-size:clamp(24px, 3vw, 32px); }
+.mo span{ font-family:var(--f-t); font-size:14px; color:var(--mute-d); }
+.split{ display:grid; gap:1px; background:var(--line-d); border-radius:16px; overflow:hidden; }
+.split div{ background:var(--ink-2); padding:12px 14px; display:flex; justify-content:space-between; gap:12px; font-size:14.5px; }
+.split div b{ font-variant-numeric:tabular-nums; white-space:nowrap; }
+.sim-out .foot{ font-size:12.5px; color:var(--mute-d); }
+
+/* exterior */
+.world{ margin-top:36px; display:grid; gap:16px; grid-template-columns:minmax(0, 1fr); }
+@media (min-width:900px){ .world{ grid-template-columns:repeat(3, 1fr); } }
+.cty{ border-radius:24px; padding:26px 24px; background:var(--ink-2); box-shadow:inset 0 0 0 1px var(--line-d); display:flex; flex-direction:column; gap:10px; }
+.cty .code{ font-family:var(--f-d); font-style:italic; font-size:44px; line-height:1; color:var(--indigo); }
+.cty h3{ font-size:19px; font-weight:800; }
+.cty p{ color:var(--mute-d); font-size:15px; }
+.cty .pp{ margin-top:auto; padding-top:12px; border-top:1px solid var(--line-d); display:flex; justify-content:space-between; gap:10px; font-size:14.5px; }
+.cty .pp b{ color:var(--pear); font-variant-numeric:tabular-nums; }
+.args{ margin-top:26px; display:grid; gap:10px; grid-template-columns:minmax(0, 1fr); }
+@media (min-width:760px){ .args{ grid-template-columns:1fr 1fr; } }
+.args li{ display:grid; grid-template-columns:22px 1fr; gap:10px; font-size:15.5px; color:var(--ivory); }
+.args svg{ width:18px; height:18px; color:var(--pear); margin-top:3px; }
+
+/* triple aviso */
+.flow3{ margin-top:38px; display:grid; gap:18px; align-items:center; grid-template-columns:minmax(0, 1fr); }
+@media (min-width:960px){ .flow3{ grid-template-columns:.8fr 120px 1.2fr; } }
+.src{ border-radius:24px; padding:24px; background:var(--ivory); box-shadow:inset 0 0 0 1px var(--line); display:flex; flex-direction:column; gap:10px; }
+.src b{ font-family:var(--f-d); font-weight:500; font-size:26px; }
+.src p{ color:var(--mute); font-size:15px; }
+.wire{ height:60px; position:relative; }
+@media (min-width:960px){ .wire{ height:240px; } }
+.wire svg{ width:100%; height:100%; }
+.wire path{ fill:none; stroke:var(--indigo); stroke-width:2; stroke-dasharray:6 8; animation:flow 1.2s linear infinite; }
+@keyframes flow{ to{ stroke-dashoffset:-28; } }
+.dests{ display:grid; gap:12px; }
+.dest{ display:grid; grid-template-columns:48px 1fr; gap:14px; align-items:center; border-radius:20px; padding:16px 18px; background:var(--ivory); box-shadow:inset 0 0 0 1px var(--line); }
+.dest i{ width:48px; height:48px; border-radius:15px; display:grid; place-items:center; }
+.dest i svg{ width:24px; height:24px; }
+.dest b{ display:block; font-size:16.5px; }
+.dest span{ color:var(--mute); font-size:14.5px; }
+.case{ margin-top:24px; font-size:15px; color:var(--ink-3); max-width:760px; }
+
+/* empresas */
+.ent{ margin-top:36px; display:grid; gap:14px; grid-template-columns:minmax(0, 1fr); }
+@media (min-width:700px){ .ent{ grid-template-columns:repeat(2, 1fr); } }
+@media (min-width:1080px){ .ent{ grid-template-columns:repeat(4, 1fr); } }
+.ent a{ text-decoration:none; border-radius:22px; padding:22px; background:var(--ink-2); box-shadow:inset 0 0 0 1px var(--line-d); display:flex; flex-direction:column; gap:8px; transition:transform .45s var(--spring), background .3s ease; }
+.ent a:hover{ transform:translateY(-4px); background:var(--ink-3); }
+.ent em{ font-style:normal; font-size:11.5px; font-weight:800; letter-spacing:.1em; text-transform:uppercase; color:var(--pear); }
+.ent b{ font-family:var(--f-d); font-weight:500; font-size:23px; line-height:1.1; }
+.ent span{ color:var(--mute-d); font-size:14.5px; }
+.ent .go{ margin-top:auto; font-size:13.5px; font-weight:700; color:var(--indigo); }
+
+/* kit */
+.kit{ margin-top:34px; display:grid; gap:22px; grid-template-columns:minmax(0, 1fr); }
+@media (min-width:980px){ .kit{ grid-template-columns:1fr 1fr; } }
+.kit ul{ display:grid; gap:10px; }
+.kit li{ display:grid; grid-template-columns:22px 1fr; gap:12px; padding:14px 16px; border-radius:16px; background:var(--ivory); box-shadow:inset 0 0 0 1px var(--line); font-size:15.5px; }
+.kit li svg{ width:20px; height:20px; color:var(--violet); margin-top:2px; }
+.gen{ border-radius:24px; padding:24px; background:var(--ink); color:var(--ivory); display:flex; flex-direction:column; gap:14px; min-width:0; }
+.gen h3{ font-family:var(--f-d); font-weight:500; font-size:26px; }
+.gen p{ color:var(--mute-d); font-size:14.5px; }
+.gen label{ font-size:13px; font-weight:700; color:var(--mute-d); }
+.gen input{ font:inherit; font-size:16px; padding:12px 14px; border-radius:12px; border:0; background:var(--ink-2); color:var(--ivory); box-shadow:inset 0 0 0 1px var(--line-d); width:100%; }
+.gen input:focus{ outline:0; box-shadow:inset 0 0 0 2px var(--pear); }
+.gen code{ display:block; font-size:13px; padding:12px 14px; border-radius:12px; background:rgba(203,216,59,.12); color:var(--pear); word-break:break-all; }
+.gen .row{ display:flex; gap:10px; flex-wrap:wrap; }
+
+/* reglas y pasos */
+.rules{ margin-top:34px; display:grid; gap:12px; grid-template-columns:minmax(0, 1fr); }
+@media (min-width:860px){ .rules{ grid-template-columns:1fr 1fr; } }
+.rules li{ border-radius:18px; padding:18px 20px; background:var(--ivory); box-shadow:inset 0 0 0 1px var(--line); font-size:15.5px; color:var(--ink-3); }
+.rules li b{ color:var(--ink); display:block; font-size:16.5px; margin-bottom:2px; }
+.steps{ margin-top:36px; display:grid; gap:16px; grid-template-columns:minmax(0, 1fr); counter-reset:s; }
+@media (min-width:900px){ .steps{ grid-template-columns:repeat(3, 1fr); } }
+.steps li{ border-radius:24px; padding:26px 24px; background:var(--ink-2); box-shadow:inset 0 0 0 1px var(--line-d); display:flex; flex-direction:column; gap:8px; counter-increment:s; }
+.steps li::before{ content:counter(s); font-family:var(--f-d); font-style:italic; font-size:44px; line-height:1; color:var(--pear); }
+.steps b{ font-size:18px; }
+.steps span{ color:var(--mute-d); font-size:15px; }
+.end .ctas{ display:flex; gap:12px; flex-wrap:wrap; margin-top:34px; }
+.prop{ display:inline-block; margin-top:14px; font-size:12.5px; color:var(--mute); }
+.dark .prop{ color:var(--mute-d); }
+
+.toast{ position:fixed; left:50%; bottom:24px; transform:translate(-50%, 20px); z-index:70; background:var(--ink); color:var(--ivory); padding:12px 20px; border-radius:100px; font-size:14.5px; font-weight:600; opacity:0; pointer-events:none; transition:opacity .35s ease, transform .45s var(--spring); }
+.toast.show{ opacity:1; transform:translate(-50%, 0); }
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{ animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; }
+  .rv{ opacity:1; transform:none; }
+  html{ scroll-snap-type:none; }
+}
+</style>
+</head>
+<body>
+<div class="prog" id="prog" aria-hidden="true"></div>
+<header class="bar on-dark" id="bar">
+  <div class="l"><img src="../aliados/media/lazefore-horizontal.png" alt="Lazefore" width="1550" height="324"><span>Programa de socios</span></div>
+  <span class="count tnum" id="count" aria-live="polite">1 / 11</span>
+</header>
+<nav class="dots on-dark" id="dots" aria-label="Diapositivas"></nav>
+
+<main>
+  <!-- 1 -->
+  <section class="slide cover" data-dark aria-label="Portada">
+    <div class="in">
+      <p class="kick rv">Para socios comerciales</p>
+      <h1 class="t rv" style="--d:1">Cada salón que conoces puede vender invitaciones. <em>Tú ganas en todas.</em></h1>
+      <p class="sub rv" style="--d:2">Invitaciones web para quince años, bodas, grados y eventos de empresa. Nosotros las diseñamos y las producimos. Los salones, los planeadores de bodas y los banquetes las ofrecen a sus clientes. Tú armas esa red.</p>
+      <div class="ctas rv" style="--d:3">
+        <button class="btn btn--pear" type="button" data-go="1">Empezar <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        <a class="btn btn--ghost" href="../aliados/" target="_blank" rel="noopener">Ver la página para salones</a>
+      </div>
+      <p class="meta rv" style="--d:4"><span>Use <b>← →</b> o baje con el scroll</span><span>Diciembre de 2026</span></p>
+    </div>
+  </section>
+
+  <!-- 2 -->
+  <section class="slide" aria-label="El producto">
+    <span class="n">02</span>
+    <div class="in two">
+      <div>
+        <p class="kick rv">El producto</p>
+        <h2 class="t rv" style="--d:1">Una invitación que llega por WhatsApp <em>y trabaja sola.</em></h2>
+        <ul class="pts">
+          <li class="rv" style="--d:2"><i>1</i><span><b>Diseñada desde un detalle real</b>El vestido, el lugar, una historia. Sin plantillas: ninguna se parece a otra.</span></li>
+          <li class="rv" style="--d:3"><i>2</i><span><b>Confirmaciones sin llamadas</b>Cada respuesta llega a una hoja de cálculo, al correo y al WhatsApp de quien organiza.</span></li>
+          <li class="rv" style="--d:4"><i>3</i><span><b>Más barata que imprimir</b>Desde $250.000 para todos los invitados. 50 tarjetas impresas cuestan de $300.000 a $1.000.000 en Cali.</span></li>
+        </ul>
+      </div>
+      <div class="phone rv" style="--d:2"><div class="scr"><iframe src="../muestras/xv/" title="Muestra de invitación de quince años" loading="lazy"></iframe></div></div>
+    </div>
+  </section>
+
+  <!-- 3 -->
+  <section class="slide dark" data-dark aria-label="La cadena">
+    <span class="n">03</span>
+    <div class="in">
+      <p class="kick rv">Cómo se reparte</p>
+      <h2 class="t rv" style="--d:1">Cuatro eslabones. <em>Todos ganan.</em></h2>
+      <div class="seg rv" style="--d:2" role="group" aria-label="Plan" id="chainPlan"><button type="button" aria-pressed="true" data-v="E">Esencial</button><button type="button" aria-pressed="false" data-v="P">Premium</button></div>
+      <div class="chain">
+        <div class="node rv" style="--d:2"><small>Nosotros</small><h3>Producimos</h3><p>Diseño, armado, cambios, confirmaciones y soporte.</p><p class="pr tnum" data-k="costo"></p></div>
+        <div class="node me rv" style="--d:3"><small>Tú · socio</small><h3>Armas la red</h3><p>Consigues salones, planeadores y banquetes, y los acompañas.</p><p class="pr tnum" data-k="socio"></p></div>
+        <div class="node rv" style="--d:4"><small>Aliado</small><h3>Salón, planeador, banquete</h3><p>Se la ofrece a cada cliente que ya atiende.</p><p class="pr tnum" data-k="aliado"></p></div>
+        <div class="node rv" style="--d:5"><small>Cliente final</small><h3>Familia o empresa</h3><p>Paga menos que por tarjetas impresas y recibe mucho más.</p><p class="pr tnum" data-k="publico"></p></div>
+      </div>
+      <div class="gains">
+        <div class="gain rv" style="--d:3"><b class="tnum" data-g="red"></b><span>para ti por cada invitación que compre un aliado de tu red, sin tocar el pedido</span></div>
+        <div class="gain rv" style="--d:4"><b class="tnum" data-g="directo"></b><span>para ti si se la vendes tú directo a una familia o empresa</span></div>
+        <div class="gain rv" style="--d:5"><b class="tnum" data-g="aliado"></b><span>para el salón por cada venta: por eso dice que sí</span></div>
+      </div>
+      <p class="prop rv">Precios en pesos colombianos por invitación. Precio socio: propuesta para conversar hoy.</p>
+    </div>
+  </section>
+
+  <!-- 4 -->
+  <section class="slide" aria-label="Por qué el salón dice que sí">
+    <span class="n">04</span>
+    <div class="in">
+      <p class="kick rv">Lo que vas a decir en cada salón</p>
+      <h2 class="t rv" style="--d:1">Una oferta <em>difícil de rechazar.</em></h2>
+      <div class="whys">
+        <div class="why rv" style="--d:1"><em>Plata sin riesgo</em><h3>Gana $100.000 a $160.000 por venta</h3><p>Cobra primero, pide después. Sin inventario, sin mensualidad, sin mínimos.</p></div>
+        <div class="why rv" style="--d:2"><em>Publicidad gratis</em><h3>Su salón en el celular de cada invitado</h3><p>Nombre, dirección y mapa llegan a 100 o 200 personas por evento.</p></div>
+        <div class="why rv" style="--d:3"><em>Operación</em><h3>Sabe cuántos platos servir</h3><p>Quién viene y qué pidió cada uno, días antes. Menos comida perdida.</p></div>
+        <div class="why rv" style="--d:1"><em>Cierre de ventas</em><h3>El regalo que cierra la reserva</h3><p>«Si reservas este mes, la invitación va incluida.» Cuesta poco y cierra un evento de millones.</p></div>
+        <div class="why rv" style="--d:2"><em>Diferencia</em><h3>Lo que el salón de al lado no da</h3><p>Entre tres cotizaciones parecidas, gana la que incluye la invitación.</p></div>
+        <div class="why rv" style="--d:3"><em>Cero trabajo</em><h3>Él vende, nosotros hacemos</h3><p>No diseña, no imprime, no reparte, no persigue confirmaciones.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5 -->
+  <section class="slide lav" aria-label="Lo que puedes ganar">
+    <span class="n">05</span>
+    <div class="in">
+      <p class="kick rv">Lo que puedes ganar</p>
+      <h2 class="t rv" style="--d:1">Haz tu cuenta <em>con tus contactos.</em></h2>
+      <div class="sim rv" style="--d:2">
+        <div class="sim-in">
+          <div class="presets" role="group" aria-label="Escenarios" id="presets">
+            <button type="button" aria-pressed="false" data-p="arranque">Arranque</button>
+            <button type="button" aria-pressed="true" data-p="ritmo">Ritmo</button>
+            <button type="button" aria-pressed="false" data-p="fuerte">Fuerte</button>
+          </div>
+          <div class="ctl"><div class="ctl-top"><label for="sSal">Salones y planeadores en tu red</label><output id="sSalO" class="tnum"></output></div><input type="range" id="sSal" min="1" max="50" value="12"></div>
+          <div class="ctl"><div class="ctl-top"><label for="sVen">Invitaciones que vende cada uno al mes</label><output id="sVenO" class="tnum"></output></div><input type="range" id="sVen" min="1" max="10" value="3"><small>Un salón con 15 eventos al mes que la vende en 1 de cada 5 llega a 3.</small></div>
+          <div class="ctl"><div class="ctl-top"><label for="sPre">De cada 10, cuántas son Premium</label><output id="sPreO" class="tnum"></output></div><input type="range" id="sPre" min="0" max="10" value="5"></div>
+          <div class="ctl"><div class="ctl-top"><label for="sDir">Las que vendes tú directo al mes</label><output id="sDirO" class="tnum"></output></div><input type="range" id="sDir" min="0" max="20" value="2"></div>
+          <div class="ctl"><div class="ctl-top"><label for="sExt">Las de aliados en Estados Unidos al mes</label><output id="sExtO" class="tnum"></output></div><input type="range" id="sExt" min="0" max="20" value="0"></div>
+        </div>
+        <div class="sim-out" aria-live="polite">
+          <p class="lbl">Tu ganancia estimada al año</p>
+          <p class="big tnum" id="oYear">$0</p>
+          <p class="mo tnum"><b id="oMonth">$0</b> <span>al mes</span></p>
+          <div class="split tnum">
+            <div><span id="oRedL">Comisión de tu red</span><b id="oRed">$0</b></div>
+            <div><span>Tus ventas directas</span><b id="oDir">$0</b></div>
+            <div><span>Estados Unidos</span><b id="oExt">$0</b></div>
+          </div>
+          <p class="foot" id="oFoot">Estimación con los precios de esta presentación. Dólar a $4.000. Depende de cuántos salones sumes y de cuánto vendan.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6 -->
+  <section class="slide dark" data-dark aria-label="Fuera de Colombia">
+    <span class="n">06</span>
+    <div class="in">
+      <p class="kick rv">Fuera de Colombia</p>
+      <h2 class="t rv" style="--d:1">Es un link. <em>Se vende donde haya una fiesta.</em></h2>
+      <p class="sub rv" style="--d:2">No hay nada que enviar ni imprimir: se diseña aquí y llega en segundos a cualquier celular. Ya está lista en inglés y en español para Estados Unidos, y en español de España con precios en euros.</p>
+      <div class="world">
+        <div class="cty rv" style="--d:2"><span class="code">CO</span><h3>Colombia</h3><p>Salones, planeadores, banquetes, alquiler de vestidos y decoradores.</p><div class="pp"><span>Al público</span><b>$250.000 · $380.000</b></div></div>
+        <div class="cty rv" style="--d:3"><span class="code">US</span><h3>Estados Unidos</h3><p>Quinceañeras, bodas y grados de familias latinas. En inglés, en español o bilingüe.</p><div class="pp"><span>Al público</span><b>US$129 · US$179</b></div></div>
+        <div class="cty rv" style="--d:4"><span class="code">ES</span><h3>España</h3><p>Bodas, comuniones y bautizos. Con «vosotros» o «ustedes», como elija la familia.</p><div class="pp"><span>Al público</span><b>99 € · 149 €</b></div></div>
+      </div>
+      <ul class="args">
+        <li class="rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span>Se cobra en dólares o euros y se produce con costos en pesos.</span></li>
+        <li class="rv" style="--d:1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span>Un aliado en Estados Unidos paga US$79 o US$109 y te deja US$16 o US$22 por invitación.</span></li>
+        <li class="rv" style="--d:2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span>¿Tienes familia o contactos afuera? Cada uno puede ser un aliado: los pedidos llegan por WhatsApp.</span></li>
+        <li class="rv" style="--d:3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span>Para una fiesta en Colombia con invitados afuera, llega igual a Madrid que a Houston.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 7 -->
+  <section class="slide" aria-label="Cada confirmación en tres lugares">
+    <span class="n">07</span>
+    <div class="in">
+      <p class="kick rv">La tecnología que la hace fácil de vender</p>
+      <h2 class="t rv" style="--d:1">Alguien confirma. <em>Tres avisos, al instante.</em></h2>
+      <div class="flow3">
+        <div class="src rv" style="--d:2"><b>El invitado toca «Confirmar»</b><p>Su nombre, si va, cuántos van y lo que la invitación pregunte: canción, plato, transporte.</p></div>
+        <div class="wire rv" style="--d:3" aria-hidden="true"><svg viewBox="0 0 120 240" preserveAspectRatio="none"><path d="M0 120 C 60 120, 60 30, 120 30"/><path d="M0 120 L 120 120"/><path d="M0 120 C 60 120, 60 210, 120 210"/></svg></div>
+        <div class="dests">
+          <div class="dest rv" style="--d:3"><i style="background:#E6F4EA"><svg viewBox="0 0 24 24" fill="none" stroke="#188038" stroke-width="1.8"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M4 9h16M4 15h16M10 9v12"/></svg></i><span><b>Una fila nueva en su hoja de cálculo</b>La lista completa, con el total de quienes vienen.</span></div>
+          <div class="dest rv" style="--d:4"><i style="background:#FCE8E6"><svg viewBox="0 0 24 24" fill="none" stroke="#C5221F" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6l8.5 7 8.5-7"/></svg></i><span><b>Un correo en su Gmail</b>«Valentina va a tus quince», con todos los datos.</span></div>
+          <div class="dest rv" style="--d:5"><i style="background:#D9FDD3"><svg viewBox="0 0 24 24" fill="#128C7E"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2z"/></svg></i><span><b>Un WhatsApp con el mensaje listo</b>Se abre solo a los 2 segundos; el invitado toca enviar.</span></div>
+        </div>
+      </div>
+      <p class="case rv"><b>Ya funciona:</b> lo hicimos para unos quince en Cali este diciembre. La quinceañera recibe cada confirmación en su correo y su WhatsApp, y la familia ve la lista en su hoja. Puedes probarlo en la página para salones, en «Cada confirmación, en tres lugares».</p>
+    </div>
+  </section>
+
+  <!-- 8 -->
+  <section class="slide dark" data-dark aria-label="Eventos de empresa">
+    <span class="n">08</span>
+    <div class="in">
+      <p class="kick rv">El otro mercado</p>
+      <h2 class="t rv" style="--d:1">Empresas: <em>un cliente, cientos de invitados.</em></h2>
+      <p class="sub rv" style="--d:2">Inauguraciones, fiestas de fin de año, convenciones, lanzamientos. Las compra talento humano, gerencia o mercadeo, y los salones que tú visitas también reciben esos eventos.</p>
+      <div class="ent">
+        <a class="rv" style="--d:2" href="https://cotizaciones.blackmouth.agency/sabor-lechon/inauguracion/" target="_blank" rel="noopener"><em>Caso real</em><b>Inauguración de Sabor Lechón</b><span>Buga, octubre de 2026. Sello de lacre, salsa y corte de cinta.</span><span class="go">Abrir →</span></a>
+        <a class="rv" style="--d:3" href="../muestras/empresa-cierre/" target="_blank" rel="noopener"><em>Muestra</em><b>Cierre de año sobrio</b><span>Pase de acceso, confirmación por área, plato, bus y rifa.</span><span class="go">Abrir →</span></a>
+        <a class="rv" style="--d:4" href="../muestras/empresa-verbena/" target="_blank" rel="noopener"><em>Muestra</em><b>Fiesta de fin de año</b><span>Verbena caleña con chiva, tómbola y carrera de áreas.</span><span class="go">Abrir →</span></a>
+        <a class="rv" style="--d:5" href="../muestras/empresa-convencion/" target="_blank" rel="noopener"><em>Muestra nueva</em><b>Convención comercial</b><span>Credencial, agenda del día, regionales y noche de premios.</span><span class="go">Abrir →</span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9 -->
+  <section class="slide" aria-label="Lo que te damos">
+    <span class="n">09</span>
+    <div class="in">
+      <p class="kick rv">Lo que te damos</p>
+      <h2 class="t rv" style="--d:1">Tú llegas con todo <em>listo para vender.</em></h2>
+      <div class="kit">
+        <ul>
+          <li class="rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span><b>Tu página para salones</b>, con muestras para tocar, simulador de ganancia y precios. Los botones llevan a tu WhatsApp.</span></li>
+          <li class="rv" style="--d:1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span><b>Muestras reales</b> de quince, boda, grado y cuatro eventos de empresa.</span></li>
+          <li class="rv" style="--d:2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span><b>La lista de datos del pedido</b> y la autorización para fotos de menores.</span></li>
+          <li class="rv" style="--d:3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span><b>Producción y soporte</b>: diseño, cambios, confirmaciones y dudas técnicas son nuestros.</span></li>
+          <li class="rv" style="--d:4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span><b>Un informe mensual</b> con lo que compró cada salón de tu red y tu comisión.</span></li>
+        </ul>
+        <div class="gen rv" style="--d:2">
+          <h3>Tu link, en un segundo</h3>
+          <p>Escribe tu nombre y tu WhatsApp. Todos los botones de la página para salones te escriben a ti.</p>
+          <div><label for="gNom">Tu nombre</label><input id="gNom" maxlength="30" placeholder="Por ejemplo, Andrés"></div>
+          <div><label for="gWa">Tu WhatsApp (con 57)</label><input id="gWa" inputmode="tel" maxlength="16" placeholder="573001234567"></div>
+          <code id="gOut">te-invitamos.link/aliados/</code>
+          <div class="row"><button class="btn btn--pear" type="button" id="gCopy">Copiar link</button><a class="btn btn--ghost" id="gOpen" href="../aliados/" target="_blank" rel="noopener">Probarlo</a></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10 -->
+  <section class="slide lav" aria-label="Reglas claras">
+    <span class="n">10</span>
+    <div class="in">
+      <p class="kick rv">Reglas claras</p>
+      <h2 class="t rv" style="--d:1">Lo que acordamos, <em>por escrito.</em></h2>
+      <ul class="rules">
+        <li class="rv" style="--d:1"><b>Tu red es tuya</b>Los salones que traes quedan a tu nombre mientras sigan comprando.</li>
+        <li class="rv" style="--d:2"><b>Pago el día 5 de cada mes</b>Con el informe de lo que compró cada aliado de tu red.</li>
+        <li class="rv" style="--d:1"><b>Bono por volumen</b><span id="ruleBono"></span></li>
+        <li class="rv" style="--d:2"><b>Nadie vende por debajo del precio al público</b>Ni nosotros. Así nadie le compite a tu red.</li>
+        <li class="rv" style="--d:1"><b>Sin mínimos ni cuotas</b>Ganas desde la primera invitación.</li>
+        <li class="rv" style="--d:2"><b>Empresas, con la misma lógica</b>20 % de lo que se cotice por cada evento de empresa que traiga tu red.</li>
+      </ul>
+      <p class="prop rv">Propuesta para conversar en la reunión. Se firma en un acuerdo de comisión comercial.</p>
+    </div>
+  </section>
+
+  <!-- 11 -->
+  <section class="slide dark end" data-dark aria-label="Próximos pasos">
+    <span class="n">11</span>
+    <div class="in">
+      <p class="kick rv">Próximos pasos</p>
+      <h2 class="t rv" style="--d:1">Diciembre es temporada. <em>Empecemos esta semana.</em></h2>
+      <ol class="steps">
+        <li class="rv" style="--d:2"><b>Esta semana</b><span>Firmamos, te damos tu link y eliges los primeros 5 salones o planeadores que vas a visitar.</span></li>
+        <li class="rv" style="--d:3"><b>En 15 días</b><span>El primer pedido de tu red. Te acompañamos en las primeras visitas si lo necesitas.</span></li>
+        <li class="rv" style="--d:4"><b>A los 30 días</b><span>Revisamos números juntos: qué salones venden, qué argumentos funcionan, cuánto llevas.</span></li>
+      </ol>
+      <div class="ctas">
+        <a class="btn btn--pear" href="../aliados/" target="_blank" rel="noopener">Ver la página para salones</a>
+        <button class="btn btn--ghost" type="button" data-go="0">Volver al inicio</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(() => {
+'use strict';
+/* Precios: cámbialos aquí y toda la presentación se actualiza. */
+const CFG = {
+  E: { costo: 'Producción', socio: 120000, aliado: 150000, publico: 250000 },
+  P: { costo: 'Producción', socio: 176000, aliado: 220000, publico: 380000 },
+  usSocio: { E: 16, P: 22 }, trm: 4000,
+  bonoDesde: 40, bonoPct: .25
+};
+const $ = (s, r) => (r || document).querySelector(s), $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const peso = n => '$' + Math.round(n).toLocaleString('es-CO');
+const toast = m => { const t = $('#toast'); t.textContent = m; t.classList.add('show'); clearTimeout(t._t); t._t = setTimeout(() => t.classList.remove('show'), 2200); };
+
+/* ---------- diapositivas ---------- */
+const slides = $$('.slide'), dots = $('#dots'), bar = $('#bar'), count = $('#count');
+let cur = 0;
+slides.forEach((s, i) => {
+  const b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', 'Ir a ' + (s.getAttribute('aria-label') || i + 1));
+  b.addEventListener('click', () => goTo(i)); dots.append(b);
+});
+function goTo(i){ i = Math.max(0, Math.min(slides.length - 1, i)); cur = i; slides[i].scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' }); }
+$$('[data-go]').forEach(b => b.addEventListener('click', () => goTo(+b.dataset.go)));
+function mark(i){
+  cur = i; const dk = slides[i].hasAttribute('data-dark') || slides[i].classList.contains('dark');
+  bar.classList.toggle('on-dark', dk); dots.classList.toggle('on-dark', dk);
+  $$('button', dots).forEach((b, k) => b.classList.toggle('on', k === i));
+  count.textContent = (i + 1) + ' / ' + slides.length;
+}
+const so = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) mark(slides.indexOf(e.target)); }), { rootMargin: '-50% 0px -49% 0px' });
+slides.forEach(s => so.observe(s));
+addEventListener('keydown', e => {
+  if (/input|textarea/i.test(document.activeElement.tagName)) return;
+  if (['ArrowDown', 'ArrowRight', 'PageDown'].includes(e.key) || (e.key === ' ' && !e.shiftKey)) { e.preventDefault(); goTo(cur + 1); }
+  if (['ArrowUp', 'ArrowLeft', 'PageUp'].includes(e.key) || (e.key === ' ' && e.shiftKey)) { e.preventDefault(); goTo(cur - 1); }
+});
+addEventListener('scroll', () => { const m = document.documentElement.scrollHeight - innerHeight; $('#prog').style.transform = 'scaleX(' + (m > 0 ? scrollY / m : 0) + ')'; }, { passive: true });
+const rv = new IntersectionObserver((es, o) => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('vis'); o.unobserve(e.target); } }), { threshold: .12 });
+$$('.rv').forEach(n => rv.observe(n));
+
+/* ---------- cadena ---------- */
+function chain(k){
+  const p = CFG[k];
+  $$('#chainPlan button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === k)));
+  const txt = { costo: ['Diseño propio', 'lo hacemos nosotros'], socio: [peso(p.socio), 'lo que tú pagas'], aliado: [peso(p.aliado), 'lo que paga el salón'], publico: [peso(p.publico), 'lo que paga la familia'] };
+  $$('.node .pr').forEach(n => { const t = txt[n.dataset.k]; n.style.opacity = 0; setTimeout(() => { n.innerHTML = t[0] + '<span></span>'; $('span', n).textContent = t[1]; n.style.opacity = 1; }, 180); });
+  const g = { red: p.aliado - p.socio, directo: p.publico - p.socio, aliado: p.publico - p.aliado };
+  $$('[data-g]').forEach(n => { n.textContent = peso(g[n.dataset.g]); });
+}
+$$('#chainPlan button').forEach(b => b.addEventListener('click', () => chain(b.dataset.v)));
+chain('E');
+
+/* ---------- simulador ---------- */
+const S = { sSal: $('#sSal'), sVen: $('#sVen'), sPre: $('#sPre'), sDir: $('#sDir'), sExt: $('#sExt') };
+const PRE = { arranque: [5, 2, 4, 1, 0], ritmo: [12, 3, 5, 2, 0], fuerte: [30, 4, 5, 4, 5] };
+function tween(el, to){
+  const from = +el.dataset.v || 0, t0 = performance.now(), d = reduced ? 1 : 600; el.dataset.v = to;
+  const st = t => { const q = Math.max(0, Math.min(1, (t - t0) / d)); el.textContent = peso(from + (to - from) * (1 - Math.pow(1 - q, 3))); if (q < 1) requestAnimationFrame(st); };
+  requestAnimationFrame(st);
+}
+function sim(){
+  Object.values(S).forEach(r => { r.style.setProperty('--p', ((r.value - r.min) / (r.max - r.min) * 100) + '%'); $('#' + r.id + 'O').textContent = r.value; });
+  const pre = S.sPre.value / 10, inv = S.sSal.value * S.sVen.value;
+  const avgRed = (1 - pre) * (CFG.E.aliado - CFG.E.socio) + pre * (CFG.P.aliado - CFG.P.socio);
+  const bono = inv > CFG.bonoDesde ? (1 - pre) * CFG.E.aliado * CFG.bonoPct + pre * CFG.P.aliado * CFG.bonoPct : avgRed;
+  const red = inv * bono;
+  const dir = S.sDir.value * ((1 - pre) * (CFG.E.publico - CFG.E.socio) + pre * (CFG.P.publico - CFG.P.socio));
+  const ext = S.sExt.value * ((1 - pre) * CFG.usSocio.E + pre * CFG.usSocio.P) * CFG.trm;
+  const mes = red + dir + ext;
+  tween($('#oYear'), mes * 12); tween($('#oMonth'), mes); tween($('#oRed'), red); tween($('#oDir'), dir); tween($('#oExt'), ext);
+  $('#oRedL').textContent = 'Comisión de tu red · ' + inv + ' al mes' + (inv > CFG.bonoDesde ? ' (con bono)' : '');
+}
+Object.values(S).forEach(r => r.addEventListener('input', () => { $$('#presets button').forEach(b => b.setAttribute('aria-pressed', 'false')); sim(); }));
+$$('#presets button').forEach(b => b.addEventListener('click', () => {
+  $$('#presets button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+  Object.values(S).forEach((r, k) => { r.value = PRE[b.dataset.p][k]; }); sim();
+}));
+new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { sim(); o.disconnect(); } }, { threshold: .3 }).observe($('.sim'));
+$('#ruleBono').textContent = 'El mes en que tu red pase de ' + CFG.bonoDesde + ' invitaciones, cobras el ' + Math.round(CFG.bonoPct * 100) + ' % en vez del 20 %.';
+
+/* ---------- generador de link ---------- */
+const base = 'https://te-invitamos.link/aliados/';
+function gen(){
+  const n = $('#gNom').value.trim(), w = $('#gWa').value.replace(/\D/g, '');
+  let u = base; if (w.length >= 10) u += '?wa=' + w + (n ? '&socio=' + encodeURIComponent(n) : '');
+  $('#gOut').textContent = u.replace('https://', ''); $('#gOpen').href = u.replace(base, '../aliados/');
+  return u;
+}
+['#gNom', '#gWa'].forEach(s => $(s).addEventListener('input', gen));
+$('#gCopy').addEventListener('click', async () => { const u = gen(); try { await navigator.clipboard.writeText(u); toast('Link copiado'); } catch (e) { toast(u); } });
+gen();
+})();
+</script>
+</body>
+</html>
