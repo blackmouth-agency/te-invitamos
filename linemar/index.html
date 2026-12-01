@@ -187,6 +187,7 @@ footer a{display:inline-block;margin-top:6px;padding:6px;color:var(--canillo-hon
 .tijeras{position:absolute;top:0;left:50%;width:104px;height:246px;margin-left:-52px;z-index:4;opacity:0;pointer-events:none;filter:drop-shadow(0 8px 10px rgba(0,0,0,.45));will-change:transform}
 .tijeras .hoja{transform-box:view-box;transform-origin:33px 66px}
 .corte{position:absolute;left:50%;top:0;width:8px;margin-left:-4px;height:0;z-index:2;background:linear-gradient(90deg,rgba(233,221,191,.0),rgba(233,221,191,.55) 18%,rgba(6,12,20,.85) 40%,rgba(6,12,20,.85) 60%,rgba(233,221,191,.55) 82%,rgba(233,221,191,0))}
+#apertura.abierta .corte,#apertura.abierta .costura-central{opacity:0;transition:opacity .15s}
 .colgante.sube{transition:transform .8s cubic-bezier(.5,0,.2,1),opacity .6s .2s;transform:translate(-50%,-135%)!important;opacity:0}
 #fecha{height:190vh;background:var(--papel)}
 #fecha .fijo{position:sticky;top:0;height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;text-align:center}
