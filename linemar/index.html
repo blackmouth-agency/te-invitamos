@@ -184,6 +184,102 @@ footer a{display:inline-block;margin-top:6px;padding:6px;color:var(--canillo-hon
 @keyframes eq{0%,100%{transform:scaleY(.3)}50%{transform:scaleY(1)}}
 .aviso{position:fixed;left:50%;bottom:22px;transform:translate(-50%,220%);visibility:hidden;background:var(--tinta);color:var(--papel);padding:13px 18px;border-radius:12px;font-size:.86rem;max-width:calc(100% - 32px);z-index:60;transition:transform .5s var(--ease);text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.3)}
 .aviso.ve{transform:translate(-50%,0);visibility:visible}
+.tijeras{position:absolute;top:0;left:50%;width:104px;height:246px;margin-left:-52px;z-index:4;opacity:0;pointer-events:none;filter:drop-shadow(0 8px 10px rgba(0,0,0,.45));will-change:transform}
+.tijeras .hoja{transform-box:view-box;transform-origin:33px 66px}
+.corte{position:absolute;left:50%;top:0;width:8px;margin-left:-4px;height:0;z-index:2;background:linear-gradient(90deg,rgba(233,221,191,.0),rgba(233,221,191,.55) 18%,rgba(6,12,20,.85) 40%,rgba(6,12,20,.85) 60%,rgba(233,221,191,.55) 82%,rgba(233,221,191,0))}
+.colgante.sube{transition:transform .8s cubic-bezier(.5,0,.2,1),opacity .6s .2s;transform:translate(-50%,-135%)!important;opacity:0}
+#fecha{height:190vh;background:var(--papel)}
+#fecha .fijo{position:sticky;top:0;height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;text-align:center}
+#fecha .antetitulo{color:var(--canillo)}
+.dia{font-family:var(--serif);font-weight:600;font-size:min(68vw,30rem);line-height:.82;letter-spacing:-.04em;background:var(--acero) url(media/toile-azul.jpg) 50% 0/520px auto repeat;-webkit-background-clip:text;background-clip:text;color:transparent;will-change:transform,background-position;margin-top:10px}
+.mes{font-family:var(--serif);font-style:italic;font-size:clamp(2.6rem,12vw,5.6rem);color:var(--acero-hondo);line-height:1;margin-top:-.08em;will-change:transform}
+.hora-g{margin-top:22px;font-size:.8rem;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:var(--tinta)}
+.hora-g span{color:var(--canillo)}
+#proceso{height:440vh;background:var(--canillo-hondo);color:var(--crema)}
+#proceso .fijo{position:sticky;top:0;height:100svh;overflow:hidden;display:flex;flex-direction:column;justify-content:center;gap:28px}
+#proceso::before{content:"";position:absolute;inset:0;background:url(media/toile-verde.jpg) center/640px repeat;opacity:.12;pointer-events:none}
+#proceso header{position:relative;width:min(100% - 48px,980px);margin:0 auto}
+#proceso .antetitulo{color:#C9D6C4}
+#proceso h2{font-size:clamp(2.1rem,8.4vw,3.8rem);margin-top:10px;max-width:16ch}
+#proceso h2 em{font-style:italic;color:var(--hilo);display:block}
+.pista{position:relative;display:flex;gap:18px;padding:0 24px;will-change:transform}
+.pieza{flex:0 0 min(76vw,330px);background:var(--papel);color:var(--tinta);border-radius:16px;padding:26px 24px 24px;position:relative;box-shadow:0 26px 50px -24px rgba(0,0,0,.6)}
+.pieza::after{content:"";position:absolute;inset:9px;border:1.5px dashed rgba(52,80,106,.32);border-radius:10px;pointer-events:none}
+.pieza .num{font-family:var(--serif);font-size:3.2rem;line-height:1;color:var(--canillo);font-style:italic}
+.pieza svg{width:100%;height:clamp(110px,20vh,170px);margin:6px 0 10px}
+.pieza svg *{fill:none;stroke:var(--acero-hondo);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.pieza svg .t{stroke-dasharray:5 6;stroke:var(--canillo)}
+.pieza svg .r{fill:var(--acero-hondo)}
+.pieza svg .dib{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.6s var(--ease)}
+.pieza.ve svg .dib{stroke-dashoffset:0}
+.pieza h3{font-family:var(--serif);font-weight:600;font-size:1.9rem;line-height:1.05;color:var(--acero-hondo)}
+.pieza p{margin-top:8px;font-size:.98rem;line-height:1.5;color:#45453f}
+.pieza.tuya{background:var(--acero) url(media/toile-azul.jpg) center/420px repeat;color:var(--crema)}
+.pieza.tuya::before{content:"";position:absolute;inset:0;border-radius:16px;background:linear-gradient(180deg,rgba(37,59,79,.25),rgba(37,59,79,.92) 70%)}
+.pieza.tuya > *{position:relative}
+.pieza.tuya::after{border-color:rgba(233,221,191,.6)}
+.pieza.tuya .num,.pieza.tuya h3{color:var(--hilo)}
+.pieza.tuya p{color:var(--crema)}
+.pieza.tuya .placa-lm{display:inline-block;background:var(--papel);padding:14px 16px 10px;border-radius:6px;margin:10px 0 18px;box-shadow:0 10px 22px rgba(0,0,0,.35)}
+.pieza.tuya .placa-lm img{width:110px}
+.avance{position:relative;width:min(100% - 48px,980px);margin:0 auto;height:2px;background:rgba(233,221,191,.2);border-radius:2px}
+.avance i{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--hilo);border-radius:2px}
+#pared{background:var(--acero-hondo);color:var(--crema);padding:90px 0;overflow:hidden}
+.fila{display:flex;align-items:center;gap:.45em;white-space:nowrap;font-size:clamp(3.4rem,15vw,7rem);line-height:1.12;will-change:transform}
+.fila span{font-family:var(--serif)}
+.fila .it{font-style:italic;color:var(--hilo)}
+.fila .hueca{color:transparent;-webkit-text-stroke:1.2px var(--crema);font-weight:600}
+.fila .caps{font-family:var(--sans);font-weight:700;font-size:.42em;letter-spacing:.22em;text-transform:uppercase;color:var(--acero-claro)}
+.fila .retazo{flex:0 0 auto;width:1.5em;height:.82em;border-radius:999px;background:url(media/toile-azul.jpg) center/180px;box-shadow:0 0 0 2px rgba(233,221,191,.5)}
+.fila .retazo.v{background-image:url(media/toile-verde.jpg)}
+.fila .boton-c{flex:0 0 auto;width:.5em;height:.5em;border-radius:50%;background:var(--hilo);position:relative}
+.fila .boton-c::before{content:"";position:absolute;inset:30%;background:radial-gradient(circle at 25% 25%,var(--acero-hondo) 22%,transparent 24%),radial-gradient(circle at 75% 25%,var(--acero-hondo) 22%,transparent 24%),radial-gradient(circle at 25% 75%,var(--acero-hondo) 22%,transparent 24%),radial-gradient(circle at 75% 75%,var(--acero-hondo) 22%,transparent 24%)}
+#cinta{background:var(--papel);padding:100px 0 110px;text-align:center;overflow:hidden}
+#cinta .antetitulo{color:var(--canillo)}
+#cinta h2{font-size:clamp(2.4rem,9.5vw,3.8rem);color:var(--acero-hondo);margin:12px 0 10px}
+#cinta h2 em{font-style:italic;color:var(--canillo)}
+#cinta .bajada{color:#4b4b47;margin-bottom:34px}
+.zona-boleta{position:relative;width:min(100% - 40px,420px);margin:0 auto}
+.boleta{position:relative;border-radius:18px;background:#fff;box-shadow:0 30px 60px -26px rgba(37,59,79,.7);text-align:left}
+.boleta .tela{height:110px;border-radius:18px 18px 0 0}
+.boleta .cuerpo{padding:58px 24px 26px;position:relative}
+.boleta .cuerpo::before{content:"";position:absolute;left:16px;right:16px;top:0;border-top:2px dashed rgba(52,80,106,.28)}
+.boleta .placa-lm{position:absolute;right:20px;top:52px;background:var(--papel);padding:12px 12px 8px;border-radius:6px;box-shadow:0 8px 18px rgba(0,0,0,.28)}
+.boleta .placa-lm img{width:78px}
+.boleta small{font-size:.64rem;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:var(--canillo)}
+.boleta h3{font-family:var(--serif);font-weight:600;font-size:2rem;line-height:1.05;color:var(--acero-hondo);margin:8px 0 16px;max-width:calc(100% - 110px)}
+.boleta dl{display:grid;grid-template-columns:1fr 1fr;gap:12px 16px}
+.boleta dt{font-size:.6rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#6f6f68}
+.boleta dd{font-family:var(--serif);font-size:1.15rem;font-weight:600;color:var(--tinta)}
+.boleta .ancho2{grid-column:1/-1}
+.lazo{position:absolute;left:-14px;right:-14px;top:93px;height:34px;z-index:3;cursor:pointer;touch-action:manipulation}
+.lazo .tramo{position:absolute;top:0;bottom:0;background:linear-gradient(180deg,#6f8f72 0%,#4E6852 38%,#3A5040 62%,#5c7a60 100%);box-shadow:0 6px 12px -4px rgba(0,0,0,.4);transition:transform 1.1s cubic-bezier(.4,0,.6,1),opacity .9s .5s}
+.lazo .tramo::before{content:"";position:absolute;left:0;right:0;top:4px;bottom:4px;border-top:1.4px dashed rgba(233,221,191,.65);border-bottom:1.4px dashed rgba(233,221,191,.65)}
+.lazo .ti{left:0;width:var(--x,50%);transform-origin:0 50%}
+.lazo .td{right:0;left:var(--x,50%);transform-origin:100% 50%}
+.lazo .mono{position:absolute;left:50%;top:50%;width:132px;height:96px;margin:-44px 0 0 -66px;transition:transform 1s cubic-bezier(.5,0,.75,0),opacity .8s .3s;pointer-events:none}
+.lazo.cortado .ti{transform:rotate(68deg) translateX(20px);opacity:0}
+.lazo.cortado .td{transform:rotate(-68deg) translateX(-20px);opacity:0}
+.lazo.cortado .mono{transform:translateY(320px) rotate(40deg);opacity:0}
+.lazo.cortado{pointer-events:none}
+.indicacion{display:inline-flex;align-items:center;gap:8px;margin-top:40px;font-size:.78rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--acero);transition:opacity .4s}
+.indicacion svg{width:24px;height:24px;animation:tijeretea 1.2s ease-in-out infinite}
+@keyframes tijeretea{0%,100%{transform:translateX(-4px)}50%{transform:translateX(4px)}}
+.sello{position:absolute;right:-12px;bottom:-34px;width:124px;height:124px;z-index:4;color:var(--acero-hondo);opacity:0;transform:scale(1.8) rotate(-20deg);transition:opacity .35s,transform .6s cubic-bezier(.2,1.6,.4,1);pointer-events:none}
+.sello.ve{opacity:1;transform:scale(1) rotate(-10deg)}
+.sello .gira{animation:girar 18s linear infinite;transform-origin:66px 66px}
+@keyframes girar{to{transform:rotate(360deg)}}
+.tras-corte{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:10px;opacity:0;transform:translateY(16px);transition:opacity .6s .4s,transform .6s .4s;pointer-events:none}
+.tras-corte.ve{opacity:1;transform:none;pointer-events:auto}
+.retazo-vuela{position:absolute;width:16px;height:12px;z-index:5;pointer-events:none;background-size:140px;clip-path:polygon(0 15%,12% 0,25% 15%,37% 0,50% 15%,62% 0,75% 15%,87% 0,100% 15%,100% 85%,87% 100%,75% 85%,62% 100%,50% 85%,37% 100%,25% 85%,12% 100%,0 85%)}
+@media (min-width:900px){
+  .pieza{flex-basis:340px}
+  .pista{padding-left:max(24px,calc((100vw - 980px)/2))}
+  #proceso h2{font-size:3rem;max-width:none}
+  #proceso h2 em{display:inline}
+  #proceso .fijo{gap:22px}
+  .pieza{padding:22px 22px 20px}
+}
 
 @media (min-width:900px){
   .toile{background-size:760px auto}
@@ -195,6 +291,7 @@ footer a{display:inline-block;margin-top:6px;padding:6px;color:var(--canillo-hon
   .mapa{height:280px}
 }
 @media (prefers-reduced-motion:reduce){
+  .pieza svg .dib{stroke-dashoffset:0}
   *,*::before,*::after{animation:none!important;transition-duration:.01ms!important}
   .aparece{opacity:1;transform:none}
   .manifiesto .p{opacity:1}
@@ -207,6 +304,24 @@ footer a{display:inline-block;margin-top:6px;padding:6px;color:var(--canillo-hon
   <div class="mitad izq"><div class="toile"></div></div>
   <div class="mitad der"><div class="toile"></div></div>
   <div class="costura-central" id="costura" aria-hidden="true"></div>
+  <div class="corte" id="corte" aria-hidden="true"></div>
+  <svg class="tijeras" id="tijeras" viewBox="0 0 66 156" aria-hidden="true">
+    <defs>
+      <linearGradient id="acero" x1="0" x2="1"><stop offset="0" stop-color="#f4f6f8"/><stop offset=".55" stop-color="#c3ccd4"/><stop offset="1" stop-color="#7d8a96"/></linearGradient>
+      <linearGradient id="bronce" x1="0" x2="1"><stop offset="0" stop-color="#e9cf8e"/><stop offset=".5" stop-color="#c49a4c"/><stop offset="1" stop-color="#8a6a2c"/></linearGradient>
+    </defs>
+    <g class="hoja" id="hojaA">
+      <circle cx="17" cy="19" r="13" fill="none" stroke="url(#bronce)" stroke-width="6"/>
+      <path d="M24 30 L36 62" stroke="url(#bronce)" stroke-width="7" stroke-linecap="round"/>
+      <path d="M31 60 Q41 68 39 104 L35 154 Q31 110 29 70 Z" fill="url(#acero)" stroke="#5d6b77" stroke-width=".8"/>
+    </g>
+    <g class="hoja" id="hojaB">
+      <circle cx="49" cy="19" r="13" fill="none" stroke="url(#bronce)" stroke-width="6"/>
+      <path d="M42 30 L30 62" stroke="url(#bronce)" stroke-width="7" stroke-linecap="round"/>
+      <path d="M35 60 Q25 68 27 104 L31 154 Q35 110 37 70 Z" fill="url(#acero)" stroke="#5d6b77" stroke-width=".8"/>
+    </g>
+    <circle cx="33" cy="66" r="4.2" fill="#8a6a2c" stroke="#e9cf8e" stroke-width="1.2"/>
+  </svg>
   <div class="colgante" id="colgante">
     <div class="cordon"></div>
     <button class="marquilla" id="marquilla" aria-label="Abrir la invitación">
@@ -240,6 +355,58 @@ footer a{display:inline-block;margin-top:6px;padding:6px;color:var(--canillo-hon
   </div>
 </section>
 
+
+<section id="fecha" aria-label="Viernes 4 de diciembre, 6:00 p. m.">
+  <div class="fijo">
+    <div class="antetitulo">Guarda la fecha</div>
+    <div class="dia" id="dia" aria-hidden="true">04</div>
+    <div class="mes" id="mes" aria-hidden="true">de diciembre</div>
+    <p class="hora-g" id="horaG">Viernes <span>·</span> 6:00&nbsp;p.&nbsp;m. <span>·</span> Buga</p>
+  </div>
+</section>
+
+<section id="proceso" aria-label="Así nace una prenda Linemar">
+  <div class="fijo">
+    <header>
+      <div class="antetitulo">Del taller a ti</div>
+      <h2 class="titulo">Así nace una prenda Linemar. <em>La última página es tuya.</em></h2>
+    </header>
+    <div class="pista" id="recorrido">
+      <article class="pieza">
+        <div class="num">01</div>
+        <svg viewBox="0 0 200 130" aria-hidden="true"><path class="dib" pathLength="1" d="M93 8h14v8H93z"/><path class="dib" pathLength="1" d="M78 18q22-8 44 0q8 16 2 32q-5 13 4 30q-27 11-56 0q9-17 4-30q-6-16 2-32z"/><path class="t" d="M100 20v58M80 48q20 7 40 0"/><path class="dib" pathLength="1" d="M100 82v34M80 118h40"/><path class="dib" pathLength="1" d="M150 34l28-22 6 6-28 22-9 3z"/><path class="t" d="M136 70c10-8 22-4 30 4"/></svg>
+        <h3>El trazo</h3>
+        <p>Todo empieza en el papel: Irene dibuja cada pieza antes de que exista.</p>
+      </article>
+      <article class="pieza">
+        <div class="num">02</div>
+        <svg viewBox="0 0 200 130" aria-hidden="true"><path class="t" d="M20 96c40-30 70 20 120-6s40-40 52-44"/><circle class="dib" pathLength="1" cx="58" cy="30" r="14"/><circle class="dib" pathLength="1" cx="58" cy="68" r="14"/><path class="dib" pathLength="1" d="M70 38l92 34M70 60l92-34"/><circle class="r" cx="104" cy="49" r="3.5"/></svg>
+        <h3>El corte</h3>
+        <p>Las telas se escogen y se cortan en el taller. Nada sale de un molde en serie.</p>
+      </article>
+      <article class="pieza">
+        <div class="num">03</div>
+        <svg viewBox="0 0 200 130" aria-hidden="true"><rect class="dib" pathLength="1" x="34" y="34" width="44" height="66" rx="6"/><path class="dib" pathLength="1" d="M28 34h56M28 100h56M40 46h32M40 58h32M40 70h32M40 82h32"/><path class="dib" pathLength="1" d="M78 64c30-26 46 30 76 4"/><path class="dib" pathLength="1" d="M150 24l24 74"/><ellipse class="dib" pathLength="1" cx="153" cy="32" rx="3" ry="7" transform="rotate(-18 153 32)"/></svg>
+        <h3>La puntada</h3>
+        <p>Puntada a puntada, cada prenda toma forma en el taller.</p>
+      </article>
+      <article class="pieza">
+        <div class="num">04</div>
+        <svg viewBox="0 0 200 130" aria-hidden="true"><path class="dib" pathLength="1" d="M100 18a8 8 0 1 1 8 8v8"/><path class="dib" pathLength="1" d="M108 34l-70 28h140z"/><path class="dib" pathLength="1" d="M76 62l-14 58h76l-14-58"/><path class="dib" pathLength="1" d="M140 86l16 16-8 8-16-16z"/><circle class="r" cx="146" cy="96" r="2"/></svg>
+        <h3>El estreno</h3>
+        <p>Textiles y prendas exclusivas: piezas que no vas a ver repetidas.</p>
+      </article>
+      <article class="pieza tuya">
+        <div class="num">05</div>
+        <div class="placa-lm"><img src="media/logo.svg" alt="Linemar boutique"></div>
+        <h3>La reinauguración</h3>
+        <p id="piezaTuya">Y este viernes, la que estrena es la casa. Te esperamos.</p>
+      </article>
+    </div>
+    <div class="avance"><i id="avance"></i></div>
+  </div>
+</section>
+
 <section id="cuenta">
   <div class="antetitulo aparece">Faltan</div>
   <h2 class="titulo aparece">Tomándole <em>medidas</em> al día</h2>
@@ -251,6 +418,52 @@ footer a{display:inline-block;margin-top:6px;padding:6px;color:var(--canillo-hon
   </div>
   <p class="reloj-fin" id="relojFin"></p>
   <div class="cinta" aria-hidden="true"><div class="regla" id="regla"></div></div>
+</section>
+
+
+<section id="pared" aria-label="Taller, diseño, textiles exclusivos, Linemar, Buga, reinauguración, estreno">
+  <div class="fila" data-v="1" aria-hidden="true"><span class="it">Taller</span><i class="retazo"></i><span class="hueca">Diseño</span><i class="boton-c"></i><span class="caps">Hecho en taller</span><i class="retazo v"></i><span class="it">Taller</span><i class="retazo"></i><span class="hueca">Diseño</span><i class="boton-c"></i><span class="caps">Hecho en taller</span><i class="retazo v"></i></div>
+  <div class="fila" data-v="-1.3" aria-hidden="true"><span>Textiles</span><i class="retazo v"></i><span class="it">exclusivos</span><i class="boton-c"></i><span class="hueca">Linemar</span><i class="retazo"></i><span>Textiles</span><i class="retazo v"></i><span class="it">exclusivos</span><i class="boton-c"></i><span class="hueca">Linemar</span><i class="retazo"></i></div>
+  <div class="fila" data-v=".9" aria-hidden="true"><span class="caps">Buga · Valle</span><i class="retazo"></i><span class="it">Reinauguración</span><i class="boton-c"></i><span class="hueca">Estreno</span><i class="retazo v"></i><span class="caps">Buga · Valle</span><i class="retazo"></i><span class="it">Reinauguración</span><i class="boton-c"></i><span class="hueca">Estreno</span><i class="retazo v"></i></div>
+</section>
+
+<section id="cinta">
+  <div class="ancho">
+    <div class="antetitulo aparece">Tu pase</div>
+    <h2 class="titulo aparece">Toda reinauguración tiene <em>su cinta</em></h2>
+    <p class="bajada aparece">Córtala y queda lista tu entrada.</p>
+  </div>
+  <div class="zona-boleta aparece" id="zonaBoleta">
+    <div class="boleta">
+      <div class="tela toile"></div>
+      <div class="cuerpo">
+        <div class="placa-lm"><img src="media/lm.svg" alt=""></div>
+        <small>Pase de reinauguración</small>
+        <h3 id="boletaNombre">Invitado especial</h3>
+        <dl>
+          <div><dt>Día</dt><dd>Viernes 4 dic</dd></div>
+          <div><dt>Hora</dt><dd>6:00&nbsp;p.&nbsp;m.</dd></div>
+          <div class="ancho2"><dt>Lugar</dt><dd>Carrera 9 # 9 sur-34, Buga</dd></div>
+        </dl>
+      </div>
+      <div class="lazo" id="lazo" role="button" tabindex="0" aria-label="Cortar la cinta">
+        <i class="tramo ti"></i><i class="tramo td"></i>
+        <svg class="mono" viewBox="0 0 96 70" aria-hidden="true"><path d="M48 35C34 12 8 6 8 22s28 18 40 13zM48 35c14-23 40-29 40-13s-28 18-40 13z" fill="#4E6852" stroke="#3A5040" stroke-width="1.5"/><path d="M44 36l-14 32 9-3 6 5 3-34M52 36l14 32-9-3-6 5-3-34" fill="#5c7a60" stroke="#3A5040" stroke-width="1.2"/><rect x="40" y="27" width="16" height="17" rx="5" fill="#3A5040"/></svg>
+      </div>
+      <svg class="sello" id="sello" viewBox="0 0 132 132" aria-hidden="true">
+        <defs><path id="arcoSello" d="M66 66m-48 0a48 48 0 1 1 96 0a48 48 0 1 1-96 0"/></defs>
+        <circle cx="66" cy="66" r="62" fill="#F6F1E7" stroke="currentColor" stroke-width="2.5"/>
+        <g class="gira"><text font-family="Quicksand, sans-serif" font-weight="700" font-size="11.5" letter-spacing="3" fill="currentColor"><textPath href="#arcoSello">TE ESPERAMOS · LINEMAR · 04·12 ·</textPath></text></g>
+        <circle cx="66" cy="66" r="32" fill="none" stroke="currentColor" stroke-width="1.5"/>
+        <image href="media/lm.svg" x="45" y="53" width="42" height="27"/>
+      </svg>
+    </div>
+    <div class="indicacion" id="indicacion"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4L8.1 15.9M14.5 14.5L20 20M8.1 8.1L12 12"/></svg>Toca la cinta para cortarla</div>
+    <div class="tras-corte" id="trasCorte">
+      <a class="btn lleno" href="#confirmar">Confirmar asistencia</a>
+      <button class="btn borde" id="agendar3">Agendar</button>
+    </div>
+  </div>
 </section>
 
 <section id="cita" class="toile">
@@ -359,6 +572,15 @@ footer a{display:inline-block;margin-top:6px;padding:6px;color:var(--canillo-hon
     const g = c.createGain(); g.gain.value = .22; n.connect(f); f.connect(g); g.connect(c.destination); n.start();
   };
 
+  const tijeretazo = (vol = .32) => {
+    const c = ac; if (!c) return; const t = c.currentTime;
+    const n = c.createBufferSource(), b = c.createBuffer(1, c.sampleRate * .07, c.sampleRate), d = b.getChannelData(0);
+    for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / d.length, 5);
+    n.buffer = b; const f = c.createBiquadFilter(); f.type = 'highpass'; f.frequency.value = 2600;
+    const g = c.createGain(); g.gain.value = vol; n.connect(f); f.connect(g); g.connect(c.destination); n.start(t);
+    const o = c.createOscillator(), g2 = c.createGain(); o.type = 'triangle'; o.frequency.setValueAtTime(3600 + Math.random() * 500, t); o.frequency.exponentialRampToValueAtTime(2500, t + .09);
+    g2.gain.setValueAtTime(vol * .18, t); g2.gain.exponentialRampToValueAtTime(.0001, t + .14); o.connect(g2); g2.connect(c.destination); o.start(t); o.stop(t + .15);
+  };
   const pista = $('#pista'), btnM = $('#musica');
   let quiereMusica = true;
   const fundir = (a, b, ms) => { const t0 = performance.now(); const paso = t => { const k = Math.min(1, (t - t0) / ms); pista.volume = a + (b - a) * k; if (k < 1) requestAnimationFrame(paso); else if (b === 0) pista.pause(); }; requestAnimationFrame(paso); };
@@ -374,16 +596,32 @@ footer a{display:inline-block;margin-top:6px;padding:6px;color:var(--canillo-hon
   };
   armarCostura();
   let abierta = false;
-  const colgante = $('#colgante'), marquilla = $('#marquilla');
+  const colgante = $('#colgante'), marquilla = $('#marquilla'), tij = $('#tijeras');
   const abrir = () => {
     if (abierta) return; abierta = true; audio(); if (quiereMusica) { pista.volume = 0; pista.play().catch(() => {}); }
-    colgante.classList.add('tirando');
-    const total = puntadas.length, ms = reduce ? 0 : Math.min(28, 900 / total);
-    puntadas.forEach((p, k) => setTimeout(() => { p.classList.add('suelta'); if (k % 3 === 0) tic(.18); }, k * ms));
-    setTimeout(() => {
+    colgante.classList.add('tirando', 'sube');
+    const terminar = () => {
       tela(); btnM.classList.add('ve'); sonar(); $('#apertura').classList.add('abierta'); document.body.classList.remove('cerrado');
-      setTimeout(() => { $('#apertura').classList.add('fuera'); $('#apertura').style.display = 'none'; revisar(); }, reduce ? 50 : 1600);
-    }, total * ms + 120);
+      tij.style.transition = 'opacity .4s'; tij.style.opacity = '0';
+      setTimeout(() => { $('#apertura').classList.add('fuera'); $('#apertura').style.display = 'none'; alScroll(); }, reduce ? 50 : 1600);
+    };
+    if (reduce) { puntadas.forEach(p => p.classList.add('suelta')); terminar(); return; }
+    const H = 246, T = 2000, cortes = 9, t0 = performance.now() + 420; let ultimo = -1;
+    const hA = $('#hojaA'), hB = $('#hojaB'), corte = $('#corte');
+    const paso = ahora => {
+      const k = Math.max(0, Math.min(1, (ahora - t0) / T));
+      const e = k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
+      const y = -H + (innerHeight + H * .5) * e, punta = y + H - 4;
+      const fase = k * cortes, ang = 15 * Math.abs(Math.sin(fase * Math.PI));
+      tij.style.opacity = ahora < t0 ? 0 : 1;
+      tij.style.transform = `translateY(${y}px)`;
+      hA.style.transform = `rotate(${-ang}deg)`; hB.style.transform = `rotate(${ang}deg)`;
+      const n = Math.floor(fase + .5); if (n !== ultimo && ahora >= t0) { ultimo = n; tijeretazo(); }
+      corte.style.height = Math.max(0, punta) + 'px';
+      puntadas.forEach(p => { if (!p.classList.contains('suelta') && parseFloat(p.style.top) < punta) p.classList.add('suelta'); });
+      if (k < 1) requestAnimationFrame(paso); else terminar();
+    };
+    requestAnimationFrame(paso);
   };
   // arrastrar la marquilla hacia abajo
   let y0 = null, dy = 0;
@@ -413,8 +651,7 @@ footer a{display:inline-block;margin-top:6px;padding:6px;color:var(--canillo-hon
     palabras.forEach((p, i) => p.classList.toggle('on', i < n));
     if (!reduce) { const ra = arco.parentElement.getBoundingClientRect(); arco.style.transform = `translateY(${(ra.top + ra.height / 2 - h / 2) * -.12}px) scale(1.04)`; }
   };
-  addEventListener('scroll', revisar, { passive: true }); addEventListener('resize', () => { revisar(); if (!abierta) armarCostura(); });
-  revisar();
+  addEventListener('resize', () => { if (!abierta) armarCostura(); });
   const regla = $('#regla');
   const dibujarCinta = () => {
     const cv = document.createElement('canvas'), w = 1200, h = 64, dpr = Math.min(2, devicePixelRatio || 1);
@@ -442,6 +679,62 @@ footer a{display:inline-block;margin-top:6px;padding:6px;color:var(--canillo-hon
   let off = 0, t0 = performance.now();
   const rodar = t => { off = ((t - t0) * .02) % 1200; regla.style.transform = `translateX(${-off}px)`; requestAnimationFrame(rodar); };
   if (!reduce) requestAnimationFrame(rodar);
+
+
+  const fecha = $('#fecha'), dia = $('#dia'), mes = $('#mes'), horaG = $('#horaG');
+  const proceso = $('#proceso'), recorrido = $('#recorrido'), avance = $('#avance'), piezas = [...document.querySelectorAll('.pieza')];
+  const filas = [...document.querySelectorAll('.fila')], pared = $('#pared');
+  const progreso = el => { const r = el.getBoundingClientRect(); return Math.min(1, Math.max(0, -r.top / (r.height - innerHeight))); };
+  let pedido = false;
+  const alScroll = () => {
+    pedido = false; revisar();
+    if (reduce) piezas.forEach(p => p.classList.add('ve'));
+    const f = progreso(fecha), ef = 1 - Math.pow(1 - Math.min(1, f * 1.4), 2);
+    dia.style.transform = `scale(${.55 + .5 * ef})`;
+    dia.style.backgroundPosition = `50% ${-f * 260}px`;
+    mes.style.transform = `translateX(${(1 - ef) * 40}vw)`; mes.style.opacity = Math.min(1, f * 3);
+    horaG.style.opacity = Math.max(0, Math.min(1, f * 3 - 1));
+    const p = progreso(proceso), max = recorrido.scrollWidth - innerWidth + 48;
+    recorrido.style.transform = `translateX(${-p * Math.max(0, max)}px)`;
+    avance.style.width = (p * 100) + '%';
+    piezas.forEach(pz => { const r = pz.getBoundingClientRect(); if (r.left < innerWidth * .85 && r.top < innerHeight) pz.classList.add('ve'); });
+    const rp = pared.getBoundingClientRect();
+    if (rp.bottom > 0 && rp.top < innerHeight) filas.forEach(fl => { const v = parseFloat(fl.dataset.v); fl.style.transform = `translateX(${(v > 0 ? -30 : -55) + v * (rp.top / innerHeight) * 18}vw)`; });
+  };
+  addEventListener('scroll', () => { if (!pedido) { pedido = true; requestAnimationFrame(alScroll); } }, { passive: true });
+  addEventListener('resize', alScroll);
+  alScroll();
+
+  if (invitado) { $('#boletaNombre').textContent = invitado; $('#piezaTuya').textContent = `Y este viernes, la que estrena es la casa. Te esperamos, ${invitado.split(' ')[0]}.`; }
+  const lazo = $('#lazo'), zona = $('#zonaBoleta');
+  const retazos = (x, y) => {
+    const fondos = ['url(media/toile-azul.jpg)', 'url(media/toile-verde.jpg)', 'linear-gradient(#E9DDBF,#E9DDBF)', 'linear-gradient(#4E6852,#3A5040)'];
+    for (let i = 0; i < 34; i++) {
+      const r = document.createElement('i'); r.className = 'retazo-vuela';
+      r.style.left = x + 'px'; r.style.top = y + 'px'; r.style.backgroundImage = fondos[i % fondos.length];
+      r.style.backgroundPosition = `${Math.random() * 100}% ${Math.random() * 100}%`;
+      const k = .7 + Math.random() * 1.1; r.style.width = 14 * k + 'px'; r.style.height = 10 * k + 'px';
+      zona.appendChild(r);
+      const a = Math.random() * Math.PI * 2, v = 90 + Math.random() * 170;
+      const dx = Math.cos(a) * v, dy = Math.sin(a) * v - 120;
+      r.animate([{ transform: 'translate(-50%,-50%) rotate(0)', opacity: 1 }, { transform: `translate(${dx}px,${dy}px) rotate(${Math.random() * 540 - 270}deg)`, opacity: 1, offset: .45 }, { transform: `translate(${dx * 1.3}px,${dy + 340}px) rotate(${Math.random() * 900}deg)`, opacity: 0 }], { duration: 1700 + Math.random() * 900, easing: 'cubic-bezier(.2,.7,.4,1)', fill: 'forwards' }).onfinish = () => r.remove();
+    }
+  };
+  const cortar = e => {
+    if (lazo.classList.contains('cortado')) return; audio();
+    const rl = lazo.getBoundingClientRect(), rz = zona.getBoundingClientRect();
+    const cx = e && e.clientX ? e.clientX : rl.left + rl.width * .5;
+    const pct = Math.min(85, Math.max(15, (cx - rl.left) / rl.width * 100));
+    lazo.style.setProperty('--x', pct + '%');
+    tijeretazo(.45); setTimeout(() => tijeretazo(.3), 110);
+    requestAnimationFrame(() => lazo.classList.add('cortado'));
+    if (!reduce) retazos(cx - rz.left, rl.top + rl.height / 2 - rz.top);
+    $('#indicacion').style.opacity = 0;
+    setTimeout(() => { $('#sello').classList.add('ve'); tic(.3); }, 450);
+    $('#trasCorte').classList.add('ve');
+  };
+  lazo.addEventListener('click', cortar);
+  lazo.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); cortar(); } });
   const dir = encodeURIComponent('Carrera 9 # 9 sur-34, Buga, Valle del Cauca, Colombia');
   $('#comoLlegar').href = `https://www.google.com/maps/search/?api=1&query=${dir}`;
   const mapaIO = new IntersectionObserver(es => { if (es[0].isIntersecting) { const f = document.createElement('iframe'); f.loading = 'lazy'; f.title = 'Mapa de Linemar boutique'; f.referrerPolicy = 'no-referrer-when-downgrade'; f.src = `https://www.google.com/maps?q=${dir}&z=16&output=embed`; $('#mapa').appendChild(f); mapaIO.disconnect(); } }, { rootMargin: '300px' });
@@ -456,7 +749,7 @@ footer a{display:inline-block;margin-top:6px;padding:6px;color:var(--canillo-hon
       open(`https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(EVENTO.titulo)}&dates=${fmt(EVENTO.inicio)}/${fmt(EVENTO.fin)}&location=${encodeURIComponent(EVENTO.lugar)}&details=${encodeURIComponent('Te esperamos en la reinauguración de Linemar boutique.')}`, '_blank');
     }
   };
-  $('#agendar').addEventListener('click', agendar); $('#agendar2').addEventListener('click', agendar);
+  $('#agendar').addEventListener('click', agendar); $('#agendar2').addEventListener('click', agendar); $('#agendar3').addEventListener('click', agendar);
   let cupos = 1;
   const botonera = $('#botonera');
   for (let i = 0; i < cuposMax; i++) botonera.appendChild(document.createElement('i'));
