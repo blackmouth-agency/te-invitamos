@@ -583,7 +583,7 @@ footer a{display:inline-block;margin-top:6px;padding:6px;color:var(--canillo-hon
   };
   const pista = $('#pista'), btnM = $('#musica');
   let quiereMusica = true;
-  const fundir = (a, b, ms) => { const t0 = performance.now(); const paso = t => { const k = Math.min(1, (t - t0) / ms); pista.volume = a + (b - a) * k; if (k < 1) requestAnimationFrame(paso); else if (b === 0) pista.pause(); }; requestAnimationFrame(paso); };
+  const fundir = (a, b, ms) => { const t0 = performance.now(); const paso = t => { const k = Math.max(0, Math.min(1, (t - t0) / ms)); pista.volume = Math.max(0, Math.min(1, a + (b - a) * k)); if (k < 1) requestAnimationFrame(paso); else if (b === 0) pista.pause(); }; requestAnimationFrame(paso); };
   const sonar = () => { pista.volume = 0; const pr = pista.play(); if (pr) pr.then(() => { fundir(0, .55, 2500); btnM.classList.remove('pausa'); }).catch(() => btnM.classList.add('pausa')); };
   const pintarM = () => { btnM.classList.toggle('pausa', !quiereMusica); btnM.setAttribute('aria-pressed', quiereMusica); btnM.setAttribute('aria-label', quiereMusica ? 'Pausar la música' : 'Poner la música'); };
   btnM.addEventListener('click', () => { quiereMusica = !quiereMusica; pintarM(); if (quiereMusica) sonar(); else fundir(pista.volume, 0, 500); });
