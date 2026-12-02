@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Reinauguración · Linemar boutique</title>
-<meta name="description" content="Te esperamos en la reinauguración de Linemar boutique. Viernes 4 de diciembre, 6:00 p. m., Buga.">
+<meta name="description" content="Te esperamos en la reinauguración de Linemar boutique. Viernes 4 de diciembre, 5:00 p. m., Buga.">
 <meta name="theme-color" content="#34506A">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Linemar boutique">
 <meta property="og:locale" content="es_CO">
 <meta property="og:title" content="Reinauguración · Linemar boutique">
-<meta property="og:description" content="Viernes 4 de diciembre · 6:00 p. m. · Buga. Te esperamos.">
+<meta property="og:description" content="Viernes 4 de diciembre · 5:00 p. m. · Buga. Te esperamos.">
 <meta property="og:url" content="https://te-invitamos.link/linemar/">
 <meta property="og:image" content="https://te-invitamos.link/linemar/og.jpg">
 <meta property="og:image:width" content="1200">
@@ -358,7 +358,7 @@ footer a{display:inline-block;margin-top:6px;padding:6px;color:var(--canillo-hon
     <p class="saludo aparece" id="saludo" hidden></p>
     <div class="antetitulo aparece">Te invitamos a la</div>
     <h1 class="titulo aparece"><em>gran</em>Reinauguración</h1>
-    <p class="fecha-hero aparece"><b>Viernes 4 de diciembre</b> · 6:00&nbsp;p.&nbsp;m.</p>
+    <p class="fecha-hero aparece"><b>Viernes 4 de diciembre</b> · 5:00&nbsp;p.&nbsp;m.</p>
     <a class="bajar aparece" href="#taller">Baja<span></span></a>
   </div>
 </section>
@@ -373,12 +373,12 @@ footer a{display:inline-block;margin-top:6px;padding:6px;color:var(--canillo-hon
 </section>
 
 
-<section id="fecha" aria-label="Viernes 4 de diciembre, 6:00 p. m.">
+<section id="fecha" aria-label="Viernes 4 de diciembre, 5:00 p. m.">
   <div class="fijo">
     <div class="antetitulo">Guarda la fecha</div>
     <div class="dia" id="dia" aria-hidden="true">04</div>
     <div class="mes" id="mes" aria-hidden="true">de diciembre</div>
-    <p class="hora-g" id="horaG">Viernes <span>·</span> 6:00&nbsp;p.&nbsp;m. <span>·</span> Buga</p>
+    <p class="hora-g" id="horaG">Viernes <span>·</span> 5:00&nbsp;p.&nbsp;m. <span>·</span> Buga</p>
   </div>
 </section>
 
@@ -459,7 +459,7 @@ footer a{display:inline-block;margin-top:6px;padding:6px;color:var(--canillo-hon
         <h3 id="boletaNombre">Invitado especial</h3>
         <dl>
           <div><dt>Día</dt><dd>Viernes 4 dic</dd></div>
-          <div><dt>Hora</dt><dd>6:00&nbsp;p.&nbsp;m.</dd></div>
+          <div><dt>Hora</dt><dd>5:00&nbsp;p.&nbsp;m.</dd></div>
           <div class="ancho2"><dt>Lugar</dt><dd>Carrera 9 # 9 sur-34, Buga</dd></div>
         </dl>
       </div>
@@ -490,7 +490,7 @@ footer a{display:inline-block;margin-top:6px;padding:6px;color:var(--canillo-hon
       <h2 class="titulo">Nos vemos en Linemar</h2>
       <div class="datos">
         <div class="dato"><small>Día</small><strong>Viernes 4</strong><span>de diciembre de 2026</span></div>
-        <div class="dato"><small>Hora</small><strong>6:00&nbsp;p.&nbsp;m.</strong><span>Puertas abiertas</span></div>
+        <div class="dato"><small>Hora</small><strong>5:00&nbsp;p.&nbsp;m.</strong><span>Puertas abiertas</span></div>
         <div class="dato"><small>Lugar</small><strong>Linemar boutique</strong><span>Carrera 9 # 9 sur-34, Buga</span></div>
       </div>
       <div class="botones">
@@ -553,7 +553,7 @@ footer a{display:inline-block;margin-top:6px;padding:6px;color:var(--canillo-hon
 <script>
 (() => {
   const EVENTO = {
-    inicio: new Date('2026-12-04T18:00:00-05:00'),
+    inicio: new Date('2026-12-04T17:00:00-05:00'),
     fin:    new Date('2026-12-04T21:00:00-05:00'),
     titulo: 'Reinauguración de Linemar boutique',
     lugar:  'Linemar boutique, Carrera 9 # 9 sur-34, Buga, Valle del Cauca',
@@ -785,7 +785,7 @@ footer a{display:inline-block;margin-top:6px;padding:6px;color:var(--canillo-hon
     $('#paseNombre').textContent = r.nombre;
     if (r.asiste) {
       $('#paseEtiqueta').textContent = 'Asistencia confirmada';
-      $('#paseDetalle').textContent = `${r.cupos === 1 ? '1 persona' : r.cupos + ' personas'} · Viernes 4 de diciembre · 6:00 p. m. · Carrera 9 # 9 sur-34, Buga`;
+      $('#paseDetalle').textContent = `${r.cupos === 1 ? '1 persona' : r.cupos + ' personas'} · Viernes 4 de diciembre · 5:00 p. m. · Carrera 9 # 9 sur-34, Buga`;
       $('#paseAcciones').style.display = '';
     } else {
       $('#paseEtiqueta').textContent = 'Gracias por avisar';
@@ -817,7 +817,7 @@ footer a{display:inline-block;margin-top:6px;padding:6px;color:var(--canillo-hon
   $('#cambiar').onclick = () => { $('#pase').classList.remove('ve'); $('#form').style.display = ''; $('#nombre').focus(); };
   $('#compartir').onclick = async () => {
     const url = location.origin + location.pathname;
-    const texto = 'Voy a la reinauguración de @linemarboutique este viernes 4 de diciembre a las 6:00 p. m. en Buga.';
+    const texto = 'Voy a la reinauguración de @linemarboutique este viernes 4 de diciembre a las 5:00 p. m. en Buga.';
     if (navigator.share) { try { await navigator.share({ title: EVENTO.titulo, text: texto, url }); } catch (e) {} }
     else { copiar(texto + ' ' + url); aviso('Copiamos el mensaje para que lo compartas.'); }
   };
