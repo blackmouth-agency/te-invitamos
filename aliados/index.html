@@ -347,6 +347,8 @@ input[type=range]:focus-visible{ outline:3px solid var(--violet); outline-offset
 .mode{ display:flex; justify-content:center; margin-bottom:36px; }
 .plans{ display:grid; gap:20px; grid-template-columns:minmax(0, 1fr); }
 @media (min-width:900px){ .plans{ grid-template-columns:1fr 1fr; } }
+.plans--uno{ max-width:820px; margin-inline:auto; }
+@media (min-width:900px){ .plans--uno{ grid-template-columns:minmax(0,1fr); } .plans--uno .feats{ display:grid; grid-template-columns:1fr 1fr; column-gap:28px; } }
 .plan{ --mx:50%; --my:50%; border-radius:30px; padding:clamp(24px, 3.4vw, 40px); display:flex; flex-direction:column; gap:24px; background:var(--ivory); box-shadow:inset 0 0 0 1px var(--line); position:relative; overflow:hidden; transition:transform .5s var(--ease); min-width:0; }
 .plan:hover{ transform:translateY(-4px); }
 .plan.hot{ background:linear-gradient(160deg, var(--ink-3) 0%, var(--ink) 55%); color:var(--ivory); box-shadow:0 40px 80px -40px rgba(31,22,51,.8); }
@@ -717,7 +719,7 @@ footer img{ height:34px; width:auto; }
         </article>
         <article class="vcard web rv" style="--d:1">
           <h3>Invitación web</h3>
-          <p class="price tnum">Desde $250.000<small>para todos los invitados, sin límite de envíos</small></p>
+          <p class="price tnum">$100.000<small>para todos los invitados, sin límite de envíos</small></p>
           <ul>
             <li class="vrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span>Llega por WhatsApp, en segundos</span></li>
             <li class="vrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span>Confirmación en línea, con la lista armada sola</span></li>
@@ -729,8 +731,7 @@ footer img{ height:34px; width:auto; }
       <div class="bars rv" style="margin-top:34px">
         <div class="barline p"><span>Impresa básica</span><div class="track"><div class="fill" style="--v:35%"></div></div><b class="tnum">$300.000 – $400.000</b></div>
         <div class="barline p"><span>Personalizada</span><div class="track"><div class="fill" style="--v:100%"></div></div><b class="tnum">$700.000 – $1.000.000</b></div>
-        <div class="barline w"><span>Web Esencial</span><div class="track"><div class="fill" style="--v:25%"></div></div><b class="tnum">$250.000</b></div>
-        <div class="barline w"><span>Web Premium</span><div class="track"><div class="fill" style="--v:38%"></div></div><b class="tnum">$380.000</b></div>
+                <div class="barline w"><span>Invitación web</span><div class="track"><div class="fill" style="--v:10%"></div></div><b class="tnum">$100.000</b></div>
       </div>
       <p class="note">Precios de imprenta: referencia de mercado en Cali, septiembre de 2026, para unas 50 tarjetas con diseño. Invitación web: precio sugerido al público.</p>
     </div>
@@ -811,7 +812,7 @@ footer img{ height:34px; width:auto; }
         <p class="lead">Un salón, un planeador de bodas o un banquete no arriesga nada y gana por cuatro lados: plata, publicidad, operación y cierre de ventas.</p>
       </div>
       <div class="yes">
-        <article class="ycard dk rv"><span class="yn">01 · Plata</span><p class="yfig tnum">$100.000 <i>a</i> $160.000</p><h3>De ganancia por cada invitación, sin poner un peso antes.</h3><p>Le cobran al cliente y después hacen el pedido. No compran inventario ni pagan mensualidad.</p></article>
+        <article class="ycard dk rv"><span class="yn">01 · Plata</span><p class="yfig tnum">$30.000</p><h3>De ganancia por cada invitación, sin poner un peso antes.</h3><p>Le cobran al cliente y después hacen el pedido. No compran inventario ni pagan mensualidad.</p></article>
         <article class="ycard rv" style="--d:1"><span class="yn">02 · Publicidad</span><p class="yfig">Su salón, <i>en cada celular</i></p><h3>Cada invitación lleva su nombre, su dirección y el mapa a todos los invitados.</h3><p>Es publicidad que la familia reparte por ustedes, a gente que justo está pensando en fiestas.</p></article>
         <article class="ycard rv" style="--d:2"><span class="yn">03 · Operación</span><p class="yfig">El número <i>exacto</i></p><h3>Saben cuántos vienen y qué plato pidió cada uno días antes.</h3><p>Menos comida perdida, mesas bien armadas y sin la llamada de última hora: «¿al final cuántos somos?».</p></article>
         <article class="ycard rv"><span class="yn">04 · Cierre</span><p class="yfig">El regalo <i>que cierra</i></p><h3>Ofrézcanla incluida a quien reserve este mes.</h3><p>Les cuesta lo que pagan por el plan y les ayuda a cerrar un evento que vale muchas veces más.</p></article>
@@ -878,14 +879,6 @@ footer img{ height:34px; width:auto; }
             <small>Si quieren ser conservadores, bajen a 2 de cada 10.</small>
           </div>
           <div class="ctl">
-            <span class="ctl-top"><span id="lblMix" style="font-weight:700; font-size:15px">Plan que más venden</span></span>
-            <div class="seg" role="group" aria-labelledby="lblMix" id="mix">
-              <button type="button" data-v="esencial" aria-pressed="false">Esencial</button>
-              <button type="button" data-v="mitad" aria-pressed="true">Mitad y mitad</button>
-              <button type="button" data-v="premium" aria-pressed="false">Premium</button>
-            </div>
-          </div>
-          <div class="ctl">
             <span class="ctl-top"><span id="lblMod" style="font-weight:700; font-size:15px">Cómo quieren trabajar</span></span>
             <div class="seg" role="group" aria-labelledby="lblMod" id="modo">
               <button type="button" data-v="revender" aria-pressed="true">Revender</button>
@@ -923,36 +916,23 @@ footer img{ height:34px; width:auto; }
           <button type="button" data-v="referir" aria-pressed="false">Solo recomendar</button>
         </div>
       </div>
-      <div class="plans">
-        <article class="plan rv">
-          <div class="plan-head"><h3 class="plan-name">Esencial</h3></div>
-          <div class="nums tnum" data-plan="esencial">
-            <div><span data-l="a">Ustedes pagan</span><b data-n="a">$150.000</b></div>
-            <div><span data-l="b">Sugerido al público</span><b data-n="b">$250.000</b></div>
-            <div class="gain"><span data-l="c">Su ganancia</span><b data-n="c">$100.000</b></div>
+      <div class="plans plans--uno">
+        <article class="plan hot rv">
+          <div class="plan-head"><h3 class="plan-name">Invitación web</h3><span class="tag">Un solo plan, todo incluido</span></div>
+          <div class="nums tnum" data-plan="premium">
+            <div><span data-l="a">Ustedes pagan</span><b data-n="a">$70.000</b></div>
+            <div><span data-l="b">Sugerido al público</span><b data-n="b">$100.000</b></div>
+            <div class="gain"><span data-l="c">Su ganancia</span><b data-n="c">$30.000</b></div>
           </div>
           <ul class="feats">
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span>Diseño propio desde un detalle del evento, con apertura animada</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span>Cuenta regresiva, lugar con mapa y calendario</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span>Cuenta regresiva, mapa y calendario, hasta para dos lugares (ceremonia y fiesta)</span></li>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span>Vestuario, detalles, regalos y familia</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span>Confirmación en línea con lista en hoja de cálculo</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span>Foto de portada y vista previa con foto en WhatsApp</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span>1 ronda de ajustes · activa hasta 30 días después del evento</span></li>
-          </ul>
-        </article>
-        <article class="plan hot rv" style="--d:1">
-          <div class="plan-head"><h3 class="plan-name">Premium</h3><span class="tag">El de las muestras</span></div>
-          <div class="nums tnum" data-plan="premium">
-            <div><span data-l="a">Ustedes pagan</span><b data-n="a">$220.000</b></div>
-            <div><span data-l="b">Sugerido al público</span><b data-n="b">$380.000</b></div>
-            <div class="gain"><span data-l="c">Su ganancia</span><b data-n="c">$160.000</b></div>
-          </div>
-          <ul class="feats">
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span class="strong">Todo lo del Esencial, y además:</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span>Galería de hasta 8 fotos con visor</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span>Música de fondo y una pregunta extra al confirmar: canción, menú o lo que el evento necesite</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span>Historia o línea de tiempo y hasta dos lugares (ceremonia y fiesta)</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span>Confirmación en línea con lista en hoja de cálculo, y una pregunta extra: canción, menú o lo que el evento necesite</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span>Galería de hasta 8 fotos con visor, con las fotos que mande el cliente</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span>Música de fondo e historia o línea de tiempo</span></li>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span>Álbum compartido para las fotos de los invitados</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span>Foto de portada y vista previa con foto en WhatsApp</span></li>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span>2 rondas de ajustes · activa hasta 90 días después del evento</span></li>
           </ul>
         </article>
@@ -960,7 +940,7 @@ footer img{ height:34px; width:auto; }
       <div class="extras">
         <div class="xbox rv">
           <h3 class="h3">¿Prefieren solo recomendarnos?</h3>
-          <p style="color:var(--ink-3); font-size:16px">Si no quieren manejar el pedido ni el cobro, nos pasan el contacto y nosotros hacemos todo. Por cada venta que se cierre les pagamos el <b>25 % del precio al público</b>: $62.500 en Esencial y $95.000 en Premium.</p>
+          <p style="color:var(--ink-3); font-size:16px">Si no quieren manejar el pedido ni el cobro, nos pasan el contacto y nosotros hacemos todo. Por cada venta que se cierre les pagamos el <b>25 % del precio al público</b>: $25.000 por cada invitación.</p>
         </div>
         <div class="xbox rv" style="--d:1">
           <h3 class="h3">Adicionales</h3>
@@ -1189,10 +1169,10 @@ const DEMOS = {
 const STEPS = [
   { id: null,         chip: 'Apertura',  t: 'Llega por WhatsApp y se abre a su manera', p: 'Con la foto de vista previa en el chat. Al tocarla se abre con el detalle propio de cada evento (una flor, un tinto, un birrete) y empieza la música.' },
   { id: 'conteo',     chip: 'Cuenta',    t: 'Cuenta los días que faltan', p: 'Días, horas y minutos. El invitado vuelve a abrirla y la fecha no se le olvida.' },
-  { id: 'galeria',    chip: 'Fotos',     t: 'Muestra la sesión de fotos', p: 'Con visor para ampliar cada foto y pasar de una a otra con el dedo.', tag: 'Premium' },
+  { id: 'galeria',    chip: 'Fotos',     t: 'Muestra la sesión de fotos', p: 'Con visor para ampliar cada foto y pasar de una a otra con el dedo.' },
   { id: 'lugar',      chip: 'Lugar',     t: 'Resuelve cómo llegar', p: 'Mapa, dirección para copiar, referencias y parqueadero. Si hay ceremonia y fiesta, las dos.' },
   { id: 'asistencia', chip: 'Confirmar', t: 'Recibe las confirmaciones', p: 'Quién viene, con cuántos y lo que quieran preguntar: canción, menú o lo que el evento necesite. Todo llega a una hoja de cálculo.' },
-  { id: 'musica',     chip: 'Música',    t: 'Suena mientras la leen', p: 'Una canción de fondo que se puede pausar. La elige el cliente.', tag: 'Premium' }
+  { id: 'musica',     chip: 'Música',    t: 'Suena mientras la leen', p: 'Una canción de fondo que se puede pausar. La elige el cliente.' }
 ];
 const frame = $('#showFrame'), stepsBox = $('#steps'), chipsBox = $('#fchips'), caption = $('#fcaption');
 let demo = 'xv', current = -1, ready = false, pending = null;
@@ -1277,13 +1257,13 @@ placePill(); paintPalette();
 
 
 /* ================= simulador ================= */
-const PLAN = { esencial: { pagan: 150000, publico: 250000 }, premium: { pagan: 220000, publico: 380000 } };
+const PLAN = { premium: { pagan: 70000, publico: 100000 } };   // un solo plan
 const COMISION = .25;
 const ev = $('#ev'), pc = $('#pc');
-let mix = 'mitad', modo = 'revender';
+let modo = 'revender';
 function unit(){
   const g = p => modo === 'revender' ? PLAN[p].publico - PLAN[p].pagan : PLAN[p].publico * COMISION;
-  return mix === 'mitad' ? (g('esencial') + g('premium')) / 2 : g(mix);
+  return g('premium');
 }
 function tween(el, to, fmt){
   const from = +el.dataset.v || 0, t0 = performance.now(), dur = reduced ? 1 : 650;
@@ -1311,7 +1291,6 @@ function seg(box, cb){
     cb(b.dataset.v);
   }));
 }
-seg($('#mix'), v => { mix = v; sim(); });
 seg($('#modo'), v => { syncMode(v); });
 new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { sim(); o.disconnect(); } }, { threshold: .3 }).observe($('#sim'));
 
@@ -1336,7 +1315,7 @@ seg($('#priceMode'), syncMode);
 
 /* ================= lista del pedido ================= */
 const ITEMS = [
-  ['Tipo de evento y plan', 'Quince, boda, grado u otro · Esencial o Premium'],
+  ['Tipo de evento', 'Quince, boda, grado u otro'],
   ['Nombres como deben aparecer', 'Del homenajeado o la pareja, y de la familia o los padrinos si van'],
   ['Fecha y hora', 'De inicio y de cierre'],
   ['Lugar', 'Nombre, dirección, una referencia para llegar y si hay parqueadero'],
@@ -1346,9 +1325,9 @@ const ITEMS = [
   ['Regalos', 'Lluvia de sobres, mesa de regalos u otro'],
   ['WhatsApp de contacto', 'A quién escriben los invitados si tienen dudas'],
   ['Fecha límite para confirmar', 'Hasta qué día pueden responder'],
-  ['Fotos para la galería', 'Entre 5 y 8, enviadas como documento', 1],
-  ['Canción y pregunta extra', 'La canción de fondo y lo que quieren preguntar al confirmar', 1],
-  ['Historia, si es boda o grado', 'Tres o cuatro momentos, con año y una frase', 1]
+  ['Fotos para la galería', 'Entre 5 y 8, enviadas como documento. Se usan tal como llegan'],
+  ['Canción y pregunta extra', 'La canción de fondo y lo que quieren preguntar al confirmar'],
+  ['Historia, si es boda o grado', 'Tres o cuatro momentos, con año y una frase']
 ];
 const checks = $('#checks'), ring = $('#ring');
 ITEMS.forEach(([t, d, prem]) => {
@@ -1381,7 +1360,7 @@ const FAQ = [
   ['¿La invitación lleva la marca de quien la produce?', 'No. Va sin nuestro nombre, en un link neutro (te-invitamos.link/nombre), para que ustedes la ofrezcan como un servicio propio.'],
   ['¿Sirve si el cliente también quiere tarjetas impresas?', 'Sí. Muchos imprimen pocas tarjetas para los abuelos y los padrinos y mandan la web al resto. También se puede poner un código QR de la invitación en la tarjeta impresa.'],
   ['¿Solo sirve para quince, bodas y grados?', 'Son los tres que más se piden, pero la misma invitación funciona para bautizos, primeras comuniones, baby showers, aniversarios y eventos de empresa.'],
-  ['¿Cuánto tiempo queda activa?', 'Hasta 30 días después del evento en Esencial y hasta 90 en Premium. Después se cierra con un mensaje de agradecimiento.'],
+  ['¿Cuánto tiempo queda activa?', 'Hasta 90 días después del evento. Después se cierra con un mensaje de agradecimiento.'],
   ['¿A quién le llegan los avisos de cada confirmación?', 'A quien organiza el evento: la fila en su hoja de cálculo, el correo a su Gmail y el mensaje por WhatsApp. Si el salón o el banquete necesita el total para la cocina, la familia le comparte la hoja o le pasamos el resumen.'],
   ['¿Sirve para clientes que viven fuera de Colombia?', 'Sí. Es un link, así que llega igual a un invitado en Cali que en Madrid o en Houston. También la hacemos en inglés, o en inglés y español en la misma invitación.']
 ];

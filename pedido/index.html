@@ -531,7 +531,7 @@ textarea.field{ min-height:92px; resize:vertical; line-height:1.5; }
    ?wa=573001234567&aliado=Nombre  → el WhatsApp y el crédito son del aliado.
    ?api=http://localhost:8781/exec → solo para pruebas en este computador. */
 const ENDPOINT = 'https://script.google.com/macros/s/AKfycbyD41xxvS0mhfsT5ttElXSTm0YBrGKfP6iwBSVjwpvr18ezzMU7EOIrOFaHejyyfLXJ/exec';
-const CFGP = {"pais": "co", "moneda": "COP", "precios": {"esencial": 250000, "premium": 380000}, "extras": {"48h": 50000, "historias": 40000}, "zona": "co", "tel_min": 10, "idioma": "es", "locale": "es-CO", "zonas": [], "pistas": {"xv": "../muestras/xv/media/musica.mp3", "boda": "../muestras/boda/media/musica.mp3", "grado": "../muestras/grado/media/musica.mp3"}};          // lo que cambia por país (lo pone build_pedido.py)
+const CFGP = {"pais": "co", "moneda": "COP", "precios": {"esencial": 100000, "premium": 100000}, "extras": {"48h": 50000, "historias": 40000}, "zona": "co", "tel_min": 10, "idioma": "es", "locale": "es-CO", "zonas": [], "plan_unico": {"nombre": "Tu invitación", "grupo": "Fotos, música e historia", "items": ["Diseño propio desde un detalle tuyo", "Cuenta regresiva, mapa y calendario", "Galería de hasta 8 fotos (las que nos mandes) y tu canción", "Tu historia, dos lugares y pregunta extra", "Confirmaciones en línea · 2 rondas de ajustes"]}, "pistas": {"xv": "../muestras/xv/media/musica.mp3", "boda": "../muestras/boda/media/musica.mp3", "grado": "../muestras/grado/media/musica.mp3"}};          // lo que cambia por país (lo pone build_pedido.py)
 const PAGO = CFGP.pago || { esencial: '', premium: '' };
 const PRECIOS = CFGP.precios;
 const EXTRAS = CFGP.extras;
@@ -567,6 +567,7 @@ const S = { step: 1, tipo: '', voz: 'yo', trato: 'vosotros', plan: 'premium', pi
 const FOTOS = {};          // rol -> { blob, url, w, h }
 const STEPS = ['Celebración', 'Fecha y lugar', 'Tu gente', 'Detalles', 'Lo tuyo', 'Fotos', 'Tus datos'];
 const BORRADOR = 'pedido-invitacion-v1';
+const UNICO = CFGP.plan_unico || null;   // un solo plan (Colombia): usa todo lo del Premium
 const premium = () => S.plan === 'premium';
 
 /* ---------- chips de una o varias opciones ---------- */
@@ -631,7 +632,7 @@ $$('input[name="extra"]').forEach(c => c.addEventListener('change', () => { tota
 function extras(){ return $$('input[name="extra"]:checked').map(c => c.value); }
 function totalValor(){ return (PRECIOS[S.plan] || 0) + extras().reduce((t, x) => t + (EXTRAS[x] || 0), 0); }
 function total(){
-  const t = peso(totalValor()), p = (S.plan === 'premium' ? 'Premium' : 'Esencial') + (extras().length ? ' + ' + extras().map(x => x === '48h' ? '48 horas' : 'historias').join(' + ') : '');
+  const t = peso(totalValor()), p = (UNICO ? UNICO.nombre : S.plan === 'premium' ? 'Premium' : 'Esencial') + (extras().length ? ' + ' + extras().map(x => x === '48h' ? '48 horas' : 'historias').join(' + ') : '');
   $('#sumTotal').textContent = t; $('#mTotal').textContent = t; $('#sumPlan').textContent = p;
 }
 
@@ -904,7 +905,7 @@ function resumen(){
   const det = p.diseno.detalle;
   fila('Tu detalle', det.length > 70 ? det.slice(0, 68).replace(/\s+\S*$/, '') + '…' : det);
   fila('Fotos', 1 + (FOTOS.destacada ? 1 : 0) + (FOTOS.detalle ? 1 : 0) + p.fotos.galeria.length + '');
-  fila('Plan', S.plan === 'premium' ? 'Premium' : 'Esencial');
+  fila('Plan', UNICO ? UNICO.nombre : S.plan === 'premium' ? 'Premium' : 'Esencial');
   extras().forEach(x => fila(x === '48h' ? 'Entrega en 48 horas' : 'Versión para historias', '+ ' + peso(EXTRAS[x])));
   const t = el('div', 'tot'); t.append(el('span', null, 'Total'), el('b', 'tnum', peso(totalValor()))); r.append(t);
 }
@@ -1054,6 +1055,15 @@ function anim(){
     itemLugar(0);
   } else {
     $('#saved').textContent = 'Retomamos tu pedido donde lo dejaste. Las fotos hay que volver a elegirlas.';
+  }
+  if (UNICO) {   // un solo plan: no se elige; la tarjeta muestra lo que trae
+    S.plan = 'premium';
+    const es = $('.plan[data-v="esencial"]'); if (es) es.hidden = true;
+    const pr = $('.plan[data-v="premium"]');
+    if (pr) { pr.disabled = true; pr.style.cursor = 'default'; const tg = $('.tag', pr); if (tg) tg.hidden = true; $('b', pr).textContent = UNICO.nombre;
+      $('ul', pr).replaceChildren(...UNICO.items.map(t => el('li', null, t))); }
+    $('.plans').style.gridTemplateColumns = 'minmax(0,1fr)';
+    $$('[data-premium] > h3').forEach(h => { h.textContent = UNICO.grupo; });
   }
   marcar('plan', S.plan);
   cambio('tipo'); cambio('vestuario'); aplicarPlan(); total(); advise(); ir(1, true);

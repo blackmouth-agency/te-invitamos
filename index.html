@@ -410,6 +410,8 @@ input[type=range]:focus-visible{ outline:3px solid var(--violet); outline-offset
 .note{ font-size:13px; color:var(--mute); margin-top:16px; max-width:900px; }
 .plans{ display:grid; gap:20px; grid-template-columns:minmax(0, 1fr); margin-top:clamp(50px, 7vw, 80px); }
 @media (min-width:900px){ .plans{ grid-template-columns:1fr 1fr; } }
+.plans--uno{ max-width:760px; margin-inline:auto; }
+@media (min-width:900px){ .plans--uno{ grid-template-columns:minmax(0,1fr); } .plans--uno .feats{ display:grid; grid-template-columns:1fr 1fr; column-gap:28px; } }
 .plan{ --mx:50%; --my:50%; border-radius:30px; padding:clamp(24px, 3.4vw, 40px); display:flex; flex-direction:column; gap:20px; background:#fff; box-shadow:inset 0 0 0 1px var(--line); position:relative; overflow:hidden; min-width:0; }
 .plan.hot{ background:linear-gradient(160deg, var(--ink-3) 0%, var(--ink) 55%); color:var(--ivory); box-shadow:0 40px 80px -40px rgba(31,22,51,.8); }
 .plan.hot::before{ content:""; position:absolute; inset:0; background:radial-gradient(420px circle at var(--mx) var(--my), rgba(168,138,237,.28), transparent 55%); pointer-events:none; }
@@ -527,7 +529,7 @@ footer .wrap{ display:flex; flex-wrap:wrap; gap:10px 30px; align-items:center; j
         </div>
         <div class="proof" aria-label="Lo esencial">
           <span><i></i>Lista en 3 días hábiles</span>
-          <span><i></i>Desde $250.000</span>
+          <span><i></i>$100.000, todo incluido</span>
           <span><i></i>Funciona en cualquier celular</span>
         </div>
       </div>
@@ -682,39 +684,29 @@ footer .wrap{ display:flex; flex-wrap:wrap; gap:10px 30px; align-items:center; j
         <div class="calc-out" aria-live="polite">
           <div class="cbar p"><div class="cbar-top"><span>Tarjeta impresa básica</span><b class="tnum" id="pBas">$420.000</b></div><div class="track2"><div class="fill" id="fBas"></div></div></div>
           <div class="cbar p"><div class="cbar-top"><span>Tarjeta impresa personalizada</span><b class="tnum" id="pPer">$1.020.000</b></div><div class="track2"><div class="fill" id="fPer"></div></div></div>
-          <div class="cbar w"><div class="cbar-top"><span>Invitación web Esencial</span><b class="tnum">$250.000</b></div><div class="track2"><div class="fill" id="fEse"></div></div></div>
-          <div class="cbar w"><div class="cbar-top"><span>Invitación web Premium</span><b class="tnum">$380.000</b></div><div class="track2"><div class="fill" id="fPre"></div></div></div>
+                    <div class="cbar w"><div class="cbar-top"><span>Invitación web</span><b class="tnum">$100.000</b></div><div class="track2"><div class="fill" id="fPre"></div></div></div>
           <div class="saving" id="saving"></div>
         </div>
       </div>
       <p class="note">Tarjeta impresa: referencia de mercado en Cali (septiembre de 2026), unos $7.000 por tarjeta básica y $17.000 por personalizada, con diseño.</p>
 
-      <div class="plans" id="planes">
-        <article class="plan rv">
-          <div class="plan-head"><h3 class="plan-name">Esencial</h3></div>
-          <p class="price tnum">$250.000<small>Todo lo que tu invitación necesita</small></p>
+      <div class="plans plans--uno" id="planes">
+        <article class="plan hot rv">
+          <div class="plan-head"><h3 class="plan-name">Tu invitación web</h3><span class="tag">Todo incluido</span></div>
+          <p class="price tnum">$100.000<small>Un solo plan, con todo lo que ves en las muestras</small></p>
           <ul class="feats">
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span>Diseño propio desde un detalle tuyo, con apertura animada</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span>Cuenta regresiva, lugar con mapa y calendario</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span>Cuenta regresiva, mapa y calendario, hasta para dos lugares</span></li>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span>Vestuario, detalles, regalos y familia</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span>Confirmaciones en línea, con tu lista al día</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span>Tu foto en la vista previa cuando la compartes por WhatsApp</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span>1 ronda de ajustes · activa hasta 30 días después</span></li>
-          </ul>
-          <a class="btn magnetic" data-pedido="esencial" href="pedido/?plan=esencial">Quiero la Esencial</a>
-        </article>
-        <article class="plan hot rv" style="--d:1">
-          <div class="plan-head"><h3 class="plan-name">Premium</h3><span class="tag">La de las muestras</span></div>
-          <p class="price tnum">$380.000<small>La experiencia completa</small></p>
-          <ul class="feats">
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span class="strong">Todo lo de la Esencial, y además:</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span>Confirmaciones en línea con tu lista al día, y una pregunta extra</span></li>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span>Galería de hasta 8 fotos de tu sesión</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span>Tu canción de fondo y una pregunta extra al confirmar</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span>Tu historia en línea de tiempo y hasta dos lugares</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span>Tu canción de fondo</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span>Tu historia en línea de tiempo</span></li>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span>Álbum compartido para las fotos de tus invitados</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span>Tu foto en la vista previa cuando la compartes por WhatsApp</span></li>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span>2 rondas de ajustes · activa hasta 90 días después</span></li>
           </ul>
-          <a class="btn btn--pear magnetic" data-pedido="premium" href="pedido/?plan=premium">Quiero la Premium</a>
+          <a class="btn btn--pear magnetic" data-pedido="premium" href="pedido/">La quiero</a>
         </article>
       </div>
       <div class="extras rv">
@@ -735,7 +727,7 @@ footer .wrap{ display:flex; flex-wrap:wrap; gap:10px 30px; align-items:center; j
       </div>
       <div class="flow rv" id="flow">
         <svg class="path" viewBox="0 0 1000 60" preserveAspectRatio="none" aria-hidden="true"><path d="M34 34 C 120 -4, 210 72, 288 34 S 470 -4, 544 34 S 722 72, 800 34"/></svg>
-        <div class="fitem"><span class="dot">1</span><h3>Haces tu pedido</h3><p>En el formulario o por WhatsApp: tu evento, la fecha y el plan.</p></div>
+        <div class="fitem"><span class="dot">1</span><h3>Haces tu pedido</h3><p>En el formulario o por WhatsApp: tu evento y la fecha.</p></div>
         <div class="fitem"><span class="dot">2</span><h3>Nos cuentas tu detalle</h3><p>Lo que hace única tu celebración, tus fotos y el lugar.</p></div>
         <div class="fitem"><span class="dot">3</span><h3>La ves en 3 días</h3><p>Te mandamos la primera versión, con su idea, en 3 días hábiles y la ajustamos contigo.</p></div>
         <div class="fitem"><span class="dot">4</span><h3>La compartes</h3><p>Mandas el link por WhatsApp y ves llegar las confirmaciones.</p></div>
@@ -804,8 +796,8 @@ if (aliadoName) { const a = $('#aliado'); a.hidden = false; a.textContent = 'Te 
 const waLink = msg => 'https://wa.me/' + WA_NUM + '?text=' + encodeURIComponent(msg);
 const MSG = {
   general: 'Hola, quiero más información sobre las invitaciones web.',
-  esencial: 'Hola, me interesa la invitación web Esencial ($250.000). ¿Cómo empezamos?',
-  premium: 'Hola, me interesa la invitación web Premium ($380.000). ¿Cómo empezamos?',
+  esencial: 'Hola, me interesa la invitación web ($100.000). ¿Cómo empezamos?',
+  premium: 'Hola, me interesa la invitación web ($100.000). ¿Cómo empezamos?',
   idea: 'Hola, quiero una invitación web y les cuento mi detalle: '
 };
 /* el aliado (?wa=&aliado=) viaja también al formulario de pedido */
@@ -991,9 +983,9 @@ const CELE = {
 const STEPS = [
   { id: null,         chip: 'Apertura',  t: 'Llega por WhatsApp y se abre a su manera', p: 'Con tu foto en la vista previa del chat. Al tocarla se abre con el detalle que la hace tuya y empieza tu canción.' },
   { id: 'conteo',     chip: 'Cuenta',    t: 'Cuenta los días que faltan', p: 'Días, horas y minutos. Cada vez que la abren, se acuerdan de la fecha.' },
-  { id: 'galeria',    chip: 'Fotos',     t: 'Luce las fotos de tu sesión', p: 'Con visor para ampliar cada foto y pasar de una a otra con el dedo.', tag: 'Premium' },
+  { id: 'galeria',    chip: 'Fotos',     t: 'Luce las fotos de tu sesión', p: 'Con visor para ampliar cada foto y pasar de una a otra con el dedo.' },
   { id: 'lugar',      chip: 'Lugar',     t: 'Nadie se pierde', p: 'Mapa, dirección para copiar, referencias y parqueadero. Si hay ceremonia y fiesta, las dos.' },
-  { id: 'musica',     chip: 'Música',    t: 'Suena tu canción', p: 'La música que elijas, de fondo, con un botón para pausarla.', tag: 'Premium' },
+  { id: 'musica',     chip: 'Música',    t: 'Suena tu canción', p: 'La música que elijas, de fondo, con un botón para pausarla.' },
   { id: 'asistencia', chip: 'Confirmar', t: 'Te dice quién viene', p: 'Confirman ahí mismo, con cuántos van y lo que quieras preguntarles. Tú ves la lista armarse sola.' }
 ];
 const celeSec = $('#celebraciones'), sFrame = $('#showFrame'), stepsBox = $('#steps'), chipsBox = $('#fchips'), caption = $('#fcaption');
@@ -1084,13 +1076,13 @@ const invR = $("#invN");
 function calc(){
   const n = +invR.value; invR.style.setProperty('--p', ((n - invR.min) / (invR.max - invR.min) * 100) + '%');
   $('#invOut').textContent = n;
-  const bas = n * 7000, per = n * 17000, max = Math.max(per, 380000);
+  const bas = n * 7000, per = n * 17000, max = Math.max(per, 100000);
   $('#pBas').textContent = peso(bas); $('#pPer').textContent = peso(per);
   $('#fBas').style.width = (bas / max * 100) + '%'; $('#fPer').style.width = (per / max * 100) + '%';
-  $('#fEse').style.width = (250000 / max * 100) + '%'; $('#fPre').style.width = (380000 / max * 100) + '%';
-  const save = per - 380000, s = $('#saving');
+  $('#fPre').style.width = (100000 / max * 100) + '%';
+  const save = per - 100000, s = $('#saving');
   s.replaceChildren();
-  if (save > 0) s.append(el('b', null, peso(save)), 'te ahorras con la Premium frente a la impresa personalizada, y trae todo lo que una tarjeta no puede.');
+  if (save > 0) s.append(el('b', null, peso(save)), 'te ahorras frente a la impresa personalizada, y trae todo lo que una tarjeta no puede.');
   else s.append(el('b', null, 'Casi lo mismo'), 'con pocas invitaciones el precio se parece, pero la web trae mapa, confirmaciones, fotos y música.');
 }
 invR.addEventListener('input', calc); calc();
