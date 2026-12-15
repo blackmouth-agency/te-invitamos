@@ -531,7 +531,7 @@ textarea.field{ min-height:92px; resize:vertical; line-height:1.5; }
    ?wa=573001234567&aliado=Nombre  → el WhatsApp y el crédito son del aliado.
    ?api=http://localhost:8781/exec → solo para pruebas en este computador. */
 const ENDPOINT = 'https://script.google.com/macros/s/AKfycbyD41xxvS0mhfsT5ttElXSTm0YBrGKfP6iwBSVjwpvr18ezzMU7EOIrOFaHejyyfLXJ/exec';
-const CFGP = {"pais": "co", "moneda": "COP", "precios": {"esencial": 100000, "premium": 100000}, "extras": {"48h": 50000, "historias": 40000}, "zona": "co", "tel_min": 10, "idioma": "es", "locale": "es-CO", "zonas": [], "plan_unico": {"nombre": "Tu invitación", "grupo": "Fotos, música e historia", "items": ["Diseño propio desde un detalle tuyo", "Cuenta regresiva, mapa y calendario", "Galería de hasta 8 fotos (las que nos mandes) y tu canción", "Tu historia, dos lugares y pregunta extra", "Confirmaciones en línea · 2 rondas de ajustes"]}, "pistas": {"xv": "../muestras/xv/media/musica.mp3", "boda": "../muestras/boda/media/musica.mp3", "grado": "../muestras/grado/media/musica.mp3"}};          // lo que cambia por país (lo pone build_pedido.py)
+const CFGP = {"pais": "co", "moneda": "COP", "precios": {"esencial": 100000, "premium": 100000}, "extras": {"historias": 40000}, "zona": "co", "tel_min": 10, "idioma": "es", "locale": "es-CO", "zonas": [], "plan_unico": {"nombre": "Tu invitación", "grupo": "Fotos, música e historia", "items": ["Diseño propio desde un detalle tuyo", "Cuenta regresiva, mapa y calendario", "Galería de hasta 8 fotos (las que nos mandes) y tu canción", "Tu historia, dos lugares y pregunta extra", "Confirmaciones en línea · 2 rondas de ajustes"], "plazo": {"primera": "En 1 a 3 días hábiles desde el pago, a tu WhatsApp, para que la abras en tu celular.", "pronto": "Es muy pronto: escríbenos antes de pagar y te decimos si alcanzamos.", "justo": "Alcanzamos: la primera versión te llega en 1 a 3 días hábiles y queda tiempo para ajustarla y enviarla."}}, "pistas": {"xv": "../muestras/xv/media/musica.mp3", "boda": "../muestras/boda/media/musica.mp3", "grado": "../muestras/grado/media/musica.mp3"}};          // lo que cambia por país (lo pone build_pedido.py)
 const PAGO = CFGP.pago || { esencial: '', premium: '' };
 const PRECIOS = CFGP.precios;
 const EXTRAS = CFGP.extras;
@@ -555,7 +555,7 @@ if (!API) $('#demoNote').hidden = false;
 
 $$('[data-pais]').forEach(x => { x.hidden = x.dataset.pais.split(' ').indexOf(CFGP.pais) < 0; });
 $$('[data-precio]').forEach(x => { x.textContent = peso(PRECIOS[x.dataset.precio]); });
-$$('[data-extra]').forEach(x => { x.textContent = peso(EXTRAS[x.dataset.extra]); });
+$$('[data-extra]').forEach(x => { if (EXTRAS[x.dataset.extra] == null) { x.closest('label').hidden = true; return; } x.textContent = peso(EXTRAS[x.dataset.extra]); });
 (function(){
   const z = $('#zona'); (CFGP.zonas || []).forEach(([v, n]) => { const o = el('option', null, n); o.value = v; z.append(o); }); z.value = CFGP.zona || '';
   const l = $('#langLink'); if (CFGP.otro_idioma) { l.textContent = CFGP.otro_idioma.etiqueta; l.href = CFGP.otro_idioma.href + location.search; l.hreflang = CFGP.otro_idioma.lang; }
@@ -730,6 +730,9 @@ function advise(){
   const a = $('#advice'); a.replaceChildren(); const d = evDate(); if (!d) return;
   const days = Math.ceil((d - new Date()) / 864e5);
   if (days < 0) { a.textContent = 'Esa fecha ya pasó. Revisa el año.'; return; }
+  const PZ = UNICO && UNICO.plazo;
+  if (PZ && days < 5) { a.textContent = PZ.pronto; return; }
+  if (PZ && days < 25) { a.textContent = PZ.justo; return; }
   if (days < 5) { a.append('Es muy pronto: marca la ', el('b', null, 'entrega en 48 horas'), ' y escríbenos para confirmar que alcanzamos.'); return; }
   if (days < 25) { a.append('Vas justo: con la ', el('b', null, 'entrega en 48 horas'), ' la mandas con tiempo.'); return; }
   const by = new Date(d); by.setDate(by.getDate() - 30);
@@ -1019,7 +1022,7 @@ function terminar(id, p){
   const pago = PAGO[p.plan];
   $('#payTxt').textContent = pago ? 'Total ' + peso(p.total) + '. Paga con el botón de abajo y empezamos.' : 'Total ' + peso(p.total) + '. Te escribimos al ' + p.cliente.celular + ' con los datos de pago.';
   if (pago) { $('#payBtn').hidden = false; $('#payBtn').href = pago; $('#payBtn').textContent = 'Pagar ' + peso(p.total); }
-  $('#firstTxt').textContent = (p.extras.indexOf('48h') >= 0 ? 'En 48 horas' : 'En menos de 3 días hábiles') + ' desde el pago, a tu WhatsApp, para que la abras en tu celular.';
+  if (UNICO && UNICO.plazo) $('#firstTxt').textContent = UNICO.plazo.primera; else $('#firstTxt').textContent = (p.extras.indexOf('48h') >= 0 ? 'En 48 horas' : 'En menos de 3 días hábiles') + ' desde el pago, a tu WhatsApp, para que la abras en tu celular.';
   $('#roundTxt').textContent = p.plan === 'premium' ? 'Tienes 2 rondas de ajustes incluidas.' : 'Tienes 1 ronda de ajustes incluida.';
   $('#waBtn').href = waLink('Hola, acabo de enviar el pedido ' + id + ' de la invitación de ' + nombrePortada() + '.');
   celebrate(innerWidth / 2, innerHeight / 3);
