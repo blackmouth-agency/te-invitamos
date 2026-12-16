@@ -300,6 +300,7 @@ textarea.input{resize:vertical;min-height:84px;line-height:1.6}
 .host-n .av svg{width:20px;height:20px}
 .host-n b{display:block;font-size:13.5px;color:var(--ink)}
 .host-n small{display:block;font-size:12.5px;color:var(--ink-soft);line-height:1.4}
+.host-k2{margin-top:4px}
 .host-row{display:grid;grid-template-columns:1.4fr .6fr .5fr;gap:6px;font-size:11.5px;background:#fff;border-radius:10px;padding:9px 11px;color:var(--ink);animation:pop .6s var(--ease) both .6s}
 .host-row span:first-child{font-weight:600}
 .host-row .ok{color:#1F7A47;font-weight:600}
@@ -348,12 +349,94 @@ footer.foot{margin:60px calc(var(--pad) * -1) 0;padding:64px 24px 140px;text-ali
   canvas.fx{display:none}
 }
 
+/* Cómo llegar: Google Maps y Waze lado a lado */
+.venue-go{font-size:10.5px;letter-spacing:.26em;text-transform:uppercase;font-weight:600;color:var(--det-l);text-align:center;margin-bottom:2px}
+.venue-2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.venue-2 .btn{padding-inline:8px;gap:7px;font-size:11px;letter-spacing:.06em;white-space:nowrap}
+
+
+
+/* Itinerario: horas y momentos de la noche, en lista */
+.itin{display:flex;flex-direction:column;padding:6px 20px}
+.itin-it{display:grid;grid-template-columns:84px 1fr;gap:14px;padding:15px 0;border-bottom:1px solid var(--line-soft);align-items:baseline}
+.itin-it:last-child{border-bottom:0}
+.itin-h{font-family:var(--f-display);font-size:25px;line-height:1;color:var(--acc-d);white-space:nowrap}
+.itin-h small{font-family:var(--f-text);font-size:11.5px;letter-spacing:.04em;color:var(--ink-soft)}
+.itin-it h3{font-family:var(--f-text);font-size:15.5px;font-weight:600;color:var(--ink);line-height:1.35}
+.itin-it p{font-size:14px;line-height:1.5;color:var(--ink-soft);margin-top:2px}
+
+
+
+/* De dónde salió la apertura: el detalle real */
+.porq{display:grid;grid-template-columns:84px 1fr;column-gap:16px;align-items:start;background:var(--paper);border-radius:22px;padding:22px 20px;box-shadow:var(--shadow-sm);border:1px solid var(--line-soft)}
+.porq-img{grid-row:1/3;grid-column:1;align-self:center;width:84px;height:84px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 3px var(--paper),0 0 0 4px rgba(var(--rgb-det),.7)}
+.porq-tx{display:contents}
+.porq-tx .eyebrow{grid-column:2;grid-row:1;align-self:end;margin-bottom:6px}
+.porq-t{grid-row:2;grid-column:2;align-self:start;font-family:var(--f-display);font-weight:var(--w-display,400);font-size:23px;line-height:1.12;color:var(--ink);text-wrap:balance}
+.porq-p{grid-column:1/-1;margin-top:16px;font-size:15px;line-height:1.65;color:var(--ink-soft);text-wrap:pretty}
+.porq-nota{grid-column:1/-1;margin-top:12px;padding-top:12px;border-top:1px solid var(--line-soft);font-size:13px;line-height:1.5;color:var(--acc);font-weight:600}
+
+
+
+/* Adentro sobrio: lo esencial arriba en viñetas, letra legible, sin movimiento perpetuo */
+.sobrio .eyebrow{font-size:11.5px;letter-spacing:.24em}
+.esencial{width:100%;display:flex;flex-direction:column;text-align:left;margin-top:6px;border-top:1px solid var(--line-soft);padding-top:8px}
+.esencial li{display:flex;gap:13px;align-items:flex-start;padding:9px 0}
+.es-ico{width:34px;height:34px;flex:0 0 auto;border-radius:50%;display:grid;place-items:center;background:var(--mist);color:var(--acc);border:1px solid var(--line)}
+.es-ico svg{width:17px;height:17px}
+.esencial b{display:block;font-weight:600;font-size:15.5px;line-height:1.35;color:var(--ink);padding-top:6px}
+.esencial small{display:block;font-size:14px;line-height:1.45;color:var(--ink-soft);margin-top:2px}
+.sobrio .greet{margin-bottom:clamp(40px,10vw,56px)}
+.sobrio .venue-card{align-items:stretch;text-align:left;gap:6px;padding:24px 20px 20px}
+.sobrio .venue-tag{align-self:flex-start}
+.sobrio .venue-time{font-size:40px}
+.sobrio .venue-place{font-size:26px;margin-top:2px}
+.sobrio .venue-addr{font-size:15.5px;letter-spacing:0;text-transform:none;line-height:1.5;font-weight:400}
+.sobrio .venue-ref{font-size:14.5px}
+.sobrio .venue-note{font-size:14px}
+.js .sobrio .reveal{transform:translateY(12px)}
+.js .sobrio .reveal.in{transition-duration:.6s}
+.sobrio .quote-big .wd{filter:none;transform:none;opacity:.18}
+.sobrio .rain{display:none}
+.sobrio .hero-img,.sobrio .feature img{translate:none!important}
+.sobrio .feature img{height:100%}
+.sobrio .music.playing::after{animation-iteration-count:2}
+
+
+
+.con-nombre .hero-name,.con-nombre .op-name,.con-nombre .foot-mark,.con-nombre .hero-mark{overflow-wrap:anywhere}
+
+
+
+/* Apertura: entra por tiempos, la foto se abre desde el objeto y abajo se dice de qué detalle salió */
+.opener>.op-kicker,.opener>.op-btn,.opener>.op-txt,.opener>.op-hint{z-index:2}
+.op-lente{position:absolute;top:0;left:50%;width:min(100%,var(--col));height:min(100svh,800px);translate:-50% 0;z-index:1;pointer-events:none;overflow:hidden;clip-path:circle(0 at var(--lx,50%) var(--ly,45%));transition:clip-path 1.2s cubic-bezier(.62,0,.24,1) .16s}
+.op-lente i{position:absolute;inset:-4% 0 0;background-size:cover;background-repeat:no-repeat;transform:scale(1.26);transition:transform 1.7s var(--ease) .16s}
+.opener.go .op-lente{clip-path:circle(150% at var(--lx,50%) var(--ly,45%))}
+.opener.go .op-lente i{transform:scale(1.12)}
+.op-lente--niebla{clip-path:none;opacity:0;transition:opacity 1.1s ease .5s}
+.opener.go .op-lente--niebla{clip-path:none;opacity:1}
+.op-kicker{animation:opIn 1s var(--ease) .15s backwards}
+.op-txt{animation:opIn 1s var(--ease) .8s backwards}
+.op-hint{animation:opIn 1s var(--ease) 1.15s backwards,hint 2.6s ease-in-out 2.2s infinite}
+.opener .op-porque{position:absolute;z-index:2;left:50%;bottom:max(18px,env(safe-area-inset-bottom));translate:-50% 0;display:flex;align-items:center;gap:11px;padding:6px 18px 6px 6px;border-radius:100px;background:var(--op-glass,rgba(255,255,255,.09));border:1px solid var(--op-glass-b,rgba(255,255,255,.2));color:var(--op-ink);text-align:left;width:max-content;max-width:calc(100% - 28px);font-size:13px;line-height:1.3;animation:opIn 1s var(--ease) 1.4s backwards;transition:opacity .45s ease,transform .45s ease}
+.op-porque img{width:40px;height:40px;border-radius:50%;object-fit:cover;flex:0 0 auto}
+.op-porque small{display:block;font-size:9.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--op-accent);font-weight:600;margin-bottom:2px}
+.opener.go .op-porque{opacity:0;transform:translateY(10px)}
+.opener.go .op-kicker,.opener.go .op-txt,.opener.go .op-hint{animation:none}
+@keyframes opIn{from{opacity:0;transform:translateY(14px)}}
+@media (max-height:640px){.op-btn{width:min(250px,64vw)}}
+
 
 .op-cap{width:94%;transition:transform 1.15s cubic-bezier(.3,0,.35,1),opacity .9s ease .35s;animation:flota 3s ease-in-out infinite alternate;filter:drop-shadow(0 22px 34px rgba(0,0,0,.45))}
 @keyframes flota{to{transform:translateY(-6px) rotate(-2deg)}}
 .op-cap .borla{transform-box:view-box;transform-origin:150px 100px;animation:borla 2.2s ease-in-out infinite alternate}
 @keyframes borla{from{transform:rotate(-7deg)}to{transform:rotate(9deg)}}
 .op-btn:hover .op-cap{transform:translateY(-10px) rotate(-4deg)}
+.op-cap{animation:cae 1.1s cubic-bezier(.34,1.45,.55,1) .3s backwards,flota 3s ease-in-out 1.4s infinite alternate}
+@keyframes cae{from{transform:translateY(-62vh) rotate(-28deg) scale(.8);opacity:0}30%{opacity:1}}
+.op-ring{animation:spin 46s linear infinite,aro 1.5s var(--ease) .9s backwards}
+@keyframes aro{from{opacity:0;transform:scale(.8)}}
 .opener.go .op-cap{animation:none;transform:translateY(-78vh) rotate(-560deg) scale(.55);opacity:0}
 .opener.go .op-cap .borla{animation-duration:.25s}
 .opener::before{content:"";position:absolute;inset:-20%;pointer-events:none;opacity:.32;
@@ -365,7 +448,7 @@ footer.foot{margin:60px calc(var(--pad) * -1) 0;padding:64px 24px 140px;text-ali
 
 </style>
 </head>
-<body>
+<body class="sobrio">
 <div class="backdrop" aria-hidden="true"></div>
 <div class="rail rail--l" aria-hidden="true"><span>Mariana Cárdenas · Ingeniera Industrial · 05.03.27 · Mariana Cárdenas</span></div>
 <div class="rail rail--r" aria-hidden="true"><span>Clase de 2027 · Cali · Clase de 2027 · Cali</span></div>
@@ -373,6 +456,7 @@ footer.foot{margin:60px calc(var(--pad) * -1) 0;padding:64px 24px 140px;text-ali
 <div class="progress" id="progress" aria-hidden="true"></div>
 <p class="demo-flag">Muestra · nombres y lugares ficticios</p>
 <div class="opener" id="opener">
+  <div class="op-lente op-lente--iris" aria-hidden="true"><i style="background-image:url('img/portada.jpg');background-position:38% 40%"></i></div>
   <p class="op-kicker">Me gradúo</p>
   <button class="op-btn" id="envelope" type="button" aria-label="Abrir la invitación al grado de Mariana"><svg class="op-ring" viewBox="0 0 200 200" aria-hidden="true">
   <defs><path id="circ" d="M100,100 m-86,0 a86,86 0 1,1 172,0 a86,86 0 1,1 -172,0"/></defs>
@@ -395,6 +479,7 @@ footer.foot{margin:60px calc(var(--pad) * -1) 0;padding:64px 24px 140px;text-ali
 </svg></button>
   <div class="op-txt"><p class="op-name">Mariana Cárdenas</p><p class="op-date tnum">05 · 03 · 2027</p></div>
   <p class="op-hint">Lanza el birrete</p>
+  <p class="op-porque"><img src="img/porque.jpg" alt="" width="40" height="40"><span><small>El detalle</small>El birrete al aire, con su estola azul y oro</span></p>
 </div>
 <main class="stage" id="top">
   <header class="hero" id="portada">
@@ -404,10 +489,29 @@ footer.foot{margin:60px calc(var(--pad) * -1) 0;padding:64px 24px 140px;text-ali
   </header>
 <section class="greet reveal" aria-labelledby="saludo">
     <h1 class="greet-hi" id="saludo">Qué bueno que estén aquí</h1>
-    <p class="lead">Fueron cinco años, muchos parciales y más tintos de los que puedo contar. Ustedes estuvieron ahí, y quiero que estén también el día que me entregan el diploma.</p><p class="seats" id="seats" hidden><b>2</b><span></span></p>
+    <p class="lead">Fueron cinco años, muchos parciales y más tintos de los que puedo contar. Ustedes estuvieron ahí, y quiero que estén también el día que me entregan el diploma.</p><p class="seats" id="seats" hidden><b>2</b><span></span></p><ul class="esencial"><li><span class="es-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></span><span><b>Viernes 5 de marzo de 2027</b><small>Ceremonia a las 10:00 a. m. y celebración a las 7:00 p. m.</small></span></li><li><span class="es-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2.5 9 2.5 12 0v-5M22 9v6"/></svg></span><span><b>Auditorio Central</b><small>Campus universitario, Cali. Llegar 9:30 a. m. con documento.</small></span></li><li><span class="es-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></span><span><b>Terraza Ceiba</b><small>Barrio Granada, Cali</small></span></li></ul>
     <div class="orn" aria-hidden="true"><svg viewBox="0 0 40 40" aria-hidden="true"><g fill="currentColor"><path d="M20,9 L36,16 L20,23 L4,16 Z"/><path d="M11,20 L11,26 C11,30 29,30 29,26 L29,20 L20,24 Z" opacity=".75"/><path d="M20,16 L31,18 L31,29" fill="none" stroke="currentColor" stroke-width="1.3"/><rect x="29.5" y="28" width="3" height="5" rx="1"/></g></svg></div>
   </section>
-<div class="marquee" aria-hidden="true"><div class="marquee-track"><span>Mariana Cárdenas <em>·</em> Ingeniera Industrial <em>·</em> 05.03.2027 <em>·</em> Cali</span><span>Mariana Cárdenas <em>·</em> Ingeniera Industrial <em>·</em> 05.03.2027 <em>·</em> Cali</span></div><div class="marquee-track"><span>Mariana Cárdenas <em>·</em> Ingeniera Industrial <em>·</em> 05.03.2027 <em>·</em> Cali</span><span>Mariana Cárdenas <em>·</em> Ingeniera Industrial <em>·</em> 05.03.2027 <em>·</em> Cali</span></div></div>
+<section class="venue" id="lugar" aria-labelledby="t-lugar">
+    <div class="sec-head center reveal"><p class="eyebrow">Viernes 5 de marzo</p><h2 class="display h-sec" id="t-lugar">Dónde y cuándo</h2></div>
+    <div class="venues"><div class="venue-card reveal d1"><span class="venue-tag">Ceremonia de grados</span>
+        <p class="venue-time tnum">10:00 <span class="venue-ampm">a. m.</span></p>
+        <p class="venue-place">Auditorio Central</p><p class="venue-ref">Entrada por la portería peatonal</p>
+        <p class="venue-addr">Campus universitario<br>Cali, Valle del Cauca</p>
+        <div class="venue-btns"><p class="venue-go">Cómo llegar</p><div class="venue-2"><a class="btn btn--det" href="https://www.google.com/maps/search/?api=1&amp;query=Cali%2C%20Valle%20del%20Cauca" rel="noopener" target="_blank"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Google Maps</a><a class="btn btn--det" href="https://waze.com/ul?q=Cali%2C%20Valle%20del%20Cauca&amp;navigate=yes" rel="noopener" target="_blank"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l18-8-8 18-2-8z"/></svg>Waze</a></div>
+        <button class="btn btn--line btn--block" type="button" data-copy="Auditorio Central, Campus universitario, Cali, Valle del Cauca"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>Copiar dirección</button></div><p class="venue-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg><span>La universidad pide llegar a las 9:30 a. m. con documento de identidad. Los puestos son contados: por eso la invitación dice cuántos tienen.</span></p>
+      </div><div class="venue-card reveal d1"><span class="venue-tag">Celebración</span>
+        <p class="venue-time tnum">7:00 <span class="venue-ampm">p. m.</span></p>
+        <p class="venue-place">Terraza Ceiba</p><p class="venue-ref">Segundo piso, subiendo por la escalera de madera</p>
+        <p class="venue-addr">Barrio Granada<br>Cali, Valle del Cauca</p>
+        <div class="venue-btns"><p class="venue-go">Cómo llegar</p><div class="venue-2"><a class="btn btn--det" href="https://www.google.com/maps/search/?api=1&amp;query=Granada%2C%20Cali" rel="noopener" target="_blank"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Google Maps</a><a class="btn btn--det" href="https://waze.com/ul?q=Granada%2C%20Cali&amp;navigate=yes" rel="noopener" target="_blank"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l18-8-8 18-2-8z"/></svg>Waze</a></div>
+        <button class="btn btn--line btn--block" type="button" data-copy="Terraza Ceiba, Barrio Granada, Cali, Valle del Cauca"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>Copiar dirección</button></div>
+      </div></div>
+  </section>
+<section class="sec" id="itinerario" aria-labelledby="t-itin">
+    <div class="sec-head center reveal"><p class="eyebrow">El día</p><h2 class="display h-sec" id="t-itin">Itinerario</h2></div>
+    <ol class="itin card reveal d1"><li class="itin-it"><span class="itin-h tnum">9:30 <small>a. m.</small></span><div><h3>Llegada al auditorio</h3><p>Con documento de identidad.</p></div></li><li class="itin-it"><span class="itin-h tnum">10:00 <small>a. m.</small></span><div><h3>Ceremonia de grados</h3><p>Las puertas se cierran en punto.</p></div></li><li class="itin-it"><span class="itin-h tnum">7:00 <small>p. m.</small></span><div><h3>Celebración</h3><p>Terraza Ceiba, barrio Granada.</p></div></li><li class="itin-it"><span class="itin-h tnum">8:30 <small>p. m.</small></span><div><h3>Brindis</h3></div></li><li class="itin-it"><span class="itin-h tnum">12:00 <small>a. m.</small></span><div><h3>Cierre</h3></div></li></ol>
+  </section>
 <section class="sec" id="conteo" aria-labelledby="t-conteo">
     <div class="sec-head center reveal"><p class="eyebrow">Cuenta regresiva</p><h2 class="display h-sec" id="t-conteo">Para el diploma</h2></div>
     <div class="count reveal d1" id="countdown" role="timer" aria-live="off">
@@ -430,27 +534,15 @@ footer.foot{margin:60px calc(var(--pad) * -1) 0;padding:64px 24px 140px;text-ali
     <div class="sec-head center reveal"><p class="eyebrow">Con el orgullo de</p><h2 class="display h-sec" id="t-fam">Mi familia</h2></div>
     <div class="card family reveal d1"><div class="fam-g"><p class="family-role">Mis papás</p><div class="family-names"><span>Luz Marina Ospina</span><i aria-hidden="true">&amp;</i><span>Jorge Cárdenas</span></div></div><span class="fam-sep" aria-hidden="true"></span><div class="fam-g"><p class="family-role">Mi hermano</p><div class="family-names"><span>Tomás Cárdenas</span></div></div></div>
   </section>
-<section class="venue" id="lugar" aria-labelledby="t-lugar">
-    <div class="sec-head center reveal"><p class="eyebrow">Viernes 5 de marzo</p><h2 class="display h-sec" id="t-lugar">Dónde y cuándo</h2></div>
-    <div class="venues"><div class="venue-card reveal d1"><span class="venue-tag">Ceremonia de grados</span>
-        <p class="venue-time tnum">10:00 <span class="venue-ampm">a. m.</span></p>
-        <p class="venue-place">Auditorio Central</p><p class="venue-ref">Entrada por la portería peatonal</p>
-        <p class="venue-addr">Campus universitario<br>Cali, Valle del Cauca</p>
-        <div class="venue-btns"><a class="btn btn--det btn--block" href="https://www.google.com/maps/search/?api=1&amp;query=Cali%2C%20Valle%20del%20Cauca" rel="noopener" target="_blank"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Cómo llegar</a>
-        <button class="btn btn--line btn--block" type="button" data-copy="Auditorio Central, Campus universitario, Cali, Valle del Cauca"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>Copiar dirección</button></div><p class="venue-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg><span>La universidad pide llegar a las 9:30 a. m. con documento de identidad. Los puestos son contados: por eso la invitación dice cuántos tienen.</span></p>
-      </div><div class="venue-card reveal d1"><span class="venue-tag">Celebración</span>
-        <p class="venue-time tnum">7:00 <span class="venue-ampm">p. m.</span></p>
-        <p class="venue-place">Terraza Ceiba</p><p class="venue-ref">Segundo piso, subiendo por la escalera de madera</p>
-        <p class="venue-addr">Barrio Granada<br>Cali, Valle del Cauca</p>
-        <div class="venue-btns"><a class="btn btn--det btn--block" href="https://www.google.com/maps/search/?api=1&amp;query=Granada%2C%20Cali" rel="noopener" target="_blank"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Cómo llegar</a>
-        <button class="btn btn--line btn--block" type="button" data-copy="Terraza Ceiba, Barrio Granada, Cali, Valle del Cauca"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>Copiar dirección</button></div>
-      </div></div>
-  </section>
 <figure class="feature" id="feature"><img src="img/destacada.jpg" alt="Mariana caminando por el campus con la toga al viento" loading="lazy" id="featureImg" style="object-position:50% 35%"><figcaption><small>Viernes · 10:00 a. m.</small>Nos vemos el 5 de marzo</figcaption></figure>
 <section class="quote" aria-label="Una frase">
     <div class="orn reveal" aria-hidden="true"><svg viewBox="0 0 40 40" aria-hidden="true"><g fill="currentColor"><path d="M20,9 L36,16 L20,23 L4,16 Z"/><path d="M11,20 L11,26 C11,30 29,30 29,26 L29,20 L20,24 Z" opacity=".75"/><path d="M20,16 L31,18 L31,29" fill="none" stroke="currentColor" stroke-width="1.3"/><rect x="29.5" y="28" width="3" height="5" rx="1"/></g></svg></div>
     <p class="quote-big" id="quoteBig">No fue suerte. <em>Fueron cinco años de madrugadas.</em></p>
     <p class="quote-small reveal d2">Y quiero celebrar cada una con ustedes el 5 de marzo.</p>
+  </section>
+<section class="sec tight" id="porque" aria-labelledby="t-porq">
+    <div class="porq reveal"><img class="porq-img" src="img/porque.jpg" alt="Mariana y sus compañeros lanzando los birretes al aire" loading="lazy" width="360" height="360">
+      <div class="porq-tx"><p class="eyebrow">De dónde salió</p><h2 class="porq-t" id="t-porq">Se abre lanzando el birrete porque esa era su foto</h2><p class="porq-p">Mariana tenía una sola foto en mente para el día del grado: el birrete en el aire. Por eso la invitación se abre lanzándolo, estalla el confeti azul y oro de su estola y el fondo es el guilloché de un diploma.</p><p class="porq-nota">Así nace cada invitación: de un detalle real de quien celebra. Esta es una muestra con nombres ficticios.</p></div></div>
   </section>
 <section class="sec tight" id="vestuario" aria-labelledby="t-dress">
     <div class="sec-head center reveal"><p class="eyebrow">Cómo vestirse</p><h2 class="display h-sec" id="t-dress">Vestuario</h2></div>
@@ -499,11 +591,11 @@ footer.foot{margin:60px calc(var(--pad) * -1) 0;padding:64px 24px 140px;text-ali
 </main>
 <audio id="bgm" src="media/musica.mp3" loop preload="none"></audio>
 <button class="music" id="musicBtn" type="button" aria-label="Poner la música"><svg class="note" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg><svg class="muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M23 9l-6 6M17 9l6 6"/></svg></button>
-<nav class="nav" id="nav" aria-label="Secciones de la invitación"><a href="#portada" data-t="portada" aria-label="Portada"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></a><a href="#historia" data-t="historia" aria-label="El camino"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="19" r="2"/><circle cx="18" cy="5" r="2"/><path d="M8 19h8.5a3.5 3.5 0 0 0 0-7h-9a3.5 3.5 0 0 1 0-7H16"/></svg></a><a href="#galeria" data-t="galeria" aria-label="Fotos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="9" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg></a><a href="#lugar" data-t="lugar" aria-label="Lugar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></a><a href="#musica" data-t="musica" aria-label="Música"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></a><a href="#asistencia" data-t="asistencia" aria-label="Confirmar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="M22 4L12 14.01l-3-3"/></svg></a></nav>
+<nav class="nav" id="nav" aria-label="Secciones de la invitación"><a href="#portada" data-t="portada" aria-label="Portada"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></a><a href="#itinerario" data-t="itinerario" aria-label="Itinerario"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></a><a href="#historia" data-t="historia" aria-label="El camino"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="19" r="2"/><circle cx="18" cy="5" r="2"/><path d="M8 19h8.5a3.5 3.5 0 0 0 0-7h-9a3.5 3.5 0 0 1 0-7H16"/></svg></a><a href="#galeria" data-t="galeria" aria-label="Fotos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="9" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg></a><a href="#lugar" data-t="lugar" aria-label="Lugar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></a><a href="#musica" data-t="musica" aria-label="Música"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></a><a href="#asistencia" data-t="asistencia" aria-label="Confirmar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="M22 4L12 14.01l-3-3"/></svg></a></nav>
 <div class="lb" id="lightbox" role="dialog" aria-modal="true" aria-label="Foto ampliada"><img id="lbImg" src="img/g0.jpg" alt=""><button class="lb-btn lb-close" type="button" id="lbClose" aria-label="Cerrar">✕</button><button class="lb-btn lb-prev" type="button" id="lbPrev" aria-label="Anterior">‹</button><button class="lb-btn lb-next" type="button" id="lbNext" aria-label="Siguiente">›</button><p class="lb-count tnum" id="lbCount"></p></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script>
-window.CFG = {"fecha": "2027-03-05T10:00:00-05:00", "fin": "2027-03-06T00:00:00-05:00", "cupos": 3, "openDelay": 1050, "endpoint": "", "whatsapp": "", "albumUrl": "", "extraEtiqueta": "Canción", "extraSoloSi": true, "cal": {"titulo": "Grado de Mariana Cárdenas", "lugar": "Auditorio Central, Cali", "detalle": "Ceremonia 10:00 a. m. (llegar 9:30 con documento).\nCelebración 7:00 p. m. · Terraza Ceiba, barrio Granada."}, "textos": {"hola": "¡Hola, {nombre}!", "cupoUno": "Tienes 1 puesto en la ceremonia", "cupoVarios": "Tienen {n} puestos en la ceremonia", "hoy": "¡Hoy me gradúo!", "copiado": "Dirección copiada", "descargando": "Descargando el evento", "albumActivo": "Ya está activo", "albumBoton": "Subir mis fotos", "persona": "persona", "personas": "personas", "hintUno": "La invitación tiene 1 puesto en la ceremonia.", "hintVarios": "La invitación tiene {n} puestos en la ceremonia.", "otraPersona": "Confirmar a otra persona", "cambiar": "Cambiar la respuesta", "errNombre": "Falta el nombre de quien confirma.", "errResp": "Cuéntennos si pueden venir.", "errRed": "No se pudo enviar. Revisen la conexión e intenten de nuevo.", "enviando": "Enviando…", "boton": "Enviar confirmación", "asiLlega": "Así le llega el aviso a Mariana", "hostTitulo": "{nombre} confirmó", "noVa": "No va a poder ir", "si": "Sí", "no": "No", "siH": "¡Nos vemos en el grado!", "siP": "Ya guardamos sus puestos, {nombre}.", "noH": "Gracias por avisar", "noP": "Los vamos a extrañar, {nombre}.", "yaH": "Ya confirmaron", "yaP": "Gracias, {nombre}. Ya tenemos su respuesta.", "waDuda": "Hola, tengo una pregunta sobre la invitación.", "waDemo": "En tu invitación, este botón abre tu WhatsApp.", "avisar": "Avisar por WhatsApp", "avisoSi": "Hola, soy {nombre} y confirmo: vamos {n}.", "avisoNo": "Hola, soy {nombre}. No vamos a poder ir."}, "slug": "grado-mariana", "demo": true, "porCupos": true};
+window.CFG = {"fecha": "2027-03-05T10:00:00-05:00", "fin": "2027-03-06T00:00:00-05:00", "cupos": 3, "openDelay": 1250, "endpoint": "", "whatsapp": "", "albumUrl": "", "extraEtiqueta": "Canción", "extraSoloSi": true, "cal": {"titulo": "Grado de Mariana Cárdenas", "lugar": "Auditorio Central, Cali", "detalle": "Ceremonia 10:00 a. m. (llegar 9:30 con documento).\nCelebración 7:00 p. m. · Terraza Ceiba, barrio Granada."}, "textos": {"hola": "¡Hola, {nombre}!", "cupoUno": "Tienes 1 puesto en la ceremonia", "cupoVarios": "Tienen {n} puestos en la ceremonia", "hoy": "¡Hoy me gradúo!", "copiado": "Dirección copiada", "descargando": "Descargando el evento", "albumActivo": "Ya está activo", "albumBoton": "Subir mis fotos", "persona": "persona", "personas": "personas", "hintUno": "La invitación tiene 1 puesto en la ceremonia.", "hintVarios": "La invitación tiene {n} puestos en la ceremonia.", "otraPersona": "Confirmar a otra persona", "cambiar": "Cambiar la respuesta", "errNombre": "Falta el nombre de quien confirma.", "errResp": "Cuéntennos si pueden venir.", "errRed": "No se pudo enviar. Revisen la conexión e intenten de nuevo.", "enviando": "Enviando…", "boton": "Enviar confirmación", "asiLlega": "Así le llega el aviso a Mariana", "hostTitulo": "{nombre} · por WhatsApp", "enLista": "Y queda en su lista", "noVa": "No va a poder ir", "si": "Sí", "no": "No", "siH": "¡Nos vemos en el grado!", "siP": "Ya guardamos sus puestos, {nombre}.", "noH": "Gracias por avisar", "noP": "Los vamos a extrañar, {nombre}.", "yaH": "Ya confirmaron", "yaP": "Gracias, {nombre}. Ya tenemos su respuesta.", "waDuda": "Hola, tengo una pregunta sobre la invitación.", "waDemo": "En tu invitación, este botón abre tu WhatsApp.", "avisar": "Avisar por WhatsApp", "avisoSi": "Hola, soy {nombre} y confirmo: vamos {n}.", "avisoNo": "Hola, soy {nombre}. No vamos a poder ir."}, "slug": "grado-mariana", "demo": true, "porCupos": true, "sobrio": true, "demoNombre": {"nombres": ["Mariana"], "completo": "Mariana Cárdenas", "corto": true, "flag": "Muestra · así se vería con tu nombre"}, "lente": "iris"};
 window.FX = {"ambient": "confetti", "n": 5, "nDesk": 9, "ambientAlpha": 0.5, "colors": ["#D4B45A", "#E6CF8E", "#1B3461", "#C9A24A"], "burstColors": ["#D4B45A", "#E6CF8E", "#FFFFFF", "#1B3461", "#2A4579"], "capDetail": "#E6CF8E", "openBursts": [{"n": 80, "kind": "confetti", "dy": -0.2, "delay": 120}, {"n": 7, "kind": "cap", "colors": ["#13234A", "#1B3461"], "delay": 260, "dy": -0.2}]};
 (function(){
 'use strict';
@@ -521,6 +613,38 @@ const params = new URLSearchParams(location.search);
 const invitado = (params.get('invitado') || params.get('i') || '').replace(/\+/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 80);
 const cuposUrl = parseInt(params.get('cupos') || params.get('c') || '', 10);
 const cupos = Math.max(1, Math.min(12, isNaN(cuposUrl) ? (CFG.cupos || 1) : cuposUrl));
+
+/* ---------- Muestra con tu nombre: ?nombre=Valentina o ?nombre=Ana%20%26%20Luis (solo existe en las muestras) ---------- */
+if (CFG.demo && CFG.demoNombre) (function(){
+  const D = CFG.demoNombre;
+  let q = params.get('nombre') || '';
+  try { q = q.normalize('NFC').replace(/[^\p{L}\p{M}\d &.'’-]/gu, ' '); } catch (x) { q = q.replace(/[^A-Za-zÀ-ÖØ-öø-ÿ\d &.'’-]/g, ' '); }
+  q = q.replace(/\s+/g, ' ').trim();
+  if (q.length > 40) { q = q.slice(0, 41); q = (q.lastIndexOf(' ') > 20 ? q.slice(0, q.lastIndexOf(' ')) : q.slice(0, 40)).trim(); }
+  if (!q || !/[^\s&.'’-]/.test(q)) return;
+  const viejos = D.nombres || [], pareja = viejos.length > 1;
+  const partes = pareja ? q.split(/\s*(?:&|\+|\sy\s)\s*/i).map(x => x.trim()).filter(Boolean) : [q];
+  const nuevos = pareja ? (partes.length > 1 ? [partes[0], partes.slice(1).join(' ')] : [partes[0]]) : [D.corto ? q.split(' ')[0] : q];
+  const ini = t => (Array.from(t.trim())[0] || '').toUpperCase();
+  const m = new Map();
+  if (D.completo) m.set(D.completo, pareja && nuevos.length > 1 ? nuevos.join(' & ') : q);
+  viejos.forEach((v, i) => { if (nuevos[i]) m.set(v, nuevos[i]); });
+  if (D.iniciales) m.set(D.iniciales, pareja ? ini(nuevos[0]) + ' & ' + ini(nuevos[1] || viejos[1]) : ini(nuevos[0]));
+  const keys = Array.from(m.keys()).sort((a, b) => b.length - a.length).map(k => k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
+  let re;
+  try { re = new RegExp('(?<![\\p{L}\\p{M}])(?:' + keys.join('|') + ')(?![\\p{L}\\p{M}])', 'gu'); } catch (x) { re = new RegExp('(?:' + keys.join('|') + ')', 'g'); }
+  const sub = t => t.replace(re, k => m.get(k));
+  const tw = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT), nodos = [];
+  while (tw.nextNode()) { const pn = tw.currentNode.parentNode; if (pn && !/^(SCRIPT|STYLE|TEXTAREA)$/.test(pn.nodeName)) nodos.push(tw.currentNode); }
+  nodos.forEach(n => { const t = sub(n.nodeValue); if (t !== n.nodeValue) n.nodeValue = t; });
+  $$('[aria-label],[alt],[placeholder],[title]').forEach(el => ['aria-label', 'alt', 'placeholder', 'title'].forEach(a => { const v = el.getAttribute(a); if (v) { const t = sub(v); if (t !== v) el.setAttribute(a, t); } }));
+  document.title = sub(document.title);
+  const hondo = o => { Object.keys(o).forEach(k => { if (typeof o[k] === 'string') o[k] = sub(o[k]); else if (o[k] && typeof o[k] === 'object') hondo(o[k]); }); };
+  hondo(CFG.textos); if (CFG.cal) hondo(CFG.cal);
+  const fl = $('.demo-flag'); if (fl && D.flag) fl.textContent = D.flag;
+  root.classList.add('con-nombre');
+})();
+
 if (invitado) $('#saludo').textContent = CFG.textos.hola.replace('{nombre}', invitado);
 const seats = $('#seats');
 if (seats && CFG.porCupos) {
@@ -543,6 +667,9 @@ if (P2) {
   SHAPES.cap = new Path2D('M0,-9 L18,0 L0,9 L-18,0 Z');
 }
 let parts = [], raf = null, VW = innerWidth, VH = innerHeight, last = 0;
+
+let apagado = false;   // adentro sobrio: las partículas viven en la apertura y se apagan al entrar
+
 function resize(){ const dpr = Math.min(devicePixelRatio || 1, 2); VW = innerWidth; VH = innerHeight; canvas.width = VW * dpr; canvas.height = VH * dpr; canvas.style.width = VW + 'px'; canvas.style.height = VH + 'px'; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); }
 const pick = a => a[(Math.random() * a.length) | 0];
 function make(kind, x, y, burst, colors){
@@ -606,12 +733,18 @@ function step(t){
     if (p.al > 0) draw(p);
   }
   if (parts.some(p => p.al <= 0)) parts = parts.filter(p => p.al > 0);
+
+  if (apagado && !parts.length) { ctx.clearRect(0, 0, VW, VH); raf = null; return; }
+
   raf = requestAnimationFrame(step);
 }
 function burst(x, y, n, kind, colors){
   if (!ctx || reduced || !P2) return;
   kind = kind || FX.burst || FX.ambient;
   for (let i = 0; i < n; i++) { const p = make(kind, x + (Math.random() - .5) * 30, y + (Math.random() - .5) * 30, true, colors || FX.burstColors); p.temp = true; parts.push(p); }
+
+  if (!raf && !document.hidden) { last = 0; raf = requestAnimationFrame(step); }
+
   if (kind === 'fly') setTimeout(() => { parts.filter(p => p.temp && p.kind === 'fly').forEach((p, i) => { p.temp = false; if (i > 1) p.fade = true; }); }, 3600);
 }
 window.__burst = burst;
@@ -631,6 +764,9 @@ let opened = false;
 root.classList.add('locked');
 function openInvitation(){
   if (opened) return; opened = true;
+
+  placeLens(); void opener.offsetWidth;
+
   opener.classList.add('go');
   const r = openBtn.getBoundingClientRect();
   const cx = r.left + r.width / 2, cy = r.top + r.height / 2;
@@ -639,9 +775,19 @@ function openInvitation(){
   setTimeout(() => {
     opener.classList.add('gone'); root.classList.remove('locked'); scrollTo(0, 0); root.classList.add('ready'); nav.classList.add('up');
     setTimeout(() => { opener.style.display = 'none'; }, 1000);
+
+    setTimeout(() => { apagado = true; parts.forEach(p => { p.fade = true; p.fadeK = Math.max(p.fadeK || 0, .02); }); }, 2200);
+
   }, reduced ? 60 : (CFG.openDelay || 950));
 }
 openBtn.addEventListener('click', openInvitation);
+
+/* La foto de la portada se abre desde el objeto de la apertura (iris) o aparece entre la niebla */
+const lens = $('.op-lente', opener);
+function placeLens(){ if (!lens) return; const r = openBtn.getBoundingClientRect(), lr = lens.getBoundingClientRect(); lens.style.setProperty('--lx', (r.left + r.width / 2 - lr.left) + 'px'); lens.style.setProperty('--ly', (r.top + r.height / 2 - lr.top) + 'px'); }
+placeLens(); addEventListener('resize', placeLens);
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(placeLens);
+
 
 /* ============================================================
    CUENTA REGRESIVA
@@ -798,14 +944,14 @@ form.addEventListener('submit', async e => {
   const first = nombre.length <= 24 ? nombre : nombre.split(' ')[0];
   let extraHTML = '';
   if (CFG.demo) {
-    extraHTML = '<div class="host"><p class="host-k">' + CFG.textos.asiLlega + '</p><div class="host-n"><span class="av">' + ICO_WA + '</span><span><b></b><small></small></span></div><div class="host-row"><span></span><span></span><span class="ok"></span></div></div>';
+    extraHTML = '<div class="host"><p class="host-k">' + CFG.textos.asiLlega + '</p><div class="host-n"><span class="av">' + ICO_WA + '</span><span><b></b><small></small></span></div>' + (CFG.textos.enLista ? '<p class="host-k host-k2">' + CFG.textos.enLista + '</p>' : '') + '<div class="host-row"><span></span><span></span><span class="ok"></span></div></div>';
   } else if (CFG.whatsapp) {
     extraHTML = '<a class="btn btn--block wa-aviso" rel="noopener">' + ICO_WA + CFG.textos.avisar + '</a>';
   }
   done(asiste ? CFG.textos.siH : CFG.textos.noH, asiste ? CFG.textos.siP.replace('{nombre}', first) : CFG.textos.noP.replace('{nombre}', first), extraHTML);
   if (CFG.demo) {
     $('.host-n b', box).textContent = CFG.textos.hostTitulo.replace('{nombre}', nombre);
-    $('.host-n small', box).textContent = asiste ? (personas === 1 ? '1 ' + CFG.textos.persona : personas + ' ' + CFG.textos.personas) + (extra ? ' · ' + extra : '') + (msj ? ' · «' + msj.slice(0, 60) + '»' : '') : CFG.textos.noVa;
+    $('.host-n small', box).textContent = '«' + (asiste ? CFG.textos.avisoSi : CFG.textos.avisoNo).replace('{nombre}', nombre).replace('{n}', personas) + (msj ? ' ' + msj.slice(0, 60) : '') + '»';
     const cells = $$('.host-row span', box); cells[0].textContent = nombre; cells[1].textContent = asiste ? personas + ' ' + (personas === 1 ? CFG.textos.persona : CFG.textos.personas) : '—'; cells[2].textContent = asiste ? CFG.textos.si : CFG.textos.no;
   } else if (CFG.whatsapp) {
     const NL = String.fromCharCode(10);
